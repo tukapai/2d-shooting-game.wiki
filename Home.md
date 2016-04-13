@@ -1,49 +1,50 @@
-このチュートリアルは Unity5.2を利用されている方向けのものです。
+Welcome to the 2d-shooting-game wiki!<br>
+This tutorials is Using Unity5.2.
 
-2Dシューティングゲーム
+# 2D-shooting-game
 =====================
 
-[[[images/Home/top_thumb_intro.jpg]]<br>このチュートリアルを始める前に](このチュートリアルを始める前に)
+[[[images/Home/top_thumb_intro.jpg]]<br>before you start this tutorials](before you start this tutorials)
 
 
 
-## ゲーム制作編
+## Make main game scene
 
-サムネ|タイトル
+| thumbnail | title |
 :---|:---
-[[[images/Home/top_thumb_game_01.png]]]()|[[第01回 スプライトとスプライトアニメーションの作成]]
-[[[images/Home/top_thumb_game_02.png]]]()|[[第02回 プレイヤーの移動]]
-[[[images/Home/top_thumb_game_03.png]]]()|[[第03回 プレイヤーから弾を撃つ]]
-[[[images/Home/top_thumb_game_04.png]]]()|[[第04回 敵を作成しよう]]
-[[[images/Home/top_thumb_game_05.png]]]()|[[第05回 当たり判定とアニメーションイベントとレイヤー]]
-[[[images/Home/top_thumb_game_06.png]]]()|[[第06回 背景を作る]]
-[[[images/Home/top_thumb_game_07.png]]]()|[[第07回 Wave型の仕組み作り]]
-[[[images/Home/top_thumb_game_08.png]]]()|[[第08回 音をつける]]
-[[[images/Home/top_thumb_game_09.png]]]()|[[第09回 プレイヤーの移動制限と様々な修正]]
-[[[images/Home/top_thumb_game_10.png]]]()|[[第10回 タイトルを付ける]]
-[[[images/Home/top_thumb_game_11.png]]]()|[[第11回 エネミーのHP、弾の攻撃力、アニメーションの追加]]
-[[[images/Home/top_thumb_game_12.png]]]()|[[第12回 Waveを5個にする、スコアの実装]]
+[[[images/Home/top_thumb_game_01.png]]]()|[[01: make sprite and  sprite-animation]]
+[[[images/Home/top_thumb_game_02.png]]]()|[[02: move player]]
+[[[images/Home/top_thumb_game_03.png]]]()|[[03:can use player's bullet]]
+[[[images/Home/top_thumb_game_04.png]]]()|[[04:make enemy]]
+[[[images/Home/top_thumb_game_05.png]]]()|[[05:hit judging, animation event and layer]]
+[[[images/Home/top_thumb_game_06.png]]]()|[[06:make background]]
+[[[images/Home/top_thumb_game_07.png]]]()|[[07:make Wave type]]
+[[[images/Home/top_thumb_game_08.png]]]()|[[08:put on sounds]]
+[[[images/Home/top_thumb_game_09.png]]]()|[[09: limit player's move and some adjustment]]
+[[[images/Home/top_thumb_game_10.png]]]()|[[10: title]]
+[[[images/Home/top_thumb_game_11.png]]]()|[[11:add enemyHP, bullet power, animation]]
+[[[images/Home/top_thumb_game_12.png]]]()|[[12:add Waves and score]]
 
 
-## モバイル編 (共通)
+## Mobilie (common)
 
-サムネ|タイトル
+thumbnail|title
 :---|:---
-[[[images/Home/top_thumb_mobile_01.png]]]()|[[第01回 複数の解像度に対応する（黒帯を追加する）]]
-[[[images/Home/top_thumb_mobile_02.png]]]()|[[第02回 複数の解像度に対応する（引き伸ばす）]]
-[[[images/Home/top_thumb_mobile_03.png]]]()|[[第03回 タッチパネル対応]]
-[[[images/Home/top_thumb_mobile_04.png]]]()|[[第04回 バーチャルジョイスティック対応]]
+[[[images/Home/top_thumb_mobile_01.png]]]()|[[01: can play multi screen（add black area）]]
+[[[images/Home/top_thumb_mobile_02.png]]]()|[[02: can play mutli screen（expand screen）]]
+[[[images/Home/top_thumb_mobile_03.png]]]()|[[03: can use touch panel]]
+[[[images/Home/top_thumb_mobile_04.png]]]()|[[04: can use virtual joy sticks]]
 
-## iOS編
+## iOS
 
-サムネ|タイトル
+thumbnail|title
 :---|:---
-[[[images/Home/top_thumb_ios_01.png]]]()|[[第01回 プラグインを作成する（シェア機能）]]
+[[[images/Home/top_thumb_ios_01.png]]]()|[[01: add plugins (share)]]
 
 
 
-## 最適化編
+## Optimization
 
-サムネ|タイトル
+thumbnail|title
 :---|:---
-[[[images/Home/top_thumb_optimization_01.png]]]()|[[第01回 オブジェクトプーリング]]
+[[[images/Home/top_thumb_optimization_01.png]]]()|[[01:Object pooling]]
