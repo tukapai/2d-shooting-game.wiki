@@ -4,26 +4,27 @@
 
 
 
-1.1　必要なもの
+1.1　GET items
 --------------------------------------
 
 ### Unity
 
-[Unityをダウンロード](http://japan.unity3d.com/unity/download/)
+[Download Unity](http://japan.unity3d.com/unity/download/)
 
-### チュートリアルで使用するプロジェクト
+### This tutorials use under URL project file
 
-[今回のプロジェクトファイルをダウンロード](https://github.com/unity3d-jp-tutorials/2d-shooting-game/archive/master.zip)
+[Download this time project file's](https://github.com/unity3d-jp-tutorials/2d-shooting-game/archive/master.zip)
 
-1.2　Unityの操作に慣れよう
+1.2　Learn how to use Unity!
 -------------------------------------------------
 
-このチュートリアルを行う前に、まずはUnityの基本を学びましょう。
+First, you learn a basic of Unity Before this tutorials do.
 
-マニュアルの[Unityの概要](http://docs.unity3d.com/ja/current/Manual/LearningtheInterface.html)へ移動する
+Move manual [about Unity](http://docs.unity3d.com/ja/current/Manual/LearningtheInterface.html)
 
-1.3　Unityを起動しよう
+1.3　Let's start Unity
 ---------------------------------------------
+
 
 先程ダウンロードしたzipを解凍してUnityプロジェクトとして開きましょう。
 
