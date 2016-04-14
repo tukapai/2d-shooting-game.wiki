@@ -3,7 +3,7 @@
 ### **Sprite**
 
 Sprite is 2D graphic object on 2D game, for example character, item, etc.
-Please refer document [Sprite](http://docs.unity3d.com/ja/current/ScriptReference/Sprite.html)、[SpriteRenderer](http://docs.unity3d.com/ja/current/Components/class-SpriteRenderer.html) for more information.
+Please refer document [Sprite](http://docs.unity3d.com/ja/current/ScriptReference/Sprite.html)、\, [SpriteRenderer](http://docs.unity3d.com/ja/current/Components/class-SpriteRenderer.html) for more information.
 
 
 1.1　Make multi sprite from single texture using Sprite Editor.
