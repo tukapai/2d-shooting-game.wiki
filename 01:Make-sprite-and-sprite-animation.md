@@ -118,7 +118,7 @@ The name of `Spaceship_0` of each of GameObject and AnimationController is chang
 ### Change name of GameObject
 
 There are 2 ways to change the name of GameObject.
-1\.Change the name on the inspector.
+</br>1\.Change the name on the inspector.
 Inspector show various infomation when select GameObject. GameObject name is shown at the top of the inspector is able to edit, edit and push Enter.
 
 ![](images/game/01/rename_1.png)
