@@ -1,9 +1,9 @@
-2.1　読む前におさえておこう
+2.1　Before you read
 --------------------------------------------------
 
 
 
-### Rigidbody2Dクラス
+### Rigidbody2D Class
 
 2Dのための物理挙動を行うのに必要なクラスです。重力の影響や、物体の移動はこのクラスを介して行われます。
 詳しくはドキュメントの[Rigidbody2D](http://docs.unity3d.com/ja/current/ScriptReference/Rigidbody2D.html)を御覧ください。
@@ -240,6 +240,6 @@ Cameraのインスペクター](images/game/02/main_camera.png)
 
 ### 第02回終わり
 
-今回はここで終了です。つまずいてしまった方はプロジェクトファイルをダウンロードして新たな気持ちで次の回へ進みましょう。
+This part is finished. If you get stuck, Download below project file and next part.
 
-[今回のプロジェクトファイルをダウンロード](project/game_02_ShootingGame.zip)
+[Download project file](project/game_02_ShootingGame.zip)
