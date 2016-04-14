@@ -84,27 +84,27 @@ Change layout it look same. click Layout button at **upper right** and select **
 
 #### Change project view layout
 
-Click "**=**"
-
-プロジェクトビュー右上の「**≡**」をクリックして**One Column
-Layout**を選択します。
-
+Click upper right "**≡**" in project view and select **Ome Column**
 
 
 ![](images/intro/change_column_layout.png)
-<br/>図1.5:
+<br/>fig 1.5:
 
 
 
-### ビルドターゲットの変更
+### Change build target
+
+this tutorial game can play **WebPlayer(Unity)**
 
 今回は**WebPlayer**用にゲームを作成します。
 
-`File -> Build Settings...`を選択して**Project
-Settings**ウィンドウを開きましょう。
+Select `File -> Build Settings...` and open window **Project
+Settings**
 
 デフォルトでは**PC, Mac & Linux
-Standalone**の横にUnityロゴマークがあるかと思います。図1.6の手順でプラットフォームをWebPlayerへ切り替えましょう。
+Standalone**の横にUnityロゴマークがあるかと思います。
+
+図1.6の手順でプラットフォームをWebPlayerへ切り替えましょう。
 
 
 
@@ -113,11 +113,11 @@ Standalone**の横にUnityロゴマークがあるかと思います。図1.6の
 
 
 
-### ゲーム画面サイズの変更
+### Change size game screen
 
-ゲーム画面サイズを**600 x
-450**に変更します。`Edit -> Project Settings -> Player`を選択して**Player
-Settings**を開きます。
+Chanege game screen size to (600x450)
+select `Edit -> Project Settings -> Player` and open**Player
+Settings**
 
 
 
@@ -125,20 +125,19 @@ Settings**を開きます。
 <br/>図1.7:
 
 
+Change setting 
 
-**Default Screen Width**を**600**に、**Default Screen
-Height**を**450**にしてください。
+**Default Screen Width**=**600**<br>
+**Default Screen Height**=**450**
 
 
 
 ![WebPlayerのPlayerSettingsを選択している状態](images/intro/screen_size.png)
-<br/>図1.8: WebPlayerのPlayerSettingsを選択している状態
+<br/>fig 1.8: select mode PlayerSettings in WebPlayer
 
 
 
-次にゲームビューにスクリーンサイズを適用するため、ゲームビューの左上のボタンをクリックし、**Web
-(600x450)**を選択してください。
-
+Next, in older to apply screen size, click upper left button in GameView and select(600x450) 
 
 
 ![](images/intro/selected_screen_size.png)
@@ -146,9 +145,9 @@ Height**を**450**にしてください。
 
 
 
-### 2Dモードの確認
+### check 2D mode
 
-シーンビューの上部にある**2D**ボタンが押されていることを確認して下さい。
+Check **2D** button at upper part of SceneView.
 
 
 
@@ -156,7 +155,7 @@ Height**を**450**にしてください。
 
 
 
-1.5　環境設定終わり
+1.5　Finish this setting
 ------------------------------------------
 
 Unityを初めて触る方には慣れない作業かもしれませんがUnityを快適に使うための第一歩です。
