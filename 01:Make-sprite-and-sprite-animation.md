@@ -205,7 +205,7 @@ Drag and Drop in Scene view from **Explosion\_0** to **Explosion\_10**, Animator
 
 ### Make Prefab
 
-Made **"Player"**, **"Enemy"**, **"Explosion"** in Hierarchy, preserve as **Prefab** file. Make `Prefabs` directory and Drag and Drop **one by one**.
+Made **"Player"**, **"Enemy"**, **"Explosion"** in Hierarchy, preserve as **Prefab** folder. Make `Prefabs` directory and Drag and Drop **one by one**.
 
 ![](images/game/01/create_prefabs.png)
 <br/>fig1.25:
