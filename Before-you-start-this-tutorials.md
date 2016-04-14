@@ -26,12 +26,12 @@ Move manual [about Unity](http://docs.unity3d.com/ja/current/Manual/LearningtheI
 ---------------------------------------------
 
 
-先程ダウンロードしたzipを解凍してUnityプロジェクトとして開きましょう。
+Did you download file's? open it as Unity project! 
 
 
 
-![Unityを起動した状態](images/intro/open_unity.png)
-<br/>図1.1: Unityを起動した状態
+![Starting Unity](images/intro/open_unity.png)
+<br/>図1.1: Starting Unity
 
 
 
