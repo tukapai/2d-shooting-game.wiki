@@ -192,7 +192,7 @@ Push Slice button and confirm to add glid-line in texture, and reflection by pus
 <br/>fig1.22:
 
 
-Drag and Drop in Scene view from **Explosion\_0** to** to **Explosion\_10**, AnimatorController and AnimationClip make in Scene View. Named `Explode`.
+Drag and Drop in Scene view from **Explosion\_0** to **Explosion\_10**, AnimatorController and AnimationClip make in Scene View. Named `Explode`.
 
 ![](images/game/01/drag_sprites_explosion.png)
 <br/>fig1.23:
