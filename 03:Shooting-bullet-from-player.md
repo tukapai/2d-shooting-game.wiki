@@ -1,38 +1,36 @@
-前章ではプレイヤーが移動するところまで出来ました。
-次はプレイヤーが自動で弾を連射するようにします。
+Last time, a player could move.
+Next, a player enable to shoot bullet continuous.
 
 
 
-### 親子関係
+### Parenting
 
 
 
 ![](images/game/03/solo.png)
-<br/>図3.1:
+<br/>fig3.1:
 
 
 
-Unityでは、「親子関係」という言葉を使います。これはゲームオブジェクト同士の関係性を表しています。
-普段、ゲームオブジェクトは図3.1のように縦に並びます。これは同じ位置にゲームオブジェクトが存在することになり、それぞれは独立しています。
+A word as "parenting" is relation  between the GameObjects.
+Usually GameObject line figure 3.1. This GameObjects is independence.
 
 
 ![](images/game/03/parent_child_relationship.png)
-<br/>図3.2:
+<br/>fig3.2:
 
 
 
-<br/>図3.2は**GameObject 1が親**、**GameObject
-2が子**として関係を持ちます。これは子であるGameObject
-2が、親のGameObject
-1の影響を受けることになります。例えば親が移動・回転を行えば子も同じように移動・回転を行います。
+<br/>**GameObject 1 is parent** and **GameObject 2 is child** in figure 3.2.
+GameObject 2 which child is given influence from GameObject 1 which parent.
+For example, when parent moves or turns, child moves or turns, too.
 
 
 
-3.1　プレイヤーの弾を作成する
+3.1　Make Player bullet
 ----------------------------------------------------
 
-プレイヤーの弾となる`Bullet_0`スプライトをシーンビューへドラッグ＆ドロップします。
-
+`Bullet_0` sprite that player bullet Drag and Drop for Scene View.
 
 
 ![](images/game/03/drag_player_bullet.png)
@@ -40,19 +38,18 @@ Unityでは、「親子関係」という言葉を使います。これはゲー
 
 
 
-今回は名前を**Bullet**としました。
-
+Named **Bullet**.
 
 
 ![](images/game/03/player_bullet_name.png)
-<br/>図3.4:
+<br/>fig3.4:
 
 
 
-3.2　プレイヤーの弾を動かす
+3.2　Move Bullet of Player
 --------------------------------------------------
 
-**ゲームを再生したら勝手に上に飛んで行く弾**を作成しましょう。
+Make bullet which when playing back game, flying to the screen upper part itself.
 
 
 
@@ -61,50 +58,44 @@ Unityでは、「親子関係」という言葉を使います。これはゲー
 
 
 
-### 親となるPlayerBulletの作成
+### Make playerBullet to become parent
 
-**空のゲームオブジェクト**を作成します。作成した空のゲームオブジェクトの名前を**PlayerBullet**としてください。
+Make **empty GameObject**, named **PlayerBullet**.
 
 
+### Make empty GameObject
 
-### 空のゲームオブジェクトを作る
-
-空のGameObjectはメニューの[Game Object] -\> [Create
-Empty]から作成できます。
-空のGameObjectは**Transformコンポーネントのみがアタッチされている状態**のことを指します。
-
+Empty GameObject can makes [Game Object] -\> [Create Empty].
+Empty GameObject means **attaching only Transform component**.
 
 
 
 
 ![](images/game/03/create_empty.png)
-<br/>図3.6:
+<br/>fig3.6:
 
 
 
-**PlayerBullet**に「Rigidbody2D」をアタッチし、**Gravity
-Scale**を**0**にします。
-
+Attach [Rigidbody2D] on **PlayerBullet**, **Gravity Scale** input **0**.
 
 
 ![PlayerBulletゲームオブジェクトのインスペクター](images/game/03/rb2_gravity_zero.png)
-<br/>図3.7: PlayerBulletゲームオブジェクトのインスペクター
+<br/>fig3.7: Inspector, GameObject of PlayerBullet
 
 
 
-Player Bulletの位置はプレイヤーの中心位置にしましょう。
 
-> 中心位置はPlayerとPlayerBulletを(0,0,0)の位置に移動することで調整しやすくなります。
+Position of PlayerBullet make center  in player.
 
+>In order to make it easy to adjust position of Player and PlayerBullet, Player and PlayerBullet position move (0, 0, 0).
 
 
 ![](images/game/03/playerbullet_position.png)
-<br/>図3.8:
+<br/>fig3.8:
 
 
 
-Bulletを複製します。ヒエラルキーウィンドウにあるBulletゲームオブジェクトの上で右クリックをして「Duplicate」を選択します。
-
+Duplicate Bullet. Right click on GameObject of Bullet in Hierarchy window, click "Duplicate".
 
 
 ![](images/game/03/bullet_duplicate.png)
@@ -113,15 +104,15 @@ Bulletを複製します。ヒエラルキーウィンドウにあるBulletゲ�
 
 それぞれのBulletを以下のように配置します。 左のBullet: **X -0.14 Y 0 Z
 0** 右のBullet: **X 0.14 Y 0 Z 0**
-
+Each Bullet place as below. 
+</br>Left Bullet: **X -0.14 Y 0 Z 0**, Right Bullet: **X 0.14 Y 0 Z 0**
 
 
 ![](images/game/03/bullet_positions.png)
 
 
 
-そして２つのBulletをPlayerBulletの子要素となるようにドラッグ＆ドロップしましょう。
-
+And Drag and Drop 2 Bullet make child of PlayerBullet.
 
 
 ![](images/game/03/drag-bullets_1.png)
@@ -134,20 +125,18 @@ Bulletを複製します。ヒエラルキーウィンドウにあるBulletゲ�
 
 
 
-最後に、PlayerBulletをPrefab化しましょう。
-
+Finally, PlayerBullet preserve as Prefab file.
 
 
 ![Prefabsフォルダを作成してください](images/game/03/create_prefab.png)
-<br/>図3.9: Prefabsフォルダを作成してください
+<br/>図3.9: Make folder named Prefabs.
 
 
 
-### 弾を動かす
+### Move Bullet
 
-次にBullet.csファイルをScriptsフォルダの中に作成します。プレイヤーの移動と同じようにrigidbody2D.velocityを使って弾を移動させます。
-今回は速度ベクトルは1度のみ変更すれば良いので**Start**メソッド内で速度ベクトルの代入を行いましょう。
-
+Next, make Bullet.cs file into Scripts folder. As Player move, bullet moving use rigidbody2D.velocity.
+This time, the velocity vector should be changed only one time. Therefore the velocity vector is substituted in the **Start** method.
 
 
 Bullet.cs
@@ -168,56 +157,50 @@ public class Bullet : MonoBehaviour
 
 
 
-Bullet.csを**PlayerBullet**にアタッチします。**Bulletではないので注意してください**
-
+**PlayerBullet** attach to Bullet.cs. Don't **Bullet**.
 
 
 ![](images/game/03/bullet_attach.png)
-<br/>図3.10:
+<br/>fig3.10:
 
 
 
-この段階でゲームを再生してみましょう。
-再生と同時に弾が上に飛んでいきましたか？
-
+As a test playing back the game.
+Flying to the screen upper part itself at the same time?
 
 
 ![](images/game/03/bullet_play.png)
-<br/>図3.11:
+<br/>fig3.11:
 
 
 
-PlayerBulletのPrefabの更新を行いましょう。Applyを必ず押してください。
-
+Push **Apply**. Update Prefab of PlayerBullet.
 
 
 ![](images/game/03/prefab_apply.png)
-<br/>図3.12:
+<br/>fig3.12:
 
 
 
-3.3　プレイヤーから弾を発射する
+3.3  Shoot bullet from player
 ------------------------------------------------------
 
-作成した**PlayerBullet**のPrefabを使ってスクリプト側からゲームオブジェクトを作成し、弾を発射します。
-その前に、シーン上にある**PlayerBulletを削除しましょう。**ヒエラルキーウィンドウにあるPlayerBulletゲームオブジェクトの上で右クリックをして「Delete」を選択します。
-
+Using Prefab is made **PlayerBullet**, GameObject is made from the script side and shoot bullet.
+before that time, Delete **PlayerBullet** of the Scene. Hierarchy window, click the right button on GameObject of PlayerBullet and select Delete.
 
 
 ![](images/game/03/playerbullet_delete.png)
-<br/>図3.13:
+<br/>fig3.13:
 
 
 
-Startメソッドを**コルーチン**として呼び出し、0.05秒ごとに弾を撃つようにしてみましょう。
+Start method call as **coroutine**, bullet shoot per o.o5 second.
 
 
+### **Coroutine**
 
-### **コルーチン (Coroutine)**
-
-時間のかかる処理や、何かを待機するような処理をUpdateメソッド内で行うと、その処理が終わるまでゲームの進行がストップしてしまいます。
-このような処理は数秒待機したり、特定の処理が終わるまで待機することが可能なコルーチンを利用します。
-詳しくはドキュメントの[Coroutines](http://docs.unity3d.com/ja/current/Manual/Coroutines.html)を御覧ください。
+When you call a function, it runs to completion before returning. This effectively means that any action taking place in a function must happen within a single frame update; a function call can’t be used to contain a procedural animation or a sequence of events over time. As an example, consider the task of gradually reducing an object’s alpha (opacity) value until it becomes completely invisible.
+Please refer document [Coroutines](http://docs.unity3d.com/ja/current/Manual/Coroutines.html) for more information.
 
 
 
@@ -231,13 +214,13 @@ using System.Collections;
 
 public class Player : MonoBehaviour
 {
-	// 移動スピード
+	// move speed
 	public float speed = 5;
 	
-	// PlayerBulletプレハブ
+	// Prefab ofPlayerBullet
 	public GameObject bullet;
 	
-	// Startメソッドをコルーチンとして呼び出す
+	// Start method call as coroutine
 	IEnumerator Start ()
 	{
 		while (true) {
