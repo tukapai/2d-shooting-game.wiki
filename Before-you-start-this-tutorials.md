@@ -31,26 +31,28 @@ Did you download file's? open it as Unity project!
 
 
 ![Starting Unity](images/intro/open_unity.png)
-<br/>図1.1: Starting Unity
+<br/>fig1.1: Starting Unity
 
 
 
-### Unityを起動する
+### Boot up Unity
 
 Macであれば`アプリケーション`にインストールされるUnity.appを、Windowsであればデスクトップに作成されるUnity.exeのショートカットをダブルクリックして開きます。
+
+If your computer is Mac, click in Unity.app in "Application".
+If you have Windows, double click Unity.exe in Desktop icon. 
 
 
 
 ![](images/intro/finder.png)
-<br/>図1.2:
+<br/>fig1.2:
 
 
 
-### 開くプロジェクトを選択
+### Select open project
 
 **Project
 Wizard**が開くので`Open Other`ボタンをクリックしましょう。
-
 
 
 ![](images/intro/open_other.png)
