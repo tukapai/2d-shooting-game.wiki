@@ -1,6 +1,6 @@
 [[[images/_Sidebar/thumb.png]]](Home)
 
-[[このチュートリアルを始める前に]]
+[[Before you start this tutorials]]
 
 ## ゲーム制作編
 
