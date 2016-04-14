@@ -94,9 +94,7 @@ Click upper right "**≡**" in project view and select **Ome Column**
 
 ### Change build target
 
-this tutorial game can play **WebPlayer(Unity)**
-
-今回は**WebPlayer**用にゲームを作成します。
+this tutorial select **WebPlayer(Unity)**
 
 Select `File -> Build Settings...` and open window **Project
 Settings**
@@ -104,25 +102,25 @@ Settings**
 デフォルトでは**PC, Mac & Linux
 Standalone**の横にUnityロゴマークがあるかと思います。
 
-図1.6の手順でプラットフォームをWebPlayerへ切り替えましょう。
-
+fig 1.6 Change platform default(**PC, Mac & Linux
+Standalone**) to **"WebPlayer"** 
 
 
 ![](images/intro/build_settings.png)
-<br/>図1.6:
+<br/>fig 1.6:
 
 
 
-### Change size game screen
+### Change game screen size
 
-Chanege game screen size to (600x450)
+Change game screen size to (600x450)
 select `Edit -> Project Settings -> Player` and open**Player
 Settings**
 
 
 
 ![](images/intro/edit_project_settings_player.png)
-<br/>図1.7:
+<br/>fig 1.7:
 
 
 Change setting 
@@ -137,7 +135,7 @@ Change setting
 
 
 
-Next, in older to apply screen size, click upper left button in GameView and select(600x450) 
+Next, in order to apply screen size, click upper left button in GameView and select(600x450) 
 
 
 ![](images/intro/selected_screen_size.png)
@@ -158,8 +156,10 @@ Check **2D** button at upper part of SceneView.
 1.5　Finish this setting
 ------------------------------------------
 
-Unityを初めて触る方には慣れない作業かもしれませんがUnityを快適に使うための第一歩です。
+It is the first step to Use Unity comfortable.
 
-今回はチュートリアルという特性上このような設定にしましたが、必ずしもこうしなければならないというわけではありません。
+This is tutorial, so you change same setting this wiki.
 
-チュートリアルが終わったら自分が扱いやすいようにカスタマイズしていきましょう。
+But you don't have to set same setting if you want to use Unity in order to make other game 
+
+After tutorial is finished, customize you want 
