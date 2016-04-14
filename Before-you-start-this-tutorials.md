@@ -37,9 +37,7 @@ Did you download file's? open it as Unity project!
 
 ### Boot up Unity
 
-Macであれば`アプリケーション`にインストールされるUnity.appを、Windowsであればデスクトップに作成されるUnity.exeのショートカットをダブルクリックして開きます。
-
-If your computer is Mac, click in Unity.app in "Application".
+If your computer is Mac, click in Unity.app in `"Application"`.
 If you have Windows, double click Unity.exe in Desktop icon. 
 
 
@@ -51,43 +49,42 @@ If you have Windows, double click Unity.exe in Desktop icon.
 
 ### Select open project
 
-**Project
-Wizard**が開くので`Open Other`ボタンをクリックしましょう。
-
+After open **Project Wizard** click `Open Other`
 
 ![](images/intro/open_other.png)
 
 
 
-`ShootingGame`フォルダを選択してUnityプロジェクトを開きます。
+Select `ShootingGame` directory and open Unity project.
 
-1.4　チュートリアルをやるために環境を整える
+1.4　Setting Unity environment
 ------------------------------------------------------------------
 
-今から快適にチュートリアルを行うためにUnityの環境を図1.3と同じにします。
+Now, set up Unity environment same as fig 1.3
 
 
 
 ![チュートリアルでのUnity環境](images/intro/setup_unity.png)
-<br/>図1.3: チュートリアルでのUnity環境
+<br/>fig 1.3: 's environment in tutorial
 
 
 
-### レイアウトの変更
+### Change layout
 
-#### Unityのレイアウト変更
+#### Change layout in Unity
 
-Unityの「見た目」を同じにするためにレイアウトを変更します。**右上**にあるLayoutボタンをクリックして**2
-by 3**を選択してください。
+Change layout it look same. click Layout button at **upper right** and select **2 by 3**
 
 
 
 ![必ず\<b\>2 by 3\</b\>を選択すること](images/intro/change_layout.png)
-<br/>図1.4: 必ず**2 by 3**を選択すること
+<br/>fig 1.4: You must select **2 by 3**
 
 
 
-#### プロジェクトビューのレイアウト変更
+#### Change project view layout
+
+Click "**=**"
 
 プロジェクトビュー右上の「**≡**」をクリックして**One Column
 Layout**を選択します。
