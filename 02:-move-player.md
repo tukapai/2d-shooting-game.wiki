@@ -5,14 +5,14 @@
 
 ### Rigidbody2D Class
 
-2Dのための物理挙動を行うのに必要なクラスです。重力の影響や、物体の移動はこのクラスを介して行われます。
-詳しくはドキュメントの[Rigidbody2D](http://docs.unity3d.com/ja/current/ScriptReference/Rigidbody2D.html)を御覧ください。
+The Rigidbody2D class essentially provides the same functionality in 2D that the Rigidbody class provides in 3D.
+learn more [Rigidbody2D](http://docs.unity3d.com/ja/current/ScriptReference/Rigidbody2D.html)
 
 
 
 
 
-### Inputクラス
+### Input Class
 
 キーボードやJoyStickなどコントローラーの全ての入力を処理するためのクラスです。モバイルなどでは加速度センサーやジャイロにもアクセスすることが出来ます。
 詳しくはドキュメントの[Input](http://docs.unity3d.com/ja/current/ScriptReference/Input.html)を御覧ください。
@@ -57,10 +57,10 @@ Playerスクリプトコンポーネントをゲームオブジェクトに取�
 さっそく操作キャラとなるプレイヤーを動かしてみましょう。
 今回はキー入力によってプレイヤーを動かします。キー入力は**スクリプトが必須**で**Input**クラスを使用します。
 
-2.2　Prefabからゲームオブジェクトを作成
+2.2　Make GameObject from Prefab
 --------------------------------------------------------------
 
-PrefabからGameObjectを作成します。
+Make GameObject form prefab
 
 
 
