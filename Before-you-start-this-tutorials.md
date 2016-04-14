@@ -65,7 +65,7 @@ Now, set up Unity environment same as fig 1.3
 
 
 ![チュートリアルでのUnity環境](images/intro/setup_unity.png)
-<br/>fig 1.3: 's environment in tutorial
+<br/>fig 1.3: environment in tutorial
 
 
 
@@ -98,9 +98,6 @@ this tutorial select **WebPlayer(Unity)**
 
 Select `File -> Build Settings...` and open window **Project
 Settings**
-
-デフォルトでは**PC, Mac & Linux
-Standalone**の横にUnityロゴマークがあるかと思います。
 
 fig 1.6 Change platform default(**PC, Mac & Linux
 Standalone**) to **"WebPlayer"** 
@@ -139,7 +136,7 @@ Next, in order to apply screen size, click upper left button in GameView and sel
 
 
 ![](images/intro/selected_screen_size.png)
-<br/>図1.9:
+<br/>fig 1.9:
 
 
 
