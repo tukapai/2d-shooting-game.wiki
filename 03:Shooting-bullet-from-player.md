@@ -102,8 +102,6 @@ Duplicate Bullet. Right click on GameObject of Bullet in Hierarchy window, click
 
 
 
-それぞれのBulletを以下のように配置します。 左のBullet: **X -0.14 Y 0 Z
-0** 右のBullet: **X 0.14 Y 0 Z 0**
 Each Bullet place as below. 
 </br>Left Bullet: **X -0.14 Y 0 Z 0**, Right Bullet: **X 0.14 Y 0 Z 0**
 
@@ -224,25 +222,25 @@ public class Player : MonoBehaviour
 	IEnumerator Start ()
 	{
 		while (true) {
-			// 弾をプレイヤーと同じ位置/角度で作成
+			// Bullet make at the same location and angle as a player
 			Instantiate (bullet, transform.position, transform.rotation);
-			// 0.05秒待つ
+			// Wait0.05 second
 			yield return new WaitForSeconds (0.05f);
 		}
 	}
 	
 	void Update ()
 	{
-		// 右・左
+		// Move right and left
 		float x = Input.GetAxisRaw ("Horizontal");
 		
-		// 上・下
+		// Move up and down
 		float y = Input.GetAxisRaw ("Vertical");
 		
-		// 移動する向きを求める
+		// Seek angle of move
 		Vector2 direction = new Vector2 (x, y).normalized;
 		
-		// 移動する向きとスピードを代入する
+		// substitute move angle and speed
 		GetComponent<Rigidbody2D>().velocity = direction * speed;
 	}
 }
@@ -250,30 +248,28 @@ public class Player : MonoBehaviour
 
 
 
-`public GameObject bullet;`というようにpublicで変数を宣言すると、インスペクター上にゲームオブジェクトを格納するための場所が表示されます。
-ここに**PlayerBullet**のPrefabを格納しましょう。
-
+A variable is declared as stated `public GameObject bullet;`, place is shown on Inspector by storing GameObject.
+Prefab of **PlayerBullet** store this place.
 
 
 ![](images/game/03/drag_prefab.png)
-<br/>図3.14:
+<br/>fig3.14:
 
 
 
-さて、ゲームを再生してみましょう。弾が発射されていますか？
-
+As a test, play back game. bullet is launched?
 
 
 ![](images/game/03/end.png)
-<br/>図3.15:
+<br/>fig3.15:
 
 
 
-3.4　スプライトの描画順
+3.4　Sequence drawing of Sprite
 ----------------------------------------------
 
 弾が発射されるようになりましたが、ここで気になる点があります。弾がプレイヤーの上に表示されてしまっています。これでは発射口からたまが出ていることにならず違和感を覚えます。
-
+A bullet to be launched, but There is a doubtful part. 
 
 
 
