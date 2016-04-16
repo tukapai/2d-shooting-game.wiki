@@ -265,34 +265,35 @@ As a test, play back game. bullet is launched?
 
 
 
-3.4　Sequence drawing of Sprite
+3.4　Sequence rendering of Sprite
 ----------------------------------------------
 
 弾が発射されるようになりましたが、ここで気になる点があります。弾がプレイヤーの上に表示されてしまっています。これでは発射口からたまが出ていることにならず違和感を覚えます。
-A bullet to be launched, but There is a doubtful part. 
+A bullet to be launched, but There is a feeling strange part. A bullet is above player. At this rate, a bullet doesn't seem to shot from the firing ports.
 
 
 
 
 ![弾がプレイヤーの上に表示されている状態](images/game/03/bad_layer_order.png)
-<br/>図3.16: 弾がプレイヤーの上に表示されている状態
+<br/>図3.16: A bullet is above player.
 
 
 
 
 
 ![弾がプレイヤーの下に表示されている状態](images/game/03/good_layer_order.png)
-<br/>図3.17: 弾がプレイヤーの下に表示されている状態
+<br/>図3.17: A bullet is under player.
 
 
 
 
 
-### **Sorting Layer (ソーティングレイヤー)**
+### **Sorting Layer**
 
 スプライトの描画順を変更するには**Sorting Layer**を使用します。
 `Edit -> Project Settings -> Tags and Layers`を選択してください。
-
+Change sequence of rendering, use **Sorting Layer**.
+`Edit -> Project Settings -> Tags and Layers`
 
 
 ![](images/game/03/tags_and_layers.png)
@@ -301,7 +302,8 @@ A bullet to be launched, but There is a doubtful part.
 
 「**+**」ボタンを押してレイヤーを追加します。レイヤー名が**Bullet**と**Player**の2つを作成します。
 **必ず順序は上からDefault、Bullet、Playerにしてください。この順序が描画順になります。**
-
+Push **"+"** button and add layer. Make 2 Layer,  named **Bullet** and **Player**.
+**Layer sequence must be Default, Bullet, Player. This sequence is rendering sequence.
 
 
 ![](images/game/03/add_sorting_layer.png)
@@ -311,7 +313,8 @@ A bullet to be launched, but There is a doubtful part.
 次に、先ほど追加したSorting Layerを適用します。
 PlayerBulletブレハブの中のBulletを2つ選択し、インスペクターにあるSorting
 LayerをDefaultからBulletへ変更します。
-
+Added Sorting Layer just now is applied.
+Select 2 Bullet in Prefabs of PlayerBullet, Sorting Layer change Default to Bullet in Inspector.
 
 
 ![](images/game/03/set_sorting_layers_1.png)
@@ -320,7 +323,7 @@ LayerをDefaultからBulletへ変更します。
 
 Playerゲームオブジェクトを選択し、インスペクターにあるSorting
 LayerをDefaultからPlayerへ変更します。
-
+Select GameObject of Player, Sorting Layer change Default to Player in Inspector.
 
 
 ![](images/game/03/set_sorting_layers_2.png)
@@ -329,9 +332,12 @@ LayerをDefaultからPlayerへ変更します。
 
 ゲームを再生してみましょう。弾がプレイヤーの下に描画されるようになったはずです。
 最後に、PlayerのPrefabを更新しましょう。
+As a test play back the game. A bullet is under player.
+Finally, push **Apply**. Update Prefab of Player.
 
-### 第03回終わり
+### Finish part 01
 
-今回はここで終了です。つまずいてしまった方はプロジェクトファイルをダウンロードして新たな気持ちで次の回へ進みましょう。
 
-[今回のプロジェクトファイルをダウンロード](project/game_03_ShootingGame.zip)
+This part is finished. If you get stuck, Download below project file and next part.
+
+[Download file that project file in this part](project/game_03_ShootingGame.zip)
