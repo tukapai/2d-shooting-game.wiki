@@ -67,37 +67,39 @@ Polygon Collider 2Dはメッシュを基準としてコライダーの形状を�
 
 デフォルトではメッシュを基準としてコライダーが生成されます。メッシュの形状はTexture
 Import Settingsである程度編集可能です。
+In default, Collider generates based on mesh. The shape of the mesh is able to edit by Texture Import Settings.
 
 
 ![Texture TypeをAdvancedにしてMeshTypeやExtrude
 Edgesを編集する](images/game/05/sprite_mesh.png)
-<br/>図5.4: Texture TypeをAdvancedにしてMeshTypeやExtrude Edgesを編集する
-
+<br/>図5.4: Texture Type change Advanced and edit MeshType, Extrude Edges.
 
 
 
 
 そこでコライダーの形状を編集してみましょう。編集はshiftを押しながら編集することが可能です。
+Edit the shape of the Collider. Collider is able to edit by pushing shift key. 
 
 
-
-### Polygon Collider 2Dを編集する
+### Edit Polygon Collider 2D
 
 コライダーの編集はPolygon Collider 2Dコンポーネントの「Edit Collider」ボタンを押すことで有効になります。
+Collider is able to edit in component Polygon Collider 2D by pushing "Edit Collider" button.
 
 ![Polygon Collider 2Dコンポーネントの「Edit Collider」ボタン](images/game/05/edit_collider_button.png)
-<br/>図5.5:
-Polygon Collider 2Dコンポーネントの「Edit Collider」ボタン
+<br/>図5.5: "Edit Collider" button in component Polygon Collider 2D
 
 
 
-#### 編集の仕方
+#### How to edit
 
 マウスをコライダーの緑色の線に近づけると緑色の■が表示されるので、これをクリックするとその部分を頂点として動かすことが可能です。新しい頂点を作りたい場合は、ハイライトされている緑の辺にカーソルを近づけると新しい■が表示されるので、これをドラッグすればOKです。■を削除したい場合は、Ctrl(Cmd)を押しながらカーソルを■に近づけると赤く表示されるので、その状態でクリックすれば削除出来ます。
-
+When a mouse pointer is brought close to a green line of a collider, green ■ appear. By clicking green ■, ■ is able to move the peak in the part.
+When new peak make on green line, cursor is brought close to a　green line and appear ■, so when a drug does ■, it's OK.
+If  delete ■, clicked while pressing a command key.
 
 ![](images/game/05/edit_polygon_colider2D.png)
-<br/>図5.6:
+<br/>fig5.6:
 
 
 
@@ -106,11 +108,11 @@ Polygon Collider 2Dコンポーネントの「Edit Collider」ボタン
 
 
 ![](images/game/05/custom_polygon_collider2D_1.png)
-<br/>図5.7:
+<br/>fig5.7:
 
 
 
-### トリガーにする
+### Change Trigger
 
 Enemyをトリガーにします。**Polygon Collider 2D**の**Is
 Trigger**にチェックを付けてください。
