@@ -655,9 +655,12 @@ When changing the setting of parent, Child element can also apply it together. D
 **Layer Collision
 Matrix**によって、ある程度の当たり判定の制御は行うことが可能になりました。
 ですが今回は、**特定の場合だけ当たり判定を無視したい**という状況が発生します。`プレイヤーが爆発してしまっている理由`で話したような時です。
-
+Control of some degree **Layer Collision Matrix** became possible by Collision Detection.
+But **Collision Detection ignore only specific case** occur this time.
+I explain in `Why Player is exploded?`.
 
 #### DestroyAreaに当たった時、OnTriggerExit2Dは呼び出したいけどOnTriggerEnter2Dは呼び出したくない！
+When Player hit DestroyArea, want to invoke OnTriggerExit2D, and not OnTriggerEnter2D.
 
 今回はその方法の１つとして、スクリプトで対処する方法をご紹介します。
 レイヤー情報を**gameObject**から取得することが可能です。取得できるのは数値なので、数値からProject
