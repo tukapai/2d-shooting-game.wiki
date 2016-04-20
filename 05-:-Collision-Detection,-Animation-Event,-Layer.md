@@ -247,19 +247,19 @@ public class Spaceship : MonoBehaviour
 	// Prefab of explosion
 	public GameObject explosion;
 	
-	// 爆発の作成
+	// make explosion
 	public void Explosion ()
 	{
 		Instantiate (explosion, transform.position, transform.rotation);
 	}
 	
-	// 弾の作成
+	// make bullet
 	public void Shot (Transform origin)
 	{
 		Instantiate (bullet, origin.position, origin.rotation);
 	}
 	
-	// 機体の移動
+	// move spaceship
 	public void Move (Vector2 direction)
 	{
 		GetComponent<Rigidbody2D>().velocity = direction * speed;
@@ -270,16 +270,16 @@ public class Spaceship : MonoBehaviour
 
 
 PlayerとEnemyのそれぞれ、インスペクター上でSpaceshipにExplosionのPrefabを格納してください。
-
+In inspector, Explosion store Prefab of Spaceship each of Player and Enemy.
 
 
 ![](images/game/05/spaceship_explosion.png)
-<br/>図5.15:
+<br/>fig5.15:
 
 
 
 Playerの当たり判定を検出するために、コードを追加します。
-
+Add code in order to detect Collision Detection of Player.
 
 
 Player.cs
@@ -290,49 +290,49 @@ using System.Collections;
 
 public class Player : MonoBehaviour
 {
-    // Spaceshipコンポーネント
+    // Spaceship component
     Spaceship spaceship;
 
     IEnumerator Start ()
     {
-        // Spaceshipコンポーネントを取得
+        // get Spaceship component
         spaceship = GetComponent<Spaceship> ();
 
         while (true) {
 
-            // 弾をプレイヤーと同じ位置/角度で作成
+            // bullet made at the same player as a location and angle.
             spaceship.Shot (transform);
 
-            // shotDelay秒待つ
+            // wait for input shotDelay
             yield return new WaitForSeconds (spaceship.shotDelay);
         }
     }
 
     void Update ()
     {
-        // 右・左
+        // right and left
         float x = Input.GetAxisRaw ("Horizontal");
 
-        // 上・下
+        // up to down
         float y = Input.GetAxisRaw ("Vertical");
 
-        // 移動する向きを求める
+        //seek direction moving
         Vector2 direction = new Vector2 (x, y).normalized;
 
-        // 移動
+        // move
         spaceship.Move (direction);
     }
 
-    // ぶつかった瞬間に呼び出される
+    // ぶつかった瞬間に呼び出されるinvoke when hit in a moment
     void OnTriggerEnter2D (Collider2D c)
     {
-        // 弾の削除
+        // 弾の削除delete bullet
         Destroy(c.gameObject);
 
-        // 爆発する
+        // explode
         spaceship.Explosion();
 
-        // プレイヤーを削除
+        // delete Player
         Destroy (gameObject);
     }
 }
@@ -342,36 +342,37 @@ public class Player : MonoBehaviour
 
 この状態でゲームを再生してみましょう。
 エネミーの弾に当たると爆発はしますが爆発が延々と続くはずです。
-
+Play back game in this condition
 
 
 ![](images/game/05/explode_forever.png)
 
 
 
-5.5　爆発の制御
+5.5　爆発の制御Control of explosion
 --------------------------------------
 
-### アニメーションのループ設定
+### setting loop of animation
 
 **Explode**のアニメーションファイルを選択し、インスペクター上に表示される**「Loop
 Time」**のチェックを外してください。
 こうすることで爆発のアニメーションは1回のみ再生されます。
-
+Select Animation file of **Explode**, remove check of **「Loop Time」** in Inspector.
 
 
 ![](images/game/05/loop_time.png)
 
 
 
-5.6　爆発した後のゲームオブジェクト削除
+5.6　After ExplodeDelete GAmeObject
 --------------------------------------------------------------
 
 爆発のアニメーションがループしなくなったとしても、爆発のゲームオブジェクトは残り続けます。
 そこでアニメーションが終わった後、スクリプトの`Destroy`関数を使用してゲームオブジェクトを削除します。
 **Explosion.cs**ファイルを作成し、ExplosionのPrefabにアタッチしてください。
-
-
+If Animation is to be out of loop, GameObject stay behind.
+So animation finished and delete GameObject to use function `Destroy` in script.
+Make file **Explosion.cs** and attach Prefab in Explosion.
 
 ![](images/game/05/attach_explosion_script.png)
 
@@ -395,19 +396,19 @@ public class Explosion : MonoBehaviour
 
 
 
-### アニメーションイベント
+### Animation Event
 
 アニメーションが終わった後、**Explosion.cs**の**OnAnimationFinishメソッド**を呼び出すようにします。
 `Window -> Animation`を選択して、Animationビューを表示させます。
-
-
+After animation is ended, invoke **OnAnimationFinish method** in **Explosion.cs**.
+Select `Window -> Animation` and display Animation view.
 
 ![](images/game/05/menu_animation.png)
 
 
 
 表示されたAnimationビューのタブ部分をドラッグすると他のタブ部分へ移動することが出来ます。
-
+When Animation view tag drag, move to another tab.
 
 
 ![](images/game/05/drag_animation_tab.png)
@@ -415,7 +416,7 @@ public class Explosion : MonoBehaviour
 
 
 次に、Explosionプレハブをシーンへドラッグして、ゲームオブジェクトを作成します。
-
+So Explosion Prefab drag to Scene, make GameObject.
 
 
 ![](images/game/05/drag_explosion_prefab.png)
@@ -423,7 +424,7 @@ public class Explosion : MonoBehaviour
 
 
 **Explosionのゲームオブジェクトを選択したままで**AnimationビューにExplodeの情報が表示されていることを確認して下さい。
-
+Confirm that information on Explode is displayed to Animation view **while selecting Explosion GameObject**.
 
 
 ![](images/game/05/select_explosion_gameobject.png)
@@ -431,18 +432,19 @@ public class Explosion : MonoBehaviour
 
 
 AnimationEventを追加します。図5.17を見ながらイベントの追加を行ってください。
-
+Add AnimationEvent while referring fig 5.17.
 
 
 ![](images/game/05/add_animation_event.png)
-<br/>図5.16:
+<br/>fig5.16:
 
 
 
 イベントの追加が終わったら**Explosionのゲームオブジェクト**を削除します。
 ゲームを再生して、爆発後、Explosionが削除されていることを確認して下さい。
+After Event add, delete **Explosion GameObject**
 
-5.7　弾とエネミーが削除されるエリアを作る
+5.7　The area where a bullet and an enemy are eliminated is made.
 ----------------------------------------------------------------
 
 今のままだと発射した弾やエネミーは延々と画面の外へ移動してしまいます。
@@ -450,18 +452,20 @@ AnimationEventを追加します。図5.17を見ながらイベントの追加�
 **空のGameObject**を作成し、名前を**DestroyArea**としました。さらに**Box
 Collider 2D**をアタッチします。 **Is Trigger**にチェックを入れ、**Sizeは
 X 9 Y 7** とします。
-
-
+If it's the condition now, launched bullet and enemy move to outside of a screen endlessly.
+So make the area where a bullet and an enemy are eliminated.
+Make **Empty GameObject** and named **DestroyArea**. 
+Attach **Box Collider 2D** and Check **Is Trigger**.
+**Size input X 9 Y 7**
 
 ![](images/game/05/create_destroyarea.png)
-<br/>図5.17:
+<br/>fig5.17:
 
 
 
 このDestroyAreaに弾が当たり、**DestroyArea外に出てしまったら**削除されるようにします。
 **DestroyArea.cs**を作成し、DestroyAreaにアタッチします。
-
-
+When Bullet hit DestroyArea, **if bullet go out of DestroyArea**, DestroyArea makes that bullet will be eliminated.
 
 DestroyArea.cs
 
@@ -486,55 +490,59 @@ public class DestroyArea : MonoBehaviour
 
 
 再生して確認してみましょう。
-
+Play back and confirm.
 
 
 ![](images/game/05/bad_play_destroyarea.png)
-<br/>図5.18:
+<br/> fig5.18:
 
 
 
 再生と同時にプレイヤーが爆発しているはずです。それと同時にDestroyAreaが削除されています。
+Playing back and Player is exploded. At the same time, DestroyArea is eliminated.
 
 
-
-### プレイヤーが爆発してしまっている理由
+### Why Player is exploded?
 
 原因は単純で、**Player.cs**に記述している**OnTriggerEnter2D**メソッドが呼ばれてしまっているためです。このためDestroyAreaも削除されてしまっています。
 少し難しい話になりますが、最初からゲームオブジェクトがコライダー内にあるとしても**OnTriggerEnter2D**は必ず呼ばれます。
-
+Cause is simply. **OnTriggerEnter2D** method is described **Player.cs** is invoked. therefore DestroyArea is eliminated.
+If GameObject is in Collider, **OnTriggerEnter2D** must be invoked.
 
 
 この問題を解決する方法の１つとして、**レイヤー**を使います。
+**layer** is used as one of the ways to solve this problem.
 
-### レイヤーで当たり判定の制御
+### レイヤーで当たり判定の制御Control Collision Detection in Layer
 
 当たり判定を行うためにコライダーをゲームオブジェクトにアタッチしますが、必ずしも全てのコライダー同士で当たり判定が発生するとは限りません。少なくとも今回のシューティングゲームでは以下のように当たり判定に制限を設けなければいけません。
+Attach Collider in GameObject in order to detect Collision Detection, but Collision Detection may not always generate any Collider.
 
 
 
 ``` {.emlist}
- 1: プレイヤーの弾とプレイヤーは当たらない
- 2: エネミーの弾とエネミーは当たらない
- 3: プレイヤーの弾とエネミーの弾は当たらない
- 4: プレイヤーの弾同士は当たらない
- 5: エネミーの弾同士は当たらない
- 6: エネミー同士は当たらない
- 7: プレイヤー同士は当たらない
+ 1: Don't hit PlayerBullet and Playerプレイヤーの弾とプレイヤーは当たらない
+ 2: Don't hit EnemyBullet and Enemyエネミーの弾とエネミーは当たらない
+ 3: Don't hit PlayerBullet and EnemyBulletプレイヤーの弾とエネミーの弾は当たらない
+ 4: Don't hit PlayerBulletsプレイヤーの弾同士は当たらない
+ 5: Don't hit EnemyBulletsエネミーの弾同士は当たらない
+ 6: Don't hit Enemysエネミー同士は当たらない
+ 7: Don't hit Playersプレイヤー同士は当たらない
 ```
 
 
 
 これらの制限を行う上で最も簡単なのが**レイヤーで当たり判定を制御することです。**
+When doing the restriction above‐mentioned, the easiest way is to control Collision Detection by a layer.
 
-#### レイヤーの設定
+#### レイヤーの設定Setting Layer
 
 レイヤーを使うために、レイヤーの登録を行います。`Edit → Project Settings → Tags and Layers`を選択してください。
-
+In order to use Layer, register Layer. `Edit → Project Settings → Tags and Layers`
 
 
 ![](images/game/05/tag_and_layers.png)
-<br/>図5.19:
+<br/>fig5.19:
 
 
 
@@ -544,11 +552,12 @@ public class DestroyArea : MonoBehaviour
 
 レイヤーは一部の制限を設けるために使用することが多い機能です。今回のような当たり判定やカメラの描画、ライトの光など様々な用途があります。
 詳しくは[Layers](http://docs.unity3d.com/ja/current/Components/Layers.html)を御覧ください。
-
-
+Layer is the often used function to set up some restriction.
+There are various uses in Collision Detection and rendering of camera and and light of camera.
+Please refer document [Layers](http://docs.unity3d.com/ja/current/Components/Layers.html) for more information.
 
 今回はレイヤーを6つ用意します。
-
+This time, 6 Layer is prepared.
 
 
 ``` {.emlist}
@@ -564,33 +573,37 @@ public class DestroyArea : MonoBehaviour
 
 
 ![](images/game/05/layer_list.png)
-<br/>図5.20:
+<br/>fig5.20:
 
 
 
-#### レイヤーで当たり判定の制御
+#### レイヤーで当たり判定の制御Control Collision Detection by the Layer
 
 先程登録したレイヤーで当たり判定の制御を行います。**Edit → Project
 Settings → Physics 2D**を選択してください。
-
+Collision Detection is controlled by the Layer registered a short while ago.
+**Edit → Project Settings → Physics 2D**
 
 
 ![](images/game/05/physics2D.png)
-<br/>図5.21:
+<br/>fig5.21:
 
 
 
 **Layer Collision
 Matrix**を使い、レイヤー同士の当たり判定を行うかどうかの設定をします。デフォルトでは全てにチェックが付いています。これを図5.23のようにチェックを外してください。
-
+**Layer Collision Matrix** is used in order to detect Collision Detection 
+Setting of whether Collision Detection between the layers is detected using **Layer Collision Matrix**.
+All check default. Check remove referring fig5.23.
 
 
 ![チェクを外すとそのレイヤー同士は当たり判定がなくなる](images/game/05/layer_collision_matrix.png)
-<br/>図5.22: チェクを外すとそのレイヤー同士は当たり判定がなくなる
+<br/>図5.22: チェクを外すとそのレイヤー同士は当たり判定がなくなるCheck remove, Collision Detection between the layer is invalid.
 
 
 
 以下の画像のようにそれぞれのGameObject、Prefabにレイヤーを設定しましょう。
+A layer is set as each of GameObject and Prefab like the following figure.
 
 
 
@@ -600,13 +613,14 @@ Matrix**を使い、レイヤー同士の当たり判定を行うかどうかの
 
 
 
-### 子要素も全て適用する
+### Child also apply it together. 
 
 親の設定を変更した時、子要素もまとめて適用できることがあります。その時は図5.24のようなダイアログが表示されます。
+When changing the setting of parent, Child element can also apply it together. Display dialog like fig5.24.
 
 
 ![子要素のレイヤーをまとめて変更するかのダイアログ](images/game/05/apply_all.png)
-<br/>図5.23: 子要素のレイヤーをまとめて変更するかのダイアログ
+<br/>fig5.23: 子要素のレイヤーをまとめて変更するかのダイアログThe dialogue of whether the layer of a child element is changed together
 
 
 
@@ -636,11 +650,12 @@ Matrix**を使い、レイヤー同士の当たり判定を行うかどうかの
 
 
 
-### スクリプトでレイヤー制御
+### スクリプトでレイヤー制御Control layer by script
 
 **Layer Collision
 Matrix**によって、ある程度の当たり判定の制御は行うことが可能になりました。
 ですが今回は、**特定の場合だけ当たり判定を無視したい**という状況が発生します。`プレイヤーが爆発してしまっている理由`で話したような時です。
+
 
 #### DestroyAreaに当たった時、OnTriggerExit2Dは呼び出したいけどOnTriggerEnter2Dは呼び出したくない！
 
