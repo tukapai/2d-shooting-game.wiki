@@ -95,7 +95,7 @@ Collider is able to edit in component Polygon Collider 2D by pushing "Edit Colli
 
 マウスをコライダーの緑色の線に近づけると緑色の■が表示されるので、これをクリックするとその部分を頂点として動かすことが可能です。新しい頂点を作りたい場合は、ハイライトされている緑の辺にカーソルを近づけると新しい■が表示されるので、これをドラッグすればOKです。■を削除したい場合は、Ctrl(Cmd)を押しながらカーソルを■に近づけると赤く表示されるので、その状態でクリックすれば削除出来ます。
 When a mouse pointer is brought close to a green line of a collider, green ■ appear. By clicking green ■, ■ is able to move the peak in the part.
-When new peak make on green line, cursor is brought close to a　green line and appear ■, so when a drug does ■, it's OK.
+When new peak make on green line, cursor is brought close to a　green line and appear ■, so drug ■.
 If  delete ■, clicked while pressing a command key.
 
 ![](images/game/05/edit_polygon_colider2D.png)
@@ -116,44 +116,46 @@ If  delete ■, clicked while pressing a command key.
 
 Enemyをトリガーにします。**Polygon Collider 2D**の**Is
 Trigger**にチェックを付けてください。
+Make Enemy to Trigger. Check **Is Trigger** in **Polygon Collider 2D**.
 
 
 
 ![](images/game/05/enemy_is_trigger.png)
-<br/>図5.8:
+<br/>fig5.8:
 
 
 
-5.3　弾に当たり判定を付ける
+5.3　Give Collider Detection the Bullet
 --------------------------------------------------
 
-### コライダーをアタッチ
+### Attach Collider
 
 PlayerBulletの2つのBulletには**Polygon Collider
 2D**を、EnemyBulletには**Circle Collider 2D**をアタッチします。 Circle
-Collider 2Dの**Rudiusを0.14**にしてスプライトと同じ大きさにしましょう。
-
+Collider 2Dの**Radiusを0.14**にしてスプライトと同じ大きさにしましょう。
+Attach **Polygon Collider 2D** in Bullet each other in PlayerBullet,**Circle Collider 2D** in EnemyBullet.
+Make **Radius input 0.14** and make it the same size as Circle Collider 2D.
 
 
 ![](images/game/05/collider-bullets.png)
-<br/>図5.9:
+<br/>fig5.9:
 
 
 
 同じ形状のコライダーを作成するのは手間がかかるので片方ができたら**Copy
 Component**でコピーして**Paste Component
 Values**を使うようにしましょう。
+I take time and effort to make Collider with the same shape. **Copy Component** and **Paste Component
+Values**.
 
 
+### Copy Component
 
-### コンポーネントをコピーする
-
-<br/>図5.11のようにコンポーネントの文字上で右クリック、または歯車をクリックするとメニューが表示されます。
-このメニューはコンポーネントを操作するためのものです。
+<br/>fig5.11のようにコンポーネントの文字上で右クリック、または歯車をクリックするとメニューが表示されます。このメニューはコンポーネントを操作するためのものです。When click on component character or click gear icon, appear menu like fig5.11.This menu is in order to control Component.
 
 
 ![](images/game/05/copy_component.png)
-<br/>図5.10:
+<br/>fig5.10:
 
 
 
@@ -162,14 +164,14 @@ Values**を使うようにしましょう。
 
 
 ![同じ内容のコンポーネントを追加する](images/game/05/paste_component_as_new.png)
-<br/>図5.11: 同じ内容のコンポーネントを追加する
+<br/>図5.11: Add the same contents Component
 
 
 
 
 
 ![コンポーネントの値を同じにする](images/game/05/paste_component_values.png)
-<br/>図5.12: コンポーネントの値を同じにする
+<br/>fig5.12: Make the same numerical value
 
 
 
@@ -177,24 +179,24 @@ Values**を使うようにしましょう。
 
 
 
-### トリガーにする
+### Make Trigger
 
 コライダーをトリガーにします。PlayerBulletの2つのBulletとEnemyBulletのコライダーの**Is
 Trigger**にチェックを入れてください。
-
+Collider makes Trigger. Collider that Bullet each other in PlayerBullet and EnemyBullet is checked **Is Trigger**.
 
 
 
 
 ![](images/game/05/is_trigger_polygon.png)
-<br/>図5.13:
+<br/>fig5.13:
 
 
 
 
 
 ![](images/game/05/is_trigger_circle.png)
-<br/>図5.14:
+<br/>fig5.14:
 
 
 
@@ -202,23 +204,24 @@ Trigger**にチェックを入れてください。
 
 ここまで出来たらPrefabを更新してそれぞれの弾をシーン上から削除しましょう。
 
-5.4　スクリプトから当たり判定を検出する
+5.4　スクリプトから当たり判定を検出するDetect Collision Detection in script
 --------------------------------------------------------------
 
 スクリプトからトリガーの当たり判定を取得するには**「OnTriggerEnter2D」「OnTriggerStay2D」「OnTriggerExit2D」**の3つを使用します。
+Acquire Collision Detection trigger in script, need to use **"OnTriggerEnter2D""OnTriggerStay2D""OnTriggerExit2D"**
 
 
-
-### 「OnTriggerEnter2D」「OnTriggerStay2D」「OnTriggerExit2D」
+### "OnTriggerEnter2D""OnTriggerStay2D""OnTriggerExit2D」"
 
 トリガーの当たり判定を取得するメソッドは「OnTriggerEnter2D」「OnTriggerStay2D」「OnTriggerExit2D」の３種類あります。これらは条件に合わせて使い分けるようにしてください。
 詳しくは[MonoBehaviour](http://docs.unity3d.com/ja/current/ScriptReference/MonoBehaviour.html)を御覧ください。
-
+Method of acquire Collision Detection trigger is 3 kinds. Use these appropriately according to the condition.
+Please refer document [MonoBehaviour](http://docs.unity3d.com/ja/current/ScriptReference/MonoBehaviour.html) for more information.
 
 
 今回は「プレイヤーは何かに当たったら爆発する」という仕様のもと実装していきます。
 まず、**Spaceship.cs**にExplosionゲームオブジェクトを作成するためのコードを記述します。
-
+This time, Player is implemented by the specification as "hit something and explode".
 
 
 Spaceship.cs
@@ -229,19 +232,19 @@ using UnityEngine;
 [RequireComponent(typeof(Rigidbody2D))]
 public class Spaceship : MonoBehaviour
 {
-	// 移動スピード
+	// move speed
 	public float speed;
 	
-	// 弾を撃つ間隔
+	// shoot delay
 	public float shotDelay;
 	
-	// 弾のPrefab
+	// Prefab of bullet
 	public GameObject bullet;
 	
-	// 弾を撃つかどうか
+	// whether shoot or on't shoot
 	public bool canShot;
 	
-	// 爆発のPrefab
+	// Prefab of explosion
 	public GameObject explosion;
 	
 	// 爆発の作成
