@@ -357,8 +357,8 @@ Play back game in this condition
 **Explode**のアニメーションファイルを選択し、インスペクター上に表示される**「Loop
 Time」**のチェックを外してください。
 こうすることで爆発のアニメーションは1回のみ再生されます。
-Select Animation file of **Explode**, remove check of **「Loop Time」** in Inspector.
-
+Select Animation file of **Explode**, remove check of **"Loop Time"** in Inspector.
+By doing this, explosion animation play back only once.
 
 ![](images/game/05/loop_time.png)
 
@@ -442,7 +442,8 @@ Add AnimationEvent while referring fig 5.17.
 
 イベントの追加が終わったら**Explosionのゲームオブジェクト**を削除します。
 ゲームを再生して、爆発後、Explosionが削除されていることを確認して下さい。
-After Event add, delete **Explosion GameObject**
+After Event add, delete **Explosion GameObject**.
+Play back the game, confirm **Explosion GameObject** eliminate after explosion.
 
 5.7　The area where a bullet and an enemy are eliminated is made.
 ----------------------------------------------------------------
@@ -456,7 +457,7 @@ If it's the condition now, launched bullet and enemy move to outside of a screen
 So make the area where a bullet and an enemy are eliminated.
 Make **Empty GameObject** and named **DestroyArea**. 
 Attach **Box Collider 2D** and Check **Is Trigger**.
-**Size input X 9 Y 7**
+**Size input X 9 Y 7**.
 
 ![](images/game/05/create_destroyarea.png)
 <br/>fig5.17:
@@ -466,6 +467,7 @@ Attach **Box Collider 2D** and Check **Is Trigger**.
 このDestroyAreaに弾が当たり、**DestroyArea外に出てしまったら**削除されるようにします。
 **DestroyArea.cs**を作成し、DestroyAreaにアタッチします。
 When Bullet hit DestroyArea, **if bullet go out of DestroyArea**, DestroyArea makes that bullet will be eliminated.
+Make **DestroyArea.cs**, attach DestroyArea.
 
 DestroyArea.cs
 
@@ -511,12 +513,12 @@ If GameObject is in Collider, **OnTriggerEnter2D** must be invoked.
 
 
 この問題を解決する方法の１つとして、**レイヤー**を使います。
-**layer** is used as one of the ways to solve this problem.
+**Layer** is used as one of the ways to solve this problem.
 
 ### レイヤーで当たり判定の制御Control Collision Detection in Layer
 
 当たり判定を行うためにコライダーをゲームオブジェクトにアタッチしますが、必ずしも全てのコライダー同士で当たり判定が発生するとは限りません。少なくとも今回のシューティングゲームでは以下のように当たり判定に制限を設けなければいけません。
-Attach Collider in GameObject in order to detect Collision Detection, but Collision Detection may not always generate any Collider.
+Attach Collider in GameObject in order to detect Collision Detection, but Collision Detection may not always generate any each Colliders. I have to hold restriction for Collision Detection as follows in this shooting game at least.
 
 
 
@@ -533,7 +535,7 @@ Attach Collider in GameObject in order to detect Collision Detection, but Collis
 
 
 これらの制限を行う上で最も簡単なのが**レイヤーで当たり判定を制御することです。**
-When doing the restriction above‐mentioned, the easiest way is to control Collision Detection by a layer.
+When doing the restriction above‐mentioned, the easiest way is **to control Collision Detection by a layer**.
 
 #### レイヤーの設定Setting Layer
 
@@ -603,7 +605,7 @@ All check default. Check remove referring fig5.23.
 
 
 以下の画像のようにそれぞれのGameObject、Prefabにレイヤーを設定しましょう。
-A layer is set as each of GameObject and Prefab like the following figure.
+A layer set as each of GameObject and Prefab like the following figure.
 
 
 
@@ -666,7 +668,10 @@ When Player hit DestroyArea, want to invoke OnTriggerExit2D, and not OnTriggerEn
 レイヤー情報を**gameObject**から取得することが可能です。取得できるのは数値なので、数値からProject
 Settingsの**Tags and Layers**で設定したレイヤー名を取得します。
 ここで気をつけて欲しいのはプレイヤーはエネミーとエネミーの弾２つに当たり判定があるということです。
-
+There is a way to deal with a script as one of ways.
+Layer information is able to get from **gameObject**.
+It's a figure that it can be gotten, so the layer name set in **Tags and Layers** in Project Settings from the numerical value is gotten.
+Here I want you to take care, Player have 2 Collision Detection Enemy and EnemyBullet.
 
 
 Player.cs
@@ -677,59 +682,59 @@ using System.Collections;
 
 public class Player : MonoBehaviour
 {
-    // Spaceshipコンポーネント
+    // Spaceship component
     Spaceship spaceship;
 
     IEnumerator Start ()
     {
-        // Spaceshipコンポーネントを取得
+        // get Spaceship component
         spaceship = GetComponent<Spaceship> ();
 
         while (true) {
 
-            // 弾をプレイヤーと同じ位置/角度で作成
+            // Bullet make at the same location and angle as a player
             spaceship.Shot (transform);
 
-            // shotDelay秒待つ
+            // wait for input shotDelay
             yield return new WaitForSeconds (spaceship.shotDelay);
         }
     }
 
     void Update ()
     {
-        // 右・左
+        // right and left
         float x = Input.GetAxisRaw ("Horizontal");
 
-        // 上・下
+        // up to down
         float y = Input.GetAxisRaw ("Vertical");
 
-        // 移動する向きを求める
+        // seek direction moving
         Vector2 direction = new Vector2 (x, y).normalized;
 
-        // 移動
+        // move
         spaceship.Move (direction);
     }
 
-    // ぶつかった瞬間に呼び出される
+    // invoke when hit in a moment
     void OnTriggerEnter2D (Collider2D c)
     {
-        // レイヤー名を取得
+        // get Layer name
         string layerName = LayerMask.LayerToName(c.gameObject.layer);
 
-        // レイヤー名がBullet (Enemy)の時は弾を削除
+        // if layer name is Bullet (Enemy), delete bullet
         if( layerName == "Bullet (Enemy)")
         {
-            // 弾の削除
+            // delete bullet
             Destroy(c.gameObject);
         }
 
-        // レイヤー名がBullet (Enemy)またはEnemyの場合は爆発
+        // if layer name is Bullet (Enemy) or Enemy, explode Player
         if( layerName == "Bullet (Enemy)" || layerName == "Enemy")
         {
-            // 爆発する
+            // explode
             spaceship.Explosion();
 
-            // プレイヤーを削除
+            // delete Player
             Destroy (gameObject);
         }
     }
@@ -739,21 +744,23 @@ public class Player : MonoBehaviour
 
 
 設定を終えたらゲームを再生します。プレイヤーが削除されなくなりました。
-
+Setting finish, play back the game. Player isn't eliminated.
 
 
 ![](images/game/05/good_play_destroyarea.png)
-<br/>図5.24:
+<br/>fig5.24:
 
 
 
-### エネミーの当たり判定
+### Enemy Collision Detection
 
 エネミーを**プレイヤーの弾に当たったら爆発**させ、同時にエネミーを削除します。
 コードの追加はプレイヤーと同じくDestroyAreaを考慮し、`spaceship.Explosion()`を呼び出してExplosionのプレハブから爆発アニメーションを作成します。
 そして最後にDestroyでエネミーを削除します。
-
-
+Enemy explode **when hit PlayerBullet**, Enemy delete at the same time.
+Addition of a cord, like a player, DestroyArea is considered, Explosion animation make by Explosion Prefab 
+`spaceship.Explosion()` invoke and explosion animation make from Explosion Prefab.
+At last, Enemy eliminate by Destroy.
 
 Enemy.cs
 
@@ -763,54 +770,54 @@ using System.Collections;
 
 public class Enemy : MonoBehaviour
 {
-    // Spaceshipコンポーネント
+    // Spaceship component
     Spaceship spaceship;
 
     IEnumerator Start ()
     {
 
-        // Spaceshipコンポーネントを取得
+        // get Spaceship component
         spaceship = GetComponent<Spaceship> ();
 
-        // ローカル座標のY軸のマイナス方向に移動する
+        // Enemy move to the minus direction of a Y axis of a local coordinate.
         spaceship.Move (transform.up * -1);
 
-        // canShotがfalseの場合、ここでコルーチンを終了させる
+        // If canShot is false, coroutine finish.
         if (spaceship.canShot == false) {
             yield break;
         }
 
         while (true) {
 
-            // 子要素を全て取得する
+            // Get all child elements
             for (int i = 0; i < transform.childCount; i++) {
 
                 Transform shotPosition = transform.GetChild(i);
 
-                // ShotPositionの位置/角度で弾を撃つ
+                // bullet shoot ShotPosition as a location and angle.
                 spaceship.Shot (shotPosition);
             }
 
-            // shotDelay秒待つ
+            // wait for input shotDelay
             yield return new WaitForSeconds (spaceship.shotDelay);
         }
     }
 
     void OnTriggerEnter2D (Collider2D c)
     {
-        // レイヤー名を取得
+        // Get layer name
         string layerName = LayerMask.LayerToName(c.gameObject.layer);
 
-        // レイヤー名がBullet (Player)以外の時は何も行わない
+        // レイヤー名がBullet (Player)以外の時は何も行わないWhen layer name isn't Bullet (Player), do nothing.
         if( layerName != "Bullet (Player)") return;
 
-        // 弾の削除
+        // Delete bullet
         Destroy(c.gameObject);
 
-        // 爆発
+        // Explosion
         spaceship.Explosion();
 
-        // エネミーの削除
+        // Delete enemy
         Destroy(gameObject);
     }
 }
@@ -819,33 +826,35 @@ public class Enemy : MonoBehaviour
 
 
 ゲームを再生して確認してみましょう。 うまくいきましたか？
-
+Play back the game. is it go well?
 
 
 
 
 ![プレイヤーがエネミーの弾に当たった状態](images/game/05/end_1.png)
-<br/>図5.25: プレイヤーがエネミーの弾に当たった状態
+<br/>図5.25: プレイヤーがエネミーの弾に当たった状態It's condition that EnemyBullet hit Player.
 
 
 
 
 
 ![エネミーがプレイヤーの弾に当たった状態](images/game/05/end_2.png)
-<br/>図5.26: エネミーがプレイヤーの弾に当たった状態
+<br/>図5.26: エネミーがプレイヤーの弾に当たった状態It's condition that Player hit EnemyBullet.
 
 
 
 
 
-5.8　PlayerBulletゲームオブジェクトの削除
+5.8　Eliminate PlayerBullet GameObject
 ----------------------------------------------------------------
 
 Bulletゲームオブジェクトの削除が行われますが親となるPlayerBulletが削除されていません。このまま弾を撃ち続けるとPlayerBulletがゴミとして残り続けてしまうため削除しなければいけません。
 PlayerBulletの削除する方法はいくつか考えられますが、PlayerBulletは特に他に影響を与えるゲームオブジェクトではありません。
 従って、最も簡単な**n秒後に削除**という方法で対処します。
-
-
+Bullet GameObject eliminate but a parent of PlayerBullet GameObject don't eliminate.
+If bullet keep firing, PlayerBullet keeps staying as trash. So PlayerBullet have to eliminate.
+Any way to eliminate PlayerBullet, but PlayerBullet isn't GameObject that influence other.
+So deal with this problem the easiest way, **eliminate n seconds after**.
 
 Bullet.cs
 
@@ -854,18 +863,18 @@ using UnityEngine;
 
 public class Bullet : MonoBehaviour
 {
-	// 弾の移動スピード
+	// Bullet move speed
 	public int speed = 10;
 	
-	// ゲームオブジェクト生成から削除するまでの時間
+	// Time from GameObject generate to eliminate
 	public float lifeTime = 5;
 	
 	void Start ()
 	{
-		// ローカル座標のY軸方向に移動する
+		// Enemy move to the minus direction of a Y axis of a local coordinate.
 		GetComponent<Rigidbody2D>().velocity = transform.up.normalized * speed;
 		
-		// lifeTime秒後に削除
+		// GameObject eliminate after lifeTime second
 		Destroy (gameObject, lifeTime);
 	}
 }
@@ -874,7 +883,7 @@ public class Bullet : MonoBehaviour
 
 
 PlayerBulletは1秒後に、EnemyBulletは5秒後に削除するようにしましょう。
-
+PlayerBullet delete after 1 second and EnemyBullet delete after 5 second.
 
 
 
@@ -891,8 +900,8 @@ PlayerBulletは1秒後に、EnemyBulletは5秒後に削除するようにしま�
 
 
 
-### 第05回終わり
+### Finish part05
 
-今回はここで終了です。つまずいてしまった方はプロジェクトファイルをダウンロードして新たな気持ちで次の回へ進みましょう。
+This part is finished. If you get stuck, Download below project file and next part.
 
-[今回のプロジェクトファイルをダウンロード](project/game_05_ShootingGame.zip)
+[Download file that project file in this part](project/game_05_ShootingGame.zip)
