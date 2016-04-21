@@ -73,7 +73,7 @@ public class Emitter : MonoBehaviour
             // Delete Wave
             Destroy (wave);
 
-            // 格納されているWaveを全て実行したらcurrentWaveを0にする（最初から -> ループ）
+            // 格納されているWaveを全て実行したらcurrentWaveを0にする（最初から -> ループ）When Wave stored have executed all, currentWave makes 0.（Initialize -> loop）
             if (waves.Length <= ++currentWave) {
                 currentWave = 0;
             }
@@ -88,27 +88,28 @@ public class Emitter : MonoBehaviour
 次に空のゲームオブジェクトを作成し、名前を**Emitter**としてください。ゲームオブジェクトの**位置はX
 0 Y 3.5 Z 0**とします。
 EmitterゲームオブジェクトにEmitter.csをアタッチし、Waveプレハブを図7.2のように格納します。
-
-
+Emitter.cs attach to Emitter GameObject and Wave Prefab store like figure7.2.
+Position GameObject is **X 0 Y 3.5 Z 0**.
 
 ![](images/game/07/emitter_inspector.png)
-<br/>図7.2:
+<br/>fig7.2:
 
 
 
 この状態でゲームを再生してみてください。
 敵を倒したり通り過ぎて行くと再度Waveが登場します。
-
+Play back the game in this condition.
+When Enemy overthrow or go pass, Wave appears once again.
 
 
 ![弾が多く敵を倒せない場合はWaveプレハブにあるEnemyのCanShotのチェックを外そう](images/game/07/play.png)
-<br/>図7.3:
+<br/>図7.3: If you can't overthrow Enemy too many bullet, ckeck remove of canShot in Wava Prefab in Enemy.
 弾が多く敵を倒せない場合はWaveプレハブにあるEnemyのCanShotのチェックを外そう
 
 
 
-### 第07回終わり
+### Finish part 07
 
-今回はここで終了です。つまずいてしまった方はプロジェクトファイルをダウンロードして新たな気持ちで次の回へ進みましょう。
+This part is finished. If you get stuck, Download below project file and next part.
 
-[今回のプロジェクトファイルをダウンロード](project/game_07_ShootingGame.zip)
+[Download file that project file in this part](project/game_07_ShootingGame.zip)
