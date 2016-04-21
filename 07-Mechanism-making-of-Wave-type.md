@@ -5,28 +5,34 @@
 
 
 前章では、背景を作りスクロールさせたことにより、よりゲームらしくなってきました。この章では、さらにゲームの中身を作っていきます。今回のチュートリアルはWave型のシューティングゲームです。
+Last time, by background make and scroll, to become like the game.
+This part, more contents of the game will make.
+This tutorial is wave type shooting game.
 
-7.1　Waveの作成
+7.1　Make wave
 --------------------------------------
 
 空のGameObjectを作成し、名前を**Wave**としてください。Waveの**位置は（0,0,0）**とします。
 次に３つのEnemyを子要素として図7.1のように並べます。
-
+Empty GameObjet make and named **Wave**. Wave position is **(0, 0, 0)**.
+Next 3 Enemy make child elements and line Enemy up like figure7.1.
 
 
 ![](images/game/07/create_wave.png)
-<br/>図7.1:
+<br/>fig7.1:
 
 
 
 最後にプレハブにして、ゲームオブジェクトの方は削除しましょう。
+Wave make Prefab and GameObject delete.
 
-7.2　Waveを呼び出す**Emitter (エミッター)**を作成する
+7.2　Make **Emitter** to invoke Wave
 ----------------------------------------------------------------------------
 
 Waveプレハブをスクリプトから作成します。
 まず、**Emitter.cs**をScriptsフォルダの中に作成します。
-
+Wave prefab make from script.
+First, in script directory, **Emitter.cs** make.
 
 
 Emitter.cs
@@ -37,34 +43,34 @@ using System.Collections;
 
 public class Emitter : MonoBehaviour
 {
-    // Waveプレハブを格納する
+    // Store Wave Prefab
     public GameObject[] waves;
 
-    // 現在のWave
+    // Current Wave
     private int currentWave;
 
     IEnumerator Start ()
     {
 
-        // Waveが存在しなければコルーチンを終了する
+        // If Wave don't exist, coroutine finish
         if (waves.Length == 0) {
             yield break;
         }
 
         while (true) {
 
-            // Waveを作成する
+            // Make Wave
             GameObject wave = (GameObject)Instantiate (waves [currentWave], transform.position, Quaternion.identity);
 
-            // WaveをEmitterの子要素にする
+            // WaveをEmitterの子要素にするWave make Emitter to child elements 
             wave.transform.parent = transform;
 
-            // Waveの子要素のEnemyが全て削除されるまで待機する
+            // Wait for all Enemy child elements is deleted 
             while (wave.transform.childCount != 0) {
                 yield return new WaitForEndOfFrame ();
             }
 
-            // Waveの削除
+            // Delete Wave
             Destroy (wave);
 
             // 格納されているWaveを全て実行したらcurrentWaveを0にする（最初から -> ループ）
