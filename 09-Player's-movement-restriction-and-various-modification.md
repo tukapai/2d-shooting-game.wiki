@@ -1,31 +1,35 @@
 前章では音を付けました。
 この章では小さなことですが、実装や修正した方が良い部分を説明していきます。
+Last time, attach music.
+This part, but a small matter, I explain to have better to implement and modify some part.
 
-9.1　プレイヤーに移動制限つける
+9.1　Attach Player's movement restriction
 ------------------------------------------------------
 
 今のままではプレイヤーは画面外へ移動できてしまいます。これを画面内のみ移動できるようにしましょう。
 今回は移動の制限にカメラのビューポートとMathf.Clampを使用します。
+By the condition now, Player can move out of screen. So Player will can move only in the screen.
+movement restriction use for View Port of a camera and Mathf.clamp.
 
 
-
-### **View Port (ビューポート)**
+### **View Port**
 
 カメラが映る範囲のことを指します。ビューポートでは正規化された値を使用するので範囲は0から1の間となります。
 普段は画面いっぱいに表示されるので値は **X 0 Y 0 Width 1 Height 1**
 となります。
-
+Range of coming out is View Port. Because View Port use normalization numerical value, View Port range is between 0〜1.
+Usually View Port is displayed fully screen, numerical value is **X 0 Y 0 Width 1 Height 1**.
 
 ![](images/game/09/view_port.png)
 
 
 
-詳しくはドキュメントの[Camera](http://docs.unity3d.com/ja/current/Components/class-Camera.html)を御覧ください。
-
+Please refer document [Camera](http://docs.unity3d.com/ja/current/Components/class-Camera.html) for more information.
 
 
 これから実装するプレイヤーの移動制限は**ゲームの画面サイズが600x450**でなければうまく動作しません。もう一度正しく設定されているか確認しましょう。
-
+Now implement Player's movement restriction, **Game screen size need 600x450**, otherwise game isn't run well.
+Game size confirm whether it's set right again.
 
 
 ![](images/game/09/selected_screen_size.png)
