@@ -45,11 +45,12 @@ The range of DestroyArea make same as displaying range of the background and the
 **Size input X 8 Y 6** in **Box Collider 2D**.  
 
 ![背景とカメラのと同じ範囲](images/game/09/change_destroy_area.png)  
-fig9.1: make same as displaying range of the background and the camera.  
+fig9.1: Make same as displaying range of the background and the camera.  
 
 
 
 ### プレイヤーの移動方法を変更
+### Change way to move Player  
 
 ここでプレイヤーの移動方法を変更します。
 プレイヤーの移動制限を行うのにMathf.Clampを使用しますが、これは**transform.position**の位置情報を使用して制限を行います。
