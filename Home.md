@@ -12,7 +12,7 @@ This tutorials is Using Unity5.2.
 
 | thumbnail | title |
 :---|:---
-[[[images/Home/top_thumb_game_01.png]]]()|[[01:Make sprite and  sprite-animation]]
+[[[images/Home/top_thumb_game_01.png]]]()|[[01:Make sprite and sprite-animation]]
 [[[images/Home/top_thumb_game_02.png]]]()|[[02:Move player]]
 [[[images/Home/top_thumb_game_03.png]]]()|[[03:Use player's bullet]]
 [[[images/Home/top_thumb_game_04.png]]]()|[[04:Make enemy]]
