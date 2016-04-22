@@ -4,8 +4,8 @@
 
 ## ゲーム制作編
 
-[[01:Make sprite and sprite animation]]<br/>
-[[02: move player]]<br/>
+[[01:Make sprite and sprite-animation]]<br/>
+[[02:Move player]]<br/>
 [[第03回 プレイヤーから弾を撃つ]]<br/>
 [[第04回 敵を作成しよう]]<br/>
 [[第05回 当たり判定とアニメーションイベントとレイヤー]]<br/>
