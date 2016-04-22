@@ -58,8 +58,12 @@ fig9.1: Make same as displaying range of the background and the camera.
 それは、物理挙動によって移動した後に移動制限をかけなければいけないということです。つまり**一度移動範囲外に出た後、範囲内に強制的に移動する**事になります。
 その状態を確認してみましょう。
 **Player.cs**に移動制限のコードを追加します(Clampメソッド)
-
-
+Change way to move. 
+Use Mathf.Clamp in order to restrict moving.  
+Mathf.Clamp restrict to use position information of **transform.position**, but if you restrict to move by Mathf.Clamp and physical behavior（rigidbody2D.velocity） that upgrades position information automatically, an problem happens.  
+This problem is after move by physical behavior, Player have to be restricted to move.  
+In short, **after once move out of range, move in the range forcibly**.  
+Add code restrict to move(Clamp method) in **Player.cs**.
 
 Player.cs
 
@@ -69,84 +73,84 @@ using System.Collections;
 
 public class Player : MonoBehaviour
 {
-	// Spaceshipコンポーネント
+	// Spaceship component
 	Spaceship spaceship;
 	
 	IEnumerator Start ()
 	{
-		// Spaceshipコンポーネントを取得
+		// Get Spaceship component
 		spaceship = GetComponent<Spaceship> ();
 		
 		while (true) {
 			
-			// 弾をプレイヤーと同じ位置/角度で作成
+			// Make bullet at the same Player as a location and angle.
 			spaceship.Shot (transform);
 			
-			// ショット音を鳴らす
+			// Sound shot SE
 			GetComponent<AudioSource>().Play();
 			
-			// shotDelay秒待つ
+			// Wait for input shotDelay second
 			yield return new WaitForSeconds (spaceship.shotDelay);
 		}
 	}
 	
 	void Update ()
 	{
-		// 右・左
+		// Right and left
 		float x = Input.GetAxisRaw ("Horizontal");
 		
-		// 上・下
+		// Up and down
 		float y = Input.GetAxisRaw ("Vertical");
 		
-		// 移動する向きを求める
+		// Seek moving angle
 		Vector2 direction = new Vector2 (x, y).normalized;
 		
-		// 移動
+		// Move
 		spaceship.Move (direction);
 		
-		// 移動の制限
+		// Restrict moving
 		Clamp();
 	}
 	
 	void Clamp ()
 	{
-		// 画面左下のワールド座標をビューポートから取得
+		// Get world coordinate in the bottom left of the screen from Viewport
 		Vector2 min = Camera.main.ViewportToWorldPoint(new Vector2(0, 0));
 		
-		// 画面右上のワールド座標をビューポートから取得
+		// Get world coordinate in the bottom left of the screen from Viewport
 		Vector2 max = Camera.main.ViewportToWorldPoint(new Vector2(1, 1));
 		
-		// プレイヤーの座標を取得
+		// Get Player coordinate
 		Vector2 pos = transform.position;
 		
-		// プレイヤーの位置が画面内に収まるように制限をかける
+		// Restrict so that the location of the player fit in the screen.
 		pos.x = Mathf.Clamp (pos.x, min.x, max.x);
 		pos.y = Mathf.Clamp (pos.y, min.y, max.y);
 		
-		// 制限をかけた値をプレイヤーの位置とする
+		// The numerical value with the restriction make the location of the player.
 		transform.position = pos;
 	}
 	
-	// ぶつかった瞬間に呼び出される
+	// ぶつかった瞬間に呼び出されるInvoke when hit in a moment
 	void OnTriggerEnter2D (Collider2D c)
 	{
-		// レイヤー名を取得
+		// レイヤー名を取得Get layer name
 		string layerName = LayerMask.LayerToName(c.gameObject.layer);
 		
-		// レイヤー名がBullet (Enemy)の時は弾を削除
+		// レイヤー名がBullet (Enemy)の時は弾を削除If layer name is "Bullet (Enemy)", delete bullet
 		if( layerName == "Bullet (Enemy)")
 		{
-			// 弾の削除
+			// 弾の削除delete bullet
 			Destroy(c.gameObject);
 		}
 		
-		// レイヤー名がBullet (Enemy)またはEnemyの場合は爆発
+		// レイヤー名がBullet (Enemy)またはEnemyの場合は爆発If layer name is "Bullet (Enemy)" or "Enemy", explode Player
 		if( layerName == "Bullet (Enemy)" || layerName == "Enemy")
 		{
-			// 爆発する
+			// 爆発するExplode
 			spaceship.Explosion();
 			
-			// プレイヤーを削除
+			// プレイヤーを削除Delete Player
 			Destroy (gameObject);
 		}
 	}
@@ -157,16 +161,16 @@ public class Player : MonoBehaviour
 
 この状態で、ゲームを再生して画面端に移動してみてください。プレイヤーが削除されるはずです。
 <br/>図9.2は画面端（-4,-3）に移動した時の画像です。本来であればプレイヤーのコライダーはDestroyAreaのコライダー内に含まれているので**OnTriggerExit2D**は呼ばれないはずですが、呼ばれてしまいます。これは、**DeastoryAreaのコライダー外に移動してしまっている**事になります。
+In this condition, play back the game. May be delete Player.  
+The figure9.2 is Player moving to the end of the screen.  
+Player collider contains DestroyArea Collider, **OnTriggerExit2D** should not be invoked, this case is invoked.
+This problem is caused by **Player move out of DestroyArea Collider**.  
 
+![](images/game/09/player_and_destroyarea.png)  
+fig9.2:  
 
-
-![](images/game/09/player_and_destroyarea.png)
-<br/>図9.2:
-
-
-
-そこで、プレイヤーの移動は**rigidbody2D.velocity**を使用せず、**transform.position**のみで行うようにします。
-
+そこで、プレイヤーの移動は**rigidbody2D.velocity**を使用せず、**transform.position**のみで行うようにします。  
+So Player moving don't use **rigidbody2D.calocity**, and using only **transform.position.  
 
 
 Player.cs
@@ -177,86 +181,86 @@ using System.Collections;
 
 public class Player : MonoBehaviour
 {
-	// Spaceshipコンポーネント
+	// Spaceship component
 	Spaceship spaceship;
 	
 	IEnumerator Start ()
 	{
-		// Spaceshipコンポーネントを取得
+		// Get Spaceship component
 		spaceship = GetComponent<Spaceship> ();
 		
 		while (true) {
 			
-			// 弾をプレイヤーと同じ位置/角度で作成
+			// Make bullet at the same Player as a location and angle.
 			spaceship.Shot (transform);
 			
-			// ショット音を鳴らす
+			// Sound shot SE
 			GetComponent<AudioSource>().Play();
 			
-			// shotDelay秒待つ
+			// Wait for input shotDelay second
 			yield return new WaitForSeconds (spaceship.shotDelay);
 		}
 	}
 	
 	void Update ()
 	{
-		// 右・左
+		// Right and left
 		float x = Input.GetAxisRaw ("Horizontal");
 		
-		// 上・下
+		// Up and down
 		float y = Input.GetAxisRaw ("Vertical");
 		
-		// 移動する向きを求める
+		// Seek moving angle
 		Vector2 direction = new Vector2 (x, y).normalized;
 		
-		// 移動の制限
+		// Restrict moving
 		Move (direction);
 		
 	}
 	
-	// 機体の移動
+	// Move Spaceship
 	void Move (Vector2 direction)
 	{
-		// 画面左下のワールド座標をビューポートから取得
+		// Get world coordinate in the bottom left of the screen from Viewport
 		Vector2 min = Camera.main.ViewportToWorldPoint(new Vector2(0, 0));
 		
-		// 画面右上のワールド座標をビューポートから取得
+		// Get world coordinate in the bottom left of the screen from Viewport
 		Vector2 max = Camera.main.ViewportToWorldPoint(new Vector2(1, 1));
 		
-		// プレイヤーの座標を取得
+		// Get Player coordinate
 		Vector2 pos = transform.position;
 		
-		// 移動量を加える
+		// Add moving quantity
 		pos += direction  * spaceship.speed * Time.deltaTime;
 		
-		// プレイヤーの位置が画面内に収まるように制限をかける
+		// Restrict so that the location of the player fit in the screen.
 		pos.x = Mathf.Clamp (pos.x, min.x, max.x);
 		pos.y = Mathf.Clamp (pos.y, min.y, max.y);
 		
-		// 制限をかけた値をプレイヤーの位置とする
+		// The numerical value with the restriction make the location of the player.
 		transform.position = pos;
 	}
 	
-	// ぶつかった瞬間に呼び出される
+	// ぶつかった瞬間に呼び出されるInvoke when hit in a moment
 	void OnTriggerEnter2D (Collider2D c)
 	{
-		// レイヤー名を取得
+		// レイヤー名を取得Get layer name
 		string layerName = LayerMask.LayerToName(c.gameObject.layer);
 		
-		// レイヤー名がBullet (Enemy)の時は弾を削除
+		// レイヤー名がBullet (Enemy)の時は弾を削除If layer name is "Bullet (Enemy)", delete bullet
 		if( layerName == "Bullet (Enemy)")
 		{
-			// 弾の削除
+			// 弾の削除Delete bullet
 			Destroy(c.gameObject);
 		}
 		
-		// レイヤー名がBullet (Enemy)またはEnemyの場合は爆発
+		// レイヤー名がBullet (Enemy)またはEnemyの場合は爆発If layer name is "Bullet (Enemy)" or "Enemy", explode Player
 		if( layerName == "Bullet (Enemy)" || layerName == "Enemy")
 		{
-			// 爆発する
+			// 爆発するExplode
 			spaceship.Explosion();
 			
-			// プレイヤーを削除
+			// プレイヤーを削除Delete Player
 			Destroy (gameObject);
 		}
 	}
@@ -265,21 +269,23 @@ public class Player : MonoBehaviour
 
 
 
-ゲームを再生してみてください。プレイヤーが画面外へ移動しなくなり、**OnTriggerExit2D**が呼ばれなくなります。
+ゲームを再生してみてください。プレイヤーが画面外へ移動しなくなり、**OnTriggerExit2D**が呼ばれなくなります。  
+Play back the game. Player doesn't move to screen outside any more and doesn't invoke **OnTriggerExit2D**.  
+
+
+### この方法はDestroyAreaとPlayerの間に当たり判定は検出されない  
+###This way is detect Collision Detection between DestroyArea and Player.  
+
+今回Transformの位置を直接変更する移動方法に変更しました。このことでDestroyAreaとPlayerの間では当たり判定は発生しなくなります。これはRigidbody2Dの物理挙動によって移動を行わなくなったためです。  
+This time change way to move that enable Transform to change direct. So don't generate Collision Detection between DestroyArea and Player. A reason is that don't move by Rigitbody2D of physical behavior.  
 
 
 
-### この方法はDestroyAreaとPlayerの間に当たり判定は検出されない
-
-今回Transformの位置を直接変更する移動方法に変更しました。このことでDestroyAreaとPlayerの間では当たり判定は発生しなくなります。これはRigidbody2Dの物理挙動によって移動を行わなくなったためです。
-
-
-
-9.2　Spaceship.csとEnemy.csの修正
+9.2　Spaceship.csとEnemy.csの修正  Modify Spaceship.cs and Enemy.cs
 --------------------------------------------------------
 
-Player.csとEnemy.cs共通の処理を記述しているSpaceship.csにMoveメソッドがありますが、Player.csで使用しなくなったので修正を行います。
-
+Player.csとEnemy.cs共通の処理を記述しているSpaceship.csにMoveメソッドがありますが、Player.csで使用しなくなったので修正を行います。  
+It is Move method that describe common processing, modify because don't be used by Player.cs.   
 
 
 Spaceship.cs
@@ -290,28 +296,29 @@ using UnityEngine;
 [RequireComponent(typeof(Rigidbody2D))]
 public class Spaceship : MonoBehaviour
 {
-    // 移動スピード
+    // 移動スピードMove speed
     public float speed;
 
-    // 弾を撃つ間隔
+    // 弾を撃つ間隔Delay shoot bullet
     public float shotDelay;
 
-    // 弾のPrefab
+    // 弾のPrefab Bullet Prefab
     public GameObject bullet;
 
-    // 弾を撃つかどうか
+    // 弾を撃つかどうかWhether shoot or don't shoot
+    public bool canShot;
     public bool canShot;
 
-    // 爆発のPrefab
+    // 爆発のPrefab Explosion Prefab
     public GameObject explosion;
 
-    // 爆発の作成
+    // 爆発の作成 Make Explosion
     public void Explosion ()
     {
         Instantiate (explosion, transform.position, transform.rotation);
     }
 
-    // 弾の作成
+    // 弾の作成 Make Bullet
     public void Shot (Transform origin)
     {
         Instantiate (bullet, origin.position, origin.rotation);
@@ -331,35 +338,35 @@ using System.Collections;
 
 public class Enemy : MonoBehaviour
 {
-	// Spaceshipコンポーネント
+	// Spaceship component
 	Spaceship spaceship;
 	
 	IEnumerator Start ()
 	{
 		
-		// Spaceshipコンポーネントを取得
+		// Get spaceshipcomponent
 		spaceship = GetComponent<Spaceship> ();
 		
-		// ローカル座標のY軸のマイナス方向に移動する
+		// Enemy move to the minus direction of a Y axis of a local coordinate.
 		Move (transform.up * -1);
 		
-		// canShotがfalseの場合、ここでコルーチンを終了させる
+		// If canShot is false, coroutine finish.
 		if (spaceship.canShot == false) {
 			yield break;
 		}
 		
 		while (true) {
 			
-			// 子要素を全て取得する
+			// 子要素を全て取得する Get all child elements
 			for (int i = 0; i < transform.childCount; i++) {
 				
 				Transform shotPosition = transform.GetChild (i);
 				
-				// ShotPositionの位置/角度で弾を撃つ
+				// ShotPositionの位置/角度で弾を撃つ Bullet shoot ShotPosition as a location and angle.
 				spaceship.Shot (shotPosition);
 			}
 			
-			// shotDelay秒待つ
+			// shotDelay秒待つ Wait for input shotDelay
 			yield return new WaitForSeconds (spaceship.shotDelay);
 		}
 	}
@@ -372,19 +379,19 @@ public class Enemy : MonoBehaviour
 	
 	void OnTriggerEnter2D (Collider2D c)
 	{
-		// レイヤー名を取得
+		// レイヤー名を取得 Get layer name
 		string layerName = LayerMask.LayerToName (c.gameObject.layer);
 		
-		// レイヤー名がBullet (Player)以外の時は何も行わない
+		// レイヤー名がBullet (Player)以外の時は何も行わない When layer name isn't Bullet (Player), do nothing.
 		if (layerName != "Bullet (Player)") return;
 		
-		// 弾の削除
+		// 弾の削除 Delete Bullet
 		Destroy(c.gameObject);
 		
-		// 爆発
+		// 爆発 Explosion
 		spaceship.Explosion ();
 		
-		// エネミーの削除
+		// エネミーの削除 Delete Enemy
 		Destroy (gameObject);
 	}
 }
@@ -395,8 +402,11 @@ public class Enemy : MonoBehaviour
 
 
 ### プログラマーならこのように実装するのもアリ
+### If you are programmer, implement this.
 
-Spaceship.csを抽象クラスとして扱うのが適切な方法かもしれません。ですが、プログラマー以外の混乱を避けるため今回のチュートリアルはその方法では実装しません。
+Spaceship.csを抽象クラスとして扱うのが適切な方法かもしれません。ですが、プログラマー以外の混乱を避けるため今回のチュートリアルはその方法では実装しません。  
+Spaceship.cs may deal with abstract class is the best way. But if you aren't programmer, you must be confusion.  
+Because following way don't use in this tutorial.  
 
 
 Spaceship.cs
@@ -407,28 +417,28 @@ using UnityEngine;
 [RequireComponent(typeof(Rigidbody2D))]
 public abstract class Spaceship : MonoBehaviour
 {
-    // 移動スピード
+    // Move speed
     public float speed;
 
-    // 弾を撃つ間隔
+    // Delay shoot Bullet
     public float shotDelay;
 
-    // 弾のPrefab
+    // Bullet Prefab
     public GameObject bullet;
 
-    // 弾を撃つかどうか
+    // Whether shoot or don't shoot
     public bool canShot;
 
-    // 爆発のPrefab
+    // Explosion Prefab
     public GameObject explosion;
 
-    // 爆発の作成
+    // Make explosion
     public void Explosion ()
     {
         Instantiate (explosion, transform.position, transform.rotation);
     }
 
-    // 弾の作成
+    // Make Bullet
     public void Shot (Transform origin)
     {
         Instantiate (bullet, origin.position, origin.rotation);
@@ -442,8 +452,7 @@ public abstract class Spaceship : MonoBehaviour
 
 
 
-### 第09回終わり
+### Finish part09
 
-今回はここで終了です。つまずいてしまった方はプロジェクトファイルをダウンロードして新たな気持ちで次の回へ進みましょう。
-
-[今回のプロジェクトファイルをダウンロード](project/game_09_ShootingGame.zip)
+This part is finished. If you get stuck, Download below project file and next part.  
+[Download file that project file in this part](project/game_09_ShootingGame.zip)
