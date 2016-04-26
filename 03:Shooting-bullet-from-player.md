@@ -1,140 +1,129 @@
-Last time, a player could move.
-Next, a player enable to shoot bullet continuous.
-
-
+前章ではプレイヤーが移動するところまで出来ました。 次はプレイヤーが自動で弾を連射するようにします。  
+Last time, a player could move. Next, a player enable to shoot bullet continuous.  
 
 ### Parenting
 
 
 
-![](images/game/03/solo.png)
-<br/>fig3.1:
+![](images/game/03/solo.png)  
+fig3.1:  
+
+Unityでは、「親子関係」という言葉を使います。これはゲームオブジェクト同士の関係性を表しています。
+普段、ゲームオブジェクトは図3.1のように縦に並びます。これは同じ位置にゲームオブジェクトが存在することになり、それぞれは独立しています。  
+A word as "parenting" is relation between the GameObjects.
+Usually GameObject line like figure 3.1. These GameObjects is independence.  
 
 
-
-A word as "parenting" is relation  between the GameObjects.
-Usually GameObject line figure 3.1. This GameObjects is independence.
-
-
-![](images/game/03/parent_child_relationship.png)
-<br/>fig3.2:
+![](images/game/03/parent_child_relationship.png)  
+fig3.2:  
 
 
-
-<br/>**GameObject 1 is parent** and **GameObject 2 is child** in figure 3.2.
+図3.2はGameObject 1が親、GameObject 2が子として関係を持ちます。これは子であるGameObject 2が、親のGameObject 1の影響を受けることになります。例えば親が移動・回転を行えば子も同じように移動・回転を行います。  
+**GameObject 1 is parent** and **GameObject 2 is child** in figure 3.2.
 GameObject 2 which child is given influence from GameObject 1 which parent.
-For example, when parent moves or turns, child moves or turns, too.
-
+For example, when parent moves or turns, child moves or turns, too.  
 
 
 3.1　Make Player bullet
 ----------------------------------------------------
 
-`Bullet_0` sprite that player bullet Drag and Drop for Scene View.
+プレイヤーの弾となるBullet_0スプライトをシーンビューへドラッグ＆ドロップします。  
+`Bullet_0` sprite that player bullet Drag and Drop for Scene View.  
 
 
-![](images/game/03/drag_player_bullet.png)
-<br/>図3.3:
+![](images/game/03/drag_player_bullet.png)  
+fig3.3:  
+
+Named **Bullet**.  
 
 
-
-Named **Bullet**.
-
-
-![](images/game/03/player_bullet_name.png)
-<br/>fig3.4:
-
+![](images/game/03/player_bullet_name.png)  
+fig3.4:  
 
 
 3.2　Move Bullet of Player
 --------------------------------------------------
+ゲームを再生したら勝手に上に飛んで行く弾を作成しましょう。  
+Make bullet which when play game, fly to the screen upper part itself.  
 
-Make bullet which when playing back game, flying to the screen upper part itself.
 
-
-
-![](images/game/03/player_bullet_move.png)
-<br/>図3.5:
-
+![](images/game/03/player_bullet_move.png)  
+3.5:  
 
 
 ### Make playerBullet to become parent
 
-Make **empty GameObject**, named **PlayerBullet**.
+空のゲームオブジェクトを作成します。作成した空のゲームオブジェクトの名前をPlayerBulletとしてください。  
+Make **empty GameObject**, named **PlayerBullet**.  
 
 
 ### Make empty GameObject
 
-Empty GameObject can makes [Game Object] -\> [Create Empty].
-Empty GameObject means **attaching only Transform component**.
+空のGameObjectはメニューの[Game Object] -> [Create Empty]から作成できます。
+空のGameObjectはTransformコンポーネントのみがアタッチされている状態のことを指します。  
+Empty GameObject can makes [Game Object] -> [Create Empty].
+Empty GameObject means **attaching only Transform component**.  
 
 
+![](images/game/03/create_empty.png)  
+fig3.6:  
+
+PlayerBulletに「Rigidbody2D」をアタッチし、Gravity Scaleを0にします。  
+Attach "Rigidbody2D" on **PlayerBullet**, **Gravity Scale input 0**.  
 
 
-![](images/game/03/create_empty.png)
-<br/>fig3.6:
+![PlayerBulletゲームオブジェクトのインスペクター](images/game/03/rb2_gravity_zero.png)  
+fig3.7: Inspector, GameObject of PlayerBullet  
+
+Player Bulletの位置はプレイヤーの中心位置にしましょう。  
+Position of PlayerBullet make center in player.  
+
+>中心位置はPlayerとPlayerBulletを(0,0,0)の位置に移動することで調整しやすくなります。  
+>In order to make it easy to adjust position of Player and PlayerBullet, Player and PlayerBullet position move (0, 0, 0).  
 
 
+![](images/game/03/playerbullet_position.png)  
+fig3.8:  
 
-Attach [Rigidbody2D] on **PlayerBullet**, **Gravity Scale** input **0**.
-
-
-![PlayerBulletゲームオブジェクトのインスペクター](images/game/03/rb2_gravity_zero.png)
-<br/>fig3.7: Inspector, GameObject of PlayerBullet
-
+Bulletを複製します。ヒエラルキーウィンドウにあるBulletゲームオブジェクトの上で右クリックをして「Duplicate」を選択します。  
+Duplicate Bullet. Right-click on GameObject of Bullet in Hierarchy window, click "Duplicate".  
 
 
+![](images/game/03/bullet_duplicate.png)  
 
-Position of PlayerBullet make center  in player.
-
->In order to make it easy to adjust position of Player and PlayerBullet, Player and PlayerBullet position move (0, 0, 0).
-
-
-![](images/game/03/playerbullet_position.png)
-<br/>fig3.8:
+それぞれのBulletを以下のように配置します。
+左のBullet: X -0.14 Y 0 Z 0 右のBullet: X 0.14 Y 0 Z 0
+Each Bullet place as below.  
+Left Bullet: **X -0.14 Y 0 Z 0**, Right Bullet: **X 0.14 Y 0 Z 0**.  
 
 
+![](images/game/03/bullet_positions.png)  
 
-Duplicate Bullet. Right click on GameObject of Bullet in Hierarchy window, click "Duplicate".
-
-
-![](images/game/03/bullet_duplicate.png)
-
+そして２つのBulletをPlayerBulletの子要素となるようにドラッグ＆ドロップしましょう。  
+And Drag and Drop 2 Bullet in order to make child of PlayerBullet.  
 
 
-Each Bullet place as below. 
-</br>Left Bullet: **X -0.14 Y 0 Z 0**, Right Bullet: **X 0.14 Y 0 Z 0**
-
-
-![](images/game/03/bullet_positions.png)
-
-
-
-And Drag and Drop 2 Bullet make child of PlayerBullet.
-
-
-![](images/game/03/drag-bullets_1.png)
-
-
-
+![](images/game/03/drag-bullets_1.png)  
 
 
 ![](images/game/03/drag-bullets_2.png)
 
-
-
+最後に、PlayerBulletをPrefab化しましょう。
 Finally, PlayerBullet preserve as Prefab file.
 
 
-![Prefabsフォルダを作成してください](images/game/03/create_prefab.png)
-<br/>図3.9: Make folder named Prefabs.
-
+![Prefabsフォルダを作成してください](images/game/03/create_prefab.png)  
+fig3.9: Make folder named Prefabs.  
 
 
 ### Move Bullet
 
-Next, make Bullet.cs file into Scripts folder. As Player move, bullet moving use rigidbody2D.velocity.
-This time, the velocity vector should be changed only one time. Therefore the velocity vector is substituted in the **Start** method.
+次にBullet.csファイルをScriptsフォルダの中に作成します。
+プレイヤーの移動と同じようにrigidbody2D.velocityを使って弾を移動させます。
+今回は速度ベクトルは1度のみ変更すれば良いのでStartメソッド内で速度ベクトルの代入を行いましょう。  
+Next, make Bullet.cs file into Scripts directory. As Player move, bullet moving use "rigidbody2D.velocity". 
+This time, the velocity vector should be changed only one time. 
+Therefore the velocity vector is substituted in the **Start** method.
 
 
 Bullet.cs
@@ -154,44 +143,46 @@ public class Bullet : MonoBehaviour
 ```
 
 
-
-**PlayerBullet** attach to Bullet.cs. Don't **Bullet**.
-
-
-![](images/game/03/bullet_attach.png)
-<br/>fig3.10:
+Bullet.csをPlayerBulletにアタッチします。Bulletではないので注意してください。  
+**PlayerBullet** attach to Bullet.cs. Don't **Bullet**.  
 
 
-
-As a test playing back the game.
-Flying to the screen upper part itself at the same time?
-
-
-![](images/game/03/bullet_play.png)
-<br/>fig3.11:
+![](images/game/03/bullet_attach.png)  
+fig3.10:  
 
 
+この段階でゲームを再生してみましょう。 再生と同時に弾が上に飛んでいきましたか？  
+As a test play the game. 
+Flying to the screen upper part itself at the same time?  
 
-Push **Apply**. Update Prefab of PlayerBullet.
+
+![](images/game/03/bullet_play.png)  
+fig3.11:  
+
+PlayerBulletのPrefabの更新を行いましょう。Applyを必ず押してください。  
+Push **Apply**. Update Prefab of PlayerBullet.  
 
 
-![](images/game/03/prefab_apply.png)
-<br/>fig3.12:
+![](images/game/03/prefab_apply.png)  
+fig3.12:  
 
 
 
 3.3  Shoot bullet from player
 ------------------------------------------------------
 
-Using Prefab is made **PlayerBullet**, GameObject is made from the script side and shoot bullet.
-before that time, Delete **PlayerBullet** of the Scene. Hierarchy window, click the right button on GameObject of PlayerBullet and select Delete.
+作成したPlayerBulletのPrefabを使ってスクリプト側からゲームオブジェクトを作成し、弾を発射します。
+その前に、シーン上にあるPlayerBulletを削除しましょう。
+ヒエラルキーウィンドウにあるPlayerBulletゲームオブジェクトの上で右クリックをして「Delete」を選択します。  
+Using Prefab is made **PlayerBullet**, GameObject is made from the script side and shoot bullet. 
+Before that time, delete **PlayerBullet** of the Scene. 
+Hierarchy window, right-click on GameObject of PlayerBullet and select Delete.  
 
 
-![](images/game/03/playerbullet_delete.png)
-<br/>fig3.13:
+![](images/game/03/playerbullet_delete.png)  
+fig3.13:  
 
-
-
+Startメソッドをコルーチンとして呼び出し、0.05秒ごとに弾を撃つようにしてみましょう。
 Start method call as **coroutine**, bullet shoot per o.o5 second.
 
 
