@@ -188,11 +188,12 @@ Start method call as **coroutine**, bullet shoot per o.o5 second.
 
 ### **Coroutine**
 
-When you call a function, it runs to completion before returning. This effectively means that any action taking place in a function must happen within a single frame update; a function call can’t be used to contain a procedural animation or a sequence of events over time. As an example, consider the task of gradually reducing an object’s alpha (opacity) value until it becomes completely invisible.
-Please refer document [Coroutines](http://docs.unity3d.com/ja/current/Manual/Coroutines.html) for more information.
-
-
-
+時間のかかる処理や、何かを待機するような処理をUpdateメソッド内で行うと、その処理が終わるまでゲームの進行がストップしてしまいます。 
+このような処理は数秒待機したり、特定の処理が終わるまで待機することが可能なコルーチンを利用します。 
+詳しくはドキュメントのCoroutinesを御覧ください。  
+When process to take time something and process to wait for something in Update method, the game progress is stopped until processing is finished. 
+Such processing uses a **coroutine** possible to stand by until specific processing ends and stands by for several seconds. 
+Please refer document [Coroutines](http://docs.unity3d.com/Manual/Coroutines.html) for more information.  
 
 
 Player.cs
@@ -206,7 +207,7 @@ public class Player : MonoBehaviour
 	// move speed
 	public float speed = 5;
 	
-	// Prefab ofPlayerBullet
+	// PlayerBullet Prefab
 	public GameObject bullet;
 	
 	// Start method call as coroutine
@@ -215,7 +216,7 @@ public class Player : MonoBehaviour
 		while (true) {
 			// Bullet make at the same location and angle as a player
 			Instantiate (bullet, transform.position, transform.rotation);
-			// Wait0.05 second
+			// Wait 0.05 second
 			yield return new WaitForSeconds (0.05f);
 		}
 	}
@@ -238,21 +239,21 @@ public class Player : MonoBehaviour
 ```
 
 
-
-A variable is declared as stated `public GameObject bullet;`, place is shown on Inspector by storing GameObject.
-Prefab of **PlayerBullet** store this place.
-
-
-![](images/game/03/drag_prefab.png)
-<br/>fig3.14:
+public GameObject bullet;というようにpublicで変数を宣言すると、インスペクター上にゲームオブジェクトを格納するための場所が表示されます。  
+ここにPlayerBulletのPrefabを格納しましょう。  
+A variable is declared as stated `public GameObject bullet;`, shown storing GameObject in Inspector. 
+Store **PlayerBullet** Prefab this place.  
 
 
+![](images/game/03/drag_prefab.png)  
+fig3.14:  
 
-As a test, play back game. bullet is launched?
+さて、ゲームを再生してみましょう。弾が発射されていますか？  
+As a test, play the game. bullet is launched?  
 
 
-![](images/game/03/end.png)
-<br/>fig3.15:
+![](images/game/03/end.png)  
+fig3.15:  
 
 
 
@@ -260,20 +261,20 @@ As a test, play back game. bullet is launched?
 ----------------------------------------------
 
 弾が発射されるようになりましたが、ここで気になる点があります。弾がプレイヤーの上に表示されてしまっています。これでは発射口からたまが出ていることにならず違和感を覚えます。
-A bullet to be launched, but There is a feeling strange part. A bullet is above player. At this rate, a bullet doesn't seem to shot from the firing ports.
+A bullet to be launched, but there is a feeling strange part. A bullet is above player. At this rate, a bullet doesn't seem to shot from the firing ports.
 
 
 
 
-![弾がプレイヤーの上に表示されている状態](images/game/03/bad_layer_order.png)
-<br/>図3.16: A bullet is above player.
+![弾がプレイヤーの上に表示されている状態](images/game/03/bad_layer_order.png)  
+fig3.16: A bullet is above player.
 
 
 
 
 
-![弾がプレイヤーの下に表示されている状態](images/game/03/good_layer_order.png)
-<br/>図3.17: A bullet is under player.
+![弾がプレイヤーの下に表示されている状態](images/game/03/good_layer_order.png)  
+fig3.17: A bullet is under player.
 
 
 
@@ -283,33 +284,29 @@ A bullet to be launched, but There is a feeling strange part. A bullet is above 
 
 スプライトの描画順を変更するには**Sorting Layer**を使用します。
 `Edit -> Project Settings -> Tags and Layers`を選択してください。
-Change sequence of rendering, use **Sorting Layer**.
+When change sequence of rendering, use **Sorting Layer**.
 `Edit -> Project Settings -> Tags and Layers`
 
 
-![](images/game/03/tags_and_layers.png)
+![](images/game/03/tags_and_layers.png)  
 
 
-
-「**+**」ボタンを押してレイヤーを追加します。レイヤー名が**Bullet**と**Player**の2つを作成します。
-**必ず順序は上からDefault、Bullet、Playerにしてください。この順序が描画順になります。**
-Push **"+"** button and add layer. Make 2 Layer,  named **Bullet** and **Player**.
-**Layer sequence must be Default, Bullet, Player. This sequence is rendering sequence.
-
-
-![](images/game/03/add_sorting_layer.png)
+「**+**」ボタンを押してレイヤーを追加します。レイヤー名が**Bullet**と**Player**の2つを作成します。 
+**必ず順序は上からDefault、Bullet、Playerにしてください。この順序が描画順になります。**  
+Push **"+"** button and add layer. Make 2 Layer, named **Bullet** and **Player**. 
+**Layer order of Default, Bullet and Player. This order is rendering sequence.  
 
 
+![](images/game/03/add_sorting_layer.png)  
 
-次に、先ほど追加したSorting Layerを適用します。
-PlayerBulletブレハブの中のBulletを2つ選択し、インスペクターにあるSorting
-LayerをDefaultからBulletへ変更します。
+
+次に、先ほど追加したSorting Layerを適用します。 
+PlayerBulletブレハブの中のBulletを2つ選択し、インスペクターにあるSorting LayerをDefaultからBulletへ変更します。
 Added Sorting Layer just now is applied.
-Select 2 Bullet in Prefabs of PlayerBullet, Sorting Layer change Default to Bullet in Inspector.
+Select 2 Bullet in Prefabs of PlayerBullet, Sorting Layer change Default to Bullet in Inspector.  
 
 
-![](images/game/03/set_sorting_layers_1.png)
-
+![](images/game/03/set_sorting_layers_1.png)  
 
 
 Playerゲームオブジェクトを選択し、インスペクターにあるSorting
@@ -317,14 +314,13 @@ LayerをDefaultからPlayerへ変更します。
 Select GameObject of Player, Sorting Layer change Default to Player in Inspector.
 
 
-![](images/game/03/set_sorting_layers_2.png)
-
+![](images/game/03/set_sorting_layers_2.png)  
 
 
 ゲームを再生してみましょう。弾がプレイヤーの下に描画されるようになったはずです。
 最後に、PlayerのPrefabを更新しましょう。
-As a test play back the game. A bullet is under player.
-Finally, push **Apply**. Update Prefab of Player.
+As a test play the game. A bullet is under player.
+Finally, push **Apply**. Update Player Prefab.
 
 ### Finish part 01
 
