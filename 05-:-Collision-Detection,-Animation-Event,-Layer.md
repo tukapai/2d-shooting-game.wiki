@@ -1,14 +1,13 @@
-シューティングでは**「弾に当たったらアウト」**というように、当たり判定が存在します。
-Unityでは当たり判定にCollider（コライダー）という判定機能を持つコンポーネントを使用します。
-Shooting game judge hitting, **"If hit a bullet, player is put out."**
-Component of judging function named Collider use in Unity.
+シューティングでは**「弾に当たったらアウト」**というように、当たり判定が存在します。 
+Unityでは当たり判定にCollider（コライダー）という判定機能を持つコンポーネントを使用します。  
+Shooting game judge hitting, **"If hit a bullet, player is put out."** 
+Component of judging function named Collider use in Unity.  
 
 
 ### Collider
 
-Collider（コライダー）はRigidbodyの物理挙動と強く関係しています。Rigidbodyは**物理法則に従って動かす**ものですがColliderは**衝突（当たり）判定**を可能にするものになります。
-詳しくは、[Physics
-Components](http://docs.unity3d.com/ja/current/Components/comp-DynamicsGroup.html)を御覧ください。
+Collider（コライダー）はRigidbodyの物理挙動と強く関係しています。Rigidbodyは**物理法則に従って動かす**ものですがColliderは**衝突（当たり）判定**を可能にするものになります。 
+詳しくは、[Physics Components](http://docs.unity3d.com/ja/current/Components/comp-DynamicsGroup.html)を御覧ください。
 Collider is relate with physical behavior of Rigidbody. Rigidbody move **Collision Detection** , Collider is enable to judge hitting.Please refer document [Physics
 Components](http://docs.unity3d.com/ja/current/Components/comp-DynamicsGroup.html) for more information.
 
