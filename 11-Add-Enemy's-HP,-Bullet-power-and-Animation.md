@@ -731,13 +731,14 @@ fig11.14:
 これを交互に60フレームまで「オフ、オン、オフ、オン...」というようにキーを打ち込んでください。この作業を楽にする方法として、キーのコピー＆ペーストがあります。キーを選択し`⌘(Ctrl)+C`でコピーしたら**0:10**の文字があるところをマウスでクリックし`⌘(Ctrl)+V`でペーストしてください。
 the value alternates between 1 and 2
 Feed "Sprite Renderer.Enabled" key until 60 flame alternates between off and on.  
-Select key, copy `⌘(Ctrl)+C` and paste `⌘(Ctrl)+V` **0:10**
+Select key, copy `⌘(Ctrl)+C` where click **0:10**, paste `⌘(Ctrl)+V`. 
 
 ![](images/game/11/invincible_0_60_frame.png)  
 
 
-
 最後に**Player**ゲームオブジェクトを削除して、ゲームを再生してみてください。ゲームを開始すると点滅の無敵状態が３秒間続きます。  
+At the end delete **Player GameObject** and play the game. 
+Start game, flash Player and invincible continue for 3 seconds.  
 
 ### Finish part 11
 
