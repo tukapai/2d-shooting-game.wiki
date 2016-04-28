@@ -1,11 +1,12 @@
-前章ではタイトルを付け、ゲームの「開始」と「終了」を明確にしました。
+前章ではタイトルを付け、ゲームの「開始」と「終了」を明確にしました。 
 次は、ゲームを面白くする要素として「HP（ヒットポイント）」と「弾の攻撃力」そして「エネミーがダメージを受けた時のアニメーション」「プレイヤーの無敵アニメーション」を実装します。  
-Last time, game "Start" and "End" definite by attaching title.  
-This part, implement "Hit Point" "Bullet Power" "Animation of Enemy damaged" "Animation of Player invisible" that the element which plays a game fun.
+Last time, game "Start" and "End" definite by attaching title. 
+This part, implement "Hit Point" "Bullet Power" "Animation of Enemy damaged" "Animation of Player invisible" that the element which plays a game fun.  
 
-11.1　HP（ヒットポイント）と攻撃力（power）の実装
+
 11.1 Implement HP(hit point) and Power
 -------------------------------------------------------------------------
+
 
 まずは**Enemy.cs**にヒットポイントを実装します。  
 First, implement Enemy HP in **Enemy.cs**  
@@ -54,7 +55,7 @@ public class Enemy : MonoBehaviour
 		}
 	}
 	
-	// 機体の移動 Move Emeny
+	// Move Emeny
 	public void Move (Vector2 direction)
 	{
 		GetComponent<Rigidbody2D>().velocity = direction * spaceship.speed;
@@ -81,9 +82,8 @@ public class Enemy : MonoBehaviour
 ```
 
 
-
 次に**Bullet.cs**に攻撃力を実装します。  
-Implement Bullet Power in **Bullet.cs**  
+Implement Bullet Power in **Bullet.cs**.  
 
 
 Bullet.cs
@@ -93,34 +93,32 @@ using UnityEngine;
 
 public class Bullet : MonoBehaviour
 {
-	// 弾の移動スピード Bullet speed
+	// Bullet speed
 	public int speed = 10;
 	
-	// ゲームオブジェクト生成から削除するまでの時間 From generate GameObject to delete it
+	// From generate GameObject to delete it
 	public float lifeTime = 1;
 	
-	// 攻撃力 Power
+	// Power
 	public int power = 1;
 	
 	void Start ()
 	{
-		// ローカル座標のY軸方向に移動する Move to the minus direction of a Y axis of a local coordinate.
+		// Move to the minus direction of a Y axis of a local coordinate.
 		GetComponent<Rigidbody2D>().velocity = transform.up.normalized * speed;
 		
-		// lifeTime秒後に削除 Delete input lifeTime second
+		// Delete input lifeTime second
 		Destroy (gameObject, lifeTime);
 	}
 }
 ```
 
 
-
-### ヒットポイントが0になった時に爆発させる
 ### When HP become 0, Enemy is Exploded.
 
-**Enemy.cs**のOnTriggerEnter2Dメソッド内にヒットポイントを減らしていく処理を実装していきます。  
+**Enemy.cs**のOnTriggerEnter2Dメソッド内にヒットポイントを減らしていく処理を実装していきます。 
 今回はたまの攻撃力の数値でヒットポイントを減らしていきます。  
-Implement processing that HP reduce in the OnTriggerEnter2D method of the **Enemy.cs**.  
+Implement processing that HP reduce in the OnTriggerEnter2D method of the **Enemy.cs**. 
 So HP is reduced by Bullet power numerical value.  
 
 
@@ -154,21 +152,21 @@ public class Enemy : MonoBehaviour
 		
 		while (true) {
 			
-			// 子要素を全て取得する Get all child elements
+			// Get all child elements
 			for (int i = 0; i < transform.childCount; i++) {
 				
 				Transform shotPosition = transform.GetChild (i);
 				
-				// ShotPositionの位置/角度で弾を撃つ Bullet shoot ShotPosition as a location and angle.
+				// Bullet shoot ShotPosition as a location and angle.
 				spaceship.Shot (shotPosition);
 			}
 			
-			// shotDelay秒待つ Wait for input shotDelay
+			// Wait for input shotDelay
 			yield return new WaitForSeconds (spaceship.shotDelay);
 		}
 	}
 	
-	// 機体の移動 Move Enemy
+	// Move Enemy
 	public void Move (Vector2 direction)
 	{
 		GetComponent<Rigidbody2D>().velocity = direction * spaceship.speed;
@@ -176,25 +174,25 @@ public class Enemy : MonoBehaviour
 	
 	void OnTriggerEnter2D (Collider2D c)
 	{
-		// レイヤー名を取得 Get layer name
+		// Get layer name
 		string layerName = LayerMask.LayerToName (c.gameObject.layer);
 		
-		// レイヤー名がBullet (Player)以外の時は何も行わない When layer name isn't Bullet (Player), do nothing.
+		// When layer name isn't Bullet (Player), do nothing.
 		if (layerName != "Bullet (Player)") return;
 		
-		// PlayerBulletのTransformを取得 Get PlayerBullet Transform
+		// Get PlayerBullet Transform
 		Transform playerBulletTransform = c.transform.parent;
 		
-		// Bulletコンポーネントを取得 Get Bullet component
+		// Get Bullet component
 		Bullet bullet =  playerBulletTransform.GetComponent<Bullet>();
 		
-		// ヒットポイントを減らす Reduce HP
+		// Reduce HP
 		hp = hp - bullet.power;
 		
-		// 弾の削除 Delete bullet
+		// Delete bullet
 		Destroy(c.gameObject);
 		
-		// ヒットポイントが0以下であれば If HP not more than 0
+		// If HP not more than 0
 		if(hp <= 0 )
 		{
 			// Explode
@@ -208,83 +206,70 @@ public class Enemy : MonoBehaviour
 ```
 
 
-
 **Waveプレハブ**のEnemyを3つ選択し、HPの値を**10**にします。  
 Select 3 Enemy in **Wave Prefab**, HP numerical value input **10**.  
 
 
-![](images/game/11/enemy_hitpoint.png)
-
+![](images/game/11/enemy_hitpoint.png)  
 
 
 ゲームを再生してみましょう。プレイヤーの弾に何発か当たらないとエネミーは爆発しなくなります。  
 Play the game. If not so Enemy hit Player bullet some time, Enemy don't explode.  
 
-11.2　ダメージを受けた時の表現
+
 11.2  Animation of damaged
 ------------------------------------------------------
 
 
-
-![](images/game/11/damage_enemy.png)
-
+![](images/game/11/damage_enemy.png)  
 
 
 エネミーがダメージを受けたときに、わかりやすく機体の色を赤色にします。  
-When Enemy damaged, Enemy airframe become red.
+When Enemy damaged, Enemy airframe become red.  
 
-### アニメーター - レイヤーの作成
+
 ### Make layer - Animator
 
 
-
-![新しいレイヤーを作成し、ダメージを受けた時の表現を実装する（完成図）](images/game/11/animator_layer.png)
-<br/>図11.1:
-新しいレイヤーを作成し、ダメージを受けた時の表現を実装する（完成図）  
-Make new layer and implement damaged animation(as-built drawing)
+![新しいレイヤーを作成し、ダメージを受けた時の表現を実装する（完成図）](images/game/11/animator_layer.png)  
+fig11.1: Make new layer and implement damaged animation(as-built drawing)
 
 
-
-エネミーには既に**Normal**という「スプライトを切り替えていく」アニメーションがあります。今回はそのNormalアニメーションに、色を変化させるアニメーションを「上書き」する形でダメージを表現します。  
+エネミーには既に**Normal**という「スプライトを切り替えていく」アニメーションがあります。 
+今回はそのNormalアニメーションに、色を変化させるアニメーションを「上書き」する形でダメージを表現します。  
 Enemy already have animation of "switch sprite" named **Normal**.
 This time, damaged animation that change color overwrite on Normal animation.  
 
-#### レイヤーの追加
+
 #### Add layer
 
-レイヤーを追加します。追加した後は、**NameをDamage Layer**、**Weightを1**にしてください。  
+
+レイヤーを追加します。 追加した後は、**NameをDamage Layer**、**Weightを1**にしてください。  
 Add layer. After add, Name is **Damage Layer**, **Weight input 1**.  
 
 
-
 ![レイヤーの追加](images/game/11/add_animator_layer.png)  
-fig11.2: レイヤーの追加 Add layer
-
-
-
+fig11.2: Add layer
 
 
 ![レイヤー名とウェイトの変更](images/game/11/rename_layername_and_change_weight.png)  
-fig11.3: レイヤー名とウェイトの変更 Change layer name and weight  
-
-
+fig11.3: Change layer name and weight  
 
 
 図11.3にBlendingという項目があり、これが**Override**で**Weightが1**であれば「他のレイヤーで同じ色のアニメーションをしている場合でも、Damage
 Layerの色のアニメーションを使用する」事になります。  
-Blending item in figure11.3, When **Override** and **Weight is 1**, "If the animation with the same color is carried out by another layers, use Damage Layer color animation".
+"Blending" item in figure11.3, when **Override** and **Weight is 1**, "If the animation with the same color is carried out by another layers, use Damage Layer color animation".  
 
-#### Damageアニメーションの作成
+
 #### Make Damage animation
 
-**Enemy**フォルダ上で右クリックし、`Create → Animation`を選択してアニメーションのアセットを作成します。名前は**Damage**としてください。  
-Right-click **Enemy** directory and select `Create → Animation`, make asset animation. Named **Damage**.  
+
+**Enemy**フォルダ上で右クリックし、`Create -> Animation`を選択してアニメーションのアセットを作成します。名前は**Damage**としてください。  
+Right-click **Enemy** directory and select `Create -> Animation`, make asset animation. Named **Damage**.  
 
 
-![フォルダを右クリックしてメニューを選択するとフォルダ下に作成される](images/game/11/create_damage_animation.png)
-<br/>fig11.4:
-フォルダを右クリックしてメニューを選択するとフォルダ下に作成される  
-Right-click and select menu, make under directory  
+![フォルダを右クリックしてメニューを選択するとフォルダ下に作成される](images/game/11/create_damage_animation.png)  
+fig11.4: Right-click and select menu, make under directory  
 
 
 作成したらアニメーターに登録するためにDamageアニメーションをアニメーターの**Damage Layer**上にドラッグ＆ドロップします。  
@@ -301,7 +286,7 @@ Next, make animation. **Enemy Prefab** drag and drop on Scene once.
 ![](images/game/11/drop_enemy.png)  
 
 
-**Enemy**ゲームオブジェクトを選択しながら、**Window → Animation**を選択し、Animationウィンドウを開きます。  
+**Enemy**ゲームオブジェクトを選択しながら、**Window -> Animation**を選択し、Animationウィンドウを開きます。 
 開いたらNormalアニメーションが選択されているので、Damageアニメーションへ変更します。  
 Selecting **Enemy** GameObject, select **Window -> Animation**, open Animation window.  
 When opening animation, already selected Normal animation, change Damage animation.  
@@ -310,18 +295,17 @@ When opening animation, already selected Normal animation, change Damage animati
 ![](images/game/11/select_damage_animation.png)  
 
 
-
-アニメーションを行うプロパティを登録します。`Add Curve`ボタンで**Sprite Renderer → Color**を追加してください。  
-Register property execute animation. Select `Add Curve` button and add **Sprite Renderer -> Color**.  
-
+アニメーションを行うプロパティを登録します。 
+`Add Curve`ボタンで**Sprite Renderer -> Color**を追加してください。  
+Register property execute animation. 
+Select `Add Curve` button and add **Sprite Renderer -> Color**.  
 
 
 ![](images/game/11/add_sprite_color_curve.png)  
 
 
-
-するとデフォルトでKeyが2箇所、設定されているので右側のKeyを削除します。Keyを右クリックして**Delete
-Keys**を選択してください。
+するとデフォルトでKeyが2箇所、設定されているので右側のKeyを削除します。
+Keyを右クリックして**Delete Keys**を選択してください。
 Key already setting 2 items default and right side key delete.  
 Right-click key and select **Delete Keys**.  
 
@@ -329,16 +313,21 @@ Right-click key and select **Delete Keys**.
 ![](images/game/11/delete_key.png)  
 
 
+更に２つの操作を行います。 
+まずは、0フレーム目にあるKeyを5フレーム目に移動させます。 
+一番上のKeyをドラッグして5フレームまで移動させてください。 
+フレーム数の確認は左上で確認することが出来ます。 
+次に色の情報を変更します。 
+**Color.rを1**、**Color.gを0**、**Color.bを0.6**、**Color.aを1**にしてください。  
+Besides 2 operate. 
+First, Key position 0 frame move to 5 frame. 
+Upper key most drag 5 frame. 
+Enable to confirm frame number at the upper left. 
+Next, change color information. 
+**Color.r is 1**, **Color.g is 0**, **Color.b is 0.6**, **Color.a is 1**.
 
-更に２つの操作を行います。  
-まずは、0フレーム目にあるKeyを5フレーム目に移動させます。一番上のKeyをドラッグして5フレームまで移動させてください。フレーム数の確認は左上で確認することが出来ます。  
-次に色の情報を変更します。**Color.rを1**、**Color.gを0**、**Color.bを0.6**、**Color.aを1**にしてください。  
-Besides 2 operate.  
-First, Key position 0 frame move to 5 frame. Upper key most drag 5 frame. Enable to confirm frame number at the upper left.
-Next, change color information. **Color.r is 1**, **Color.g is 0**, **Color.b is 0.6**, **Color.a is 1**.
 
 ![](images/game/11/move_key_and_change_color_property.png)  
-
 
 
 インスペクターのプレビューでエネミーが赤色になっているはずです。  
@@ -348,50 +337,53 @@ Enemy color become red in preview in inspector.
 ![](images/game/11/pprite_preview.png)  
 
 
-
-#### トリガーの作成
 #### Make trigger
 
-ダメージを受けた時のみエネミーを赤色にするため、**トリガー**という機能を使います。  
-まずアニメーター上で**空のステート**を作成します。アニメーターウィンドウ上で右クリックをして、`Create State → Empty`を選択してください。  
+
+ダメージを受けた時のみエネミーを赤色にするため、**トリガー**という機能を使います。 
+まずアニメーター上で**空のステート**を作成します。 
+アニメーターウィンドウ上で右クリックをして、`Create State -> Empty`を選択してください。  
 In order to change color red when damaged, use function **Trigger**.  
-First, Make **Empty State** on Animator. Right-click on Animator window and select `Create State -> Empty`.  
+First, Make **Empty State** on Animator. 
+Right-click on Animator window and select `Create State -> Empty`.  
 
 
 ![](images/game/11/create_state_empty.png)  
 
 
-
-名前を**Dummy**とします。ステートの名前を変更するにはインスペクター上で行います。ステートをクリックしてインスペクターを表示させましょう。  
-Name **Dummy**. Change State name on Inspector. Click State and display on Inspector.  
+名前を**Dummy**とします。ステートの名前を変更するにはインスペクター上で行います。 
+ステートをクリックしてインスペクターを表示させましょう。  
+Name **Dummy**. Change State name on Inspector. 
+Click State and display on Inspector.  
 
 
 ![](images/game/11/rename_dummy_state.png)  
 
 
-
-次にDummyをデフォルトステートとします。Dummyステート上で右クリックして`Set As Default`を選択してください。  
-デフォルトステートはゲーム再生直後に再生されるステートのことを指します。  
+次にDummyをデフォルトステートとします。 Dummyステート上で右クリックして`Set As Default`を選択してください。  
+デフォルトステートはゲーム再生直後に再生されるステートのことを指します。 
 こうすることによって、ゲーム再生時、Damage LayerではDummyステートが再生され、**何もアニメーションを行わない**状態になります。  
 Next, Dummy change default state. Right-click on state and select `Set Ad Default`.  
-Default State is that just playing game.
+Default State is that just playing game. 
 Setting default, Dummy State is played in game playing on Damage Layer and **the condition that nothing execute** condition.  
+
 
 ![](images/game/11/set_as_default.png)  
 
 
-
-次は何も行わない状態からトリガーによって**Damageアニメーションを再生 → 何も行わない状態 → Damageアニメーション...**と繰り返し状態の遷移を行うようにします。Dummy上で右クリックし、**Make Transition**を選択します。  
-Next, from the state that nothing execute to the such as repeat state transition.  
-**Play Damage animation → the state that nothing execute → Play Damage animation...**  
+次は何も行わない状態からトリガーによって**Damageアニメーションを再生 -> 何も行わない状態 -> Damageアニメーション...**と繰り返し状態の遷移を行うようにします。Dummy上で右クリックし、**Make Transition**を選択します。  
+Next, from the state that nothing execute to the such as repeat state transition. 
+**Play Damage animation → the state that nothing execute → Play Damage animation...** 
 Right-click on Dummy, select **Make Transition**.  
 
 
 ![](images/game/11/make_transition.png)  
 
 
-カーソルに矢印が追従するのでDamageステート上でクリックします。そうするとDummyステートからDamageステートへ**何らかの条件で遷移する**事ができるようになります。
-Arrow follow cursor, click on Damage state. Then enable to **transition by something requirement** from Dummy State to Damage state.  
+カーソルに矢印が追従するのでDamageステート上でクリックします。 
+そうするとDummyステートからDamageステートへ**何らかの条件で遷移する**事ができるようになります。  
+Arrow follow cursor, click on Damage state. 
+Then enable to **transition by something requirement** from Dummy State to Damage state.  
 
 
 ![](images/game/11/assign_transition_1.png)  
@@ -404,45 +396,46 @@ Same as above, make transition by Right-click on Damage, select **Make Transitio
 ![](images/game/11/assign_transition_2.png)  
 
 
-
-次にトリガーを作成します。アニメーターウィンドウの左上にあるParametersタブを押してParametersに切り替え、＋ボタンを押して**Trigger**を選択してください。
-Make trigger. Push Parameters tab on upper left Animator window and switch Parameters, push + button and select **Trigger**.  
+次にトリガーを作成します。 
+アニメーターウィンドウの左上にあるParametersタブを押してParametersに切り替え、＋ボタンを押して**Trigger**を選択してください。
+Make trigger. 
+Push Parameters tab on upper left Animator window and switch Parameters, push "+" button and select **Trigger**.  
 
 
 ![](images/game/11/create_trigger.png)  
 
 
-
 名前を**Damage**とします。  
 Named **Damage**.  
+
 
 ![](images/game/11/rename_damage_trigger.png)  
 
 
-DummyステートからDamageステートへのTransitionをクリックし、表示されたインスペクターのConditionsを＋を押して追加し、名前をDamageへと変更します。さらに、Has Exit Timeのチェックを外しておきましょう。DamageステートからDummyステートへのTransitionはそのままにしておきましょう。
-Click Transition from Dummy State to Damage State, add condition by push + in condition of inspector. Named "Damage".
-Besides check remove Has Exit Time. Transition from Damage State to Dummy State leave something as it is.  
+DummyステートからDamageステートへのTransitionをクリックし、表示されたインスペクターのConditionsを＋を押して追加し、名前をDamageへと変更します。 
+さらに、Has Exit Timeのチェックを外しておきましょう。 
+DamageステートからDummyステートへのTransitionはそのままにしておきましょう。  
+Click Transition from Dummy State to Damage State, add condition by push "+" in condition of inspector. Named "Damage".
+Besides check remove "Has Exit Time". 
+Transition from Damage State to Dummy State leave something as it is.  
 
 
 ![ConditionsをDamageへ](images/game/11/set_damage_trigger.png)  
-fig11.5: ConditionをDamageへ From Conditions to Damage  
-
+fig11.5: From Conditions to Damage  
 
 
 ![そのまま変更なし](images/game/11/damage_dummy_transition.png)  
-fig11.6: そのまま変更なし No change
+fig11.6: No change  
 
 
-
-
-
-### スクリプトからトリガーのセット
 ### Set Trigger from script
 
-ダメージを受けた時に「トリガーをセット」してダメージアニメーションを再生させます。  
+
+ダメージを受けた時に「トリガーをセット」してダメージアニメーションを再生させます。 
 まずは**Spaceship.cs**にAnimatorコンポーネントを取得するメソッドを追加します。  
-When Damaged, "set Trigger" and play Damage animation.  
+When Damaged, "set Trigger" and play Damage animation. 
 First, method that acquire animation component add to **Spaceship.cs**.  
+
 
 Spaceship.cs
 
@@ -452,43 +445,43 @@ using UnityEngine;
 [RequireComponent(typeof(Rigidbody2D), typeof(Animator))]
 public class Spaceship : MonoBehaviour
 {
-    // 移動スピード Move speed
+    // Move speed
     public float speed;
 
-    // 弾を撃つ間隔 Delay shoot Bullet
+    // Delay shoot Bullet
     public float shotDelay;
 
-    // 弾のPrefab Bullet Prefab
+    // Bullet Prefab
     public GameObject bullet;
 
-    // 弾を撃つかどうかWhether shoot or don't shoot
+    // Whether shoot or don't shoot
     public bool canShot;
 
-    // 爆発のPrefab Explosion Prefab
+    // Explosion Prefab
     public GameObject explosion;
 
-    // アニメーターコンポーネント Animator component
+    // Animator component
     private Animator animator;
 
     void Start ()
     {
-        // アニメーターコンポーネントを取得 Acquire Animator component
+        // Get Animator component
         animator = GetComponent<Animator> ();
     }
 
-    // 爆発の作成 Make explosion
+    // Make explosion
     public void Explosion ()
     {
         Instantiate (explosion, transform.position, transform.rotation);
     }
 
-    // 弾の作成 Make Bullet
+    // Make Bullet
     public void Shot (Transform origin)
     {
         Instantiate (bullet, origin.position, origin.rotation);
     }
 
-    // アニメーターコンポーネントの取得 Acquire Animator component
+    // Get Animator component
     public Animator GetAnimator()
     {
         return animator;
@@ -498,7 +491,7 @@ public class Spaceship : MonoBehaviour
 
 
 
-OnTriggerEnter2Dメソッド内にある、エネミーのHPをチェックしている部分を「HPが0以上であればDamageトリガーをセットする」ようにします。
+OnTriggerEnter2Dメソッド内にある、エネミーのHPをチェックしている部分を「HPが0以上であればDamageトリガーをセットする」ようにします。  
 In OnTriggerEnter2D, a part of check Enemy's HP make "if HP more than 0, set Damage Trigger".  
 
 
@@ -510,43 +503,43 @@ using System.Collections;
 
 public class Enemy : MonoBehaviour
 {
-	// ヒットポイント Hit Point
+	// Hit Point
 	public int hp = 1;
 	
-	// Spaceshipコンポーネント Spaceship component
+	// Spaceship component
 	Spaceship spaceship;
 	
 	IEnumerator Start ()
 	{
 		
-		// Spaceshipコンポーネントを取得 Acquire Spaceship component
+		// Get Spaceship component
 		spaceship = GetComponent<Spaceship> ();
 		
-		// ローカル座標のY軸のマイナス方向に移動する Enemy move to the minus direction of a Y axis of a local coordinate.
+		// Enemy move to the minus direction of a Y axis of a local coordinate.
 		Move (transform.up * -1);
 		
-		// canShotがfalseの場合、ここでコルーチンを終了させる If canShot is false, coroutine finish.
+		// If canShot is false, coroutine finish.
 		if (spaceship.canShot == false) {
 			yield break;
 		}
 		
 		while (true) {
 			
-			// 子要素を全て取得する Acquire all child elements
+			// Get all child elements
 			for (int i = 0; i < transform.childCount; i++) {
 				
 				Transform shotPosition = transform.GetChild (i);
 				
-				// ShotPositionの位置/角度で弾を撃つ Bullet shoot ShotPosition as a location and angle.
+				// Bullet shoot ShotPosition as a location and angle.
 				spaceship.Shot (shotPosition);
 			}
 			
-			// shotDelay秒待つ Wait for input shotDelay
+			// Wait for input shotDelay
 			yield return new WaitForSeconds (spaceship.shotDelay);
 		}
 	}
 	
-	// 機体の移動 Spaceship move
+	// Spaceship move
 	public void Move (Vector2 direction)
 	{
 		GetComponent<Rigidbody2D>().velocity = direction * spaceship.speed;
@@ -554,31 +547,31 @@ public class Enemy : MonoBehaviour
 	
 	void OnTriggerEnter2D (Collider2D c)
 	{
-		// レイヤー名を取得 Acquire layer name
+		// Get layer name
 		string layerName = LayerMask.LayerToName (c.gameObject.layer);
 		
-		// レイヤー名がBullet (Player)以外の時は何も行わない When layer name isn't Bullet (Player), do nothing.
+		// When layer name isn't Bullet (Player), do nothing.
 		if (layerName != "Bullet (Player)") return;
 		
-		// PlayerBulletのTransformを取得 Acquire PayerBullet Transform
+		// Get PayerBullet Transform
 		Transform playerBulletTransform = c.transform.parent;
 		
-		// Bulletコンポーネントを取得 Acquire Bullet component
+		// Get Bullet component
 		Bullet bullet =  playerBulletTransform.GetComponent<Bullet>();
 		
-		// ヒットポイントを減らす Reduce Hit Point
+		// Reduce Hit Point
 		hp = hp - bullet.power;
 		
-		// 弾の削除 Delete Bullet
+		// Delete Bullet
 		Destroy(c.gameObject);
 		
-		// ヒットポイントが0以下であれば If HP not more than 0
+		// HP not more than 0
 		if(hp <= 0 )
 		{
-			// 爆発 Explode
+			// Explode
 			spaceship.Explosion ();
 			
-			// エネミーの削除 Delete Enemy
+			// Delete Enemy
 			Destroy (gameObject);
 			
 		}else{
@@ -591,14 +584,13 @@ public class Enemy : MonoBehaviour
 ```
 
 
-
-最後にEnemyゲームオブジェクトを削除して、ゲームを再生してみましょう。  
+最後にEnemyゲームオブジェクトを削除して、ゲームを再生してみましょう。 
 弾が当たった時にエネミーが赤色になりました。ですが徐々に赤色になり、徐々に元の色に戻るアニメーション（フェード）になっています。  
-もう一度、アニメーターのTransitionのインスペクターを確認しましょう。  
+もう一度、アニメーターのTransitionのインスペクターを確認しましょう。 
 図11.7と図11.8のようにDummyステートからDamageステートへのTransitionのFadeのつまみを限りなく近づけてみましょう。  
-At last, Delete GameObject and play the game.  
-When bullet hit enemy, become red. But gradually become red, gradually back to the original animation(fade).  
-Once more, confirm Animation Inspector in Animator.  
+At last, Delete GameObject and play the game. 
+When bullet hit enemy, become red. But gradually become red, gradually back to the original animation(fade). 
+Once more, confirm Animation Inspector in Animator. 
 Fade a 2 switch of transition from Dummy State to Damage State close to the limit like figure 11.7 and 11.8.  
 
 
@@ -606,44 +598,39 @@ Fade a 2 switch of transition from Dummy State to Damage State close to the limi
 fig11.7:  
 
 
-
 ![](images/game/11/after_crossfade_1.png)  
 fig11.8:  
 
 
-
-DamageステートからDummyステートへのTransitionも同じ設定を行います。ただし、**Exit Timeを1**へ設定してください。  
-As a same set up Transition from Damage State to Dummy State.
+DamageステートからDummyステートへのTransitionも同じ設定を行います。 
+ただし、**Exit Timeを1**へ設定してください。  
+As a same set up Transition from Damage State to Dummy State. 
 But, set up **Exit time input 1**.  
-
 
 
 ![](images/game/11/before_crossfade_2.png)  
 fig11.9:  
 
 
-
 ![](images/game/11/after_crossfade_2.png)  
 fig11.10:  
-
 
 
 ゲームを再生してみてください。ダメージを受けた時、瞬間的に赤色になるはずです。  
 Play the game. When damaged, color become red in a moment.  
 
 
-11.3　プレイヤーの無敵時間
 11.3  The Player invincible hour
 --------------------------------------------------
 
-ゲーム開始時にプレイヤーを点滅させ、無敵の状態を実装します。  
+ゲーム開始時にプレイヤーを点滅させ、無敵の状態を実装します。 
 実装方法はエネミーのダメージアニメーションの実装と同じです。  
-Implement when game start, Player is flashed and invincible state.  
+Implement Player is flashed and invincible state, when game start. 
 Way of implement is a same as Damage animation of Enemy.  
 
 
-### レイヤーの追加
 ### Add Layer
+
 
 Playerアニメーターコントローラーを**ダブルクリック**してAnimatorウィンドウを開きます。  
 **Double-click** Player Animator Controller and open Animation window.  
@@ -652,15 +639,15 @@ Playerアニメーターコントローラーを**ダブルクリック**してA
 ![](images/game/11/player_animator.png)  
 
 
-**Invincible Layer**を追加します。**Weightを1**にするのを忘れないで下さい。  
+**Invincible Layer**を追加します。 **Weightを1**にするのを忘れないで下さい。  
 Add **InVincible Layer**. **Weight input 1**.  
 
 
 ![](images/game/11/add_invincible_layer.png)
 
 
-### アニメーションの作成
 ### Make Animation
+
 
 Playerプレハブをシーン上へドラッグ＆ドロップしてください。  
 Drag and Drop Player Prefab on Scene.  
@@ -669,9 +656,8 @@ Drag and Drop Player Prefab on Scene.
 ![](images/game/11/drop_player.png)  
 
 
-次にアニメーションのアセットを作成します。**Player**フォルダを選択し右クリックをして、`Create → Animation`を選択しください。  
+次にアニメーションのアセットを作成します。**Player**フォルダを選択し右クリックをして、`Create -> Animation`を選択しください。  
 Next, make asset Animation. Right-click **Player** directory and select `Create -> Animation`.  
-
 
 
 ![](images/game/11/create_animation_player.png)  
@@ -679,6 +665,7 @@ Next, make asset Animation. Right-click **Player** directory and select `Create 
 
 作成されたアニメーションのアセット名は**Invincible**とします。  
 Animation asset named **Invincible**.  
+
 
 ![](images/game/11/create_invincible_animation.png)  
 
@@ -697,23 +684,25 @@ Drag and drop from **Invincible** to **Invincible Layer**, make **Invincible** s
 ![](images/game/11/drop_invincible_animation.png)  
 
 
-`Create State → Empty`で**Dummy**ステートを作成し、**Invincible**ステートから**Dummy**ステートへのTransitionを作成します。  
+`Create State -> Empty`で**Dummy**ステートを作成し、**Invincible**ステートから**Dummy**ステートへのTransitionを作成します。 
 Transitionの**Exit Timeは3**にしてください。これは3回**Invincible**アニメーションをループさせる処理になります。  
-Make **Dummy** State `Create State -> Empty`, make transition by Right-click on **Invincible** State, select **Make Transition** and click **Dummy** State.  
+Make **Dummy** State by `Create State -> Empty`, make transition by Right-click on **Invincible** State, select **Make Transition** and click **Dummy** State. 
+In Transition, **Exit Time input 3** in order to loop 3 times **Invincible** Animation.  
 
 
 ![](images/game/11/create_dummy_and_transition.png)  
 
 
-次にアニメーションを作成していきます。**Player**ゲームオブジェクトを選択しながらAnimationウィンドウを開き、**Invincible**アニメーションを選択してください。  
-Make animation. Selecting **Player** GameObject, select **Window -> Animation**, open Animation window.When opening animation, already selected Normal animation, change **Invincible** animation.  
-
+次にアニメーションを作成していきます。 
+**Player**ゲームオブジェクトを選択しながらAnimationウィンドウを開き、**Invincible**アニメーションを選択してください。  
+Make animation. While select **Player** GameObject, select **Window -> Animation**, open Animation window. 
+When opening animation, already selected Normal animation, change **Invincible** animation.  
 
 
 ![](images/game/11/select_invincible_animation.png)  
 
 
-`Add Curve`ボタンで**Sprite Renderer → Enabled**と**Box Collider 2D → Enabled**の２つを追加してください。
+`Add Curve`ボタンで**Sprite Renderer -> Enabled**と**Box Collider 2D -> Enabled**の２つを追加してください。
 Select `Add Curve` button and add **Sprite Renderer -> Enable**, **Box 2D -> Enable**.    
 
 
@@ -721,44 +710,38 @@ Select `Add Curve` button and add **Sprite Renderer -> Enable**, **Box 2D -> Ena
 fig11.11:  
 
 
-
 ![](images/game/11/add_boxcolider2d_enable_player.png)  
 fig11.12:  
 
 
-
-0フレーム目はオフに、60フレーム目はオンにします。ただし、**Box Collider 2Dのキーは削除**してください。**Invincible**アニメーション再生中にコライダーを無効化し、当たり判定を発生させないことで無敵を実現させます。
-0 frame is off, 60 frame is on but **delete Box Collider 2D key**. Collider make invalid 
-
-
-
-
-![](images/game/11/invincible_0_frame.png)
-<br/>図11.13:
+0フレーム目はオフに、60フレーム目はオンにします。ただし、**Box Collider 2Dのキーは削除**してください。 
+**Invincible**アニメーション再生中にコライダーを無効化し、当たり判定を発生させないことで無敵を実現させます。  
+0 frame is off, 60 frame is on but **delete Box Collider 2D key**. 
+Collider make invalid during play the game and don't make generate Collider Detection, implement Invincible.
 
 
+![](images/game/11/invincible_0_frame.png)  
+fig11.13:  
 
 
-
-![](images/game/11/invincible_60_frame.png)
-<br/>図11.14:
-
-
-
+![](images/game/11/invincible_60_frame.png)  
+fig11.14:  
 
 
 これを交互に60フレームまで「オフ、オン、オフ、オン...」というようにキーを打ち込んでください。この作業を楽にする方法として、キーのコピー＆ペーストがあります。キーを選択し`⌘(Ctrl)+C`でコピーしたら**0:10**の文字があるところをマウスでクリックし`⌘(Ctrl)+V`でペーストしてください。
+the value alternates between 1 and 2
+Feed "Sprite Renderer.Enabled" key until 60 flame alternates between off and on.  
+Select key, copy `⌘(Ctrl)+C` and paste `⌘(Ctrl)+V` **0:10**
+
+![](images/game/11/invincible_0_60_frame.png)  
 
 
 
-![](images/game/11/invincible_0_60_frame.png)
+最後に**Player**ゲームオブジェクトを削除して、ゲームを再生してみてください。ゲームを開始すると点滅の無敵状態が３秒間続きます。  
+
+### Finish part 11
 
 
+This part is finished. If you get stuck, Download below project file and next part.
 
-最後に**Player**ゲームオブジェクトを削除して、ゲームを再生してみてください。ゲームを開始すると点滅の無敵状態が３秒間続きます。
-
-### 第11回終わり
-
-今回はここで終了です。つまずいてしまった方はプロジェクトファイルをダウンロードして新たな気持ちで次の回へ進みましょう。
-
-[今回のプロジェクトファイルをダウンロード](project/game_11_ShootingGame.zip)
+[Download file that project file in this part](project/game_11_ShootingGame.zip)
