@@ -728,10 +728,9 @@ fig11.13:
 fig11.14:  
 
 
-これを交互に60フレームまで「オフ、オン、オフ、オン...」というようにキーを打ち込んでください。この作業を楽にする方法として、キーのコピー＆ペーストがあります。キーを選択し`⌘(Ctrl)+C`でコピーしたら**0:10**の文字があるところをマウスでクリックし`⌘(Ctrl)+V`でペーストしてください。
-the value alternates between 1 and 2
+これを交互に60フレームまで「オフ、オン、オフ、オン...」というようにキーを打ち込んでください。この作業を楽にする方法として、キーのコピー＆ペーストがあります。キーを選択し`⌘(Ctrl)+C`でコピーしたら**0:10**の文字があるところをマウスでクリックし`⌘(Ctrl)+V`でペーストしてください。  
 Feed "Sprite Renderer.Enabled" key until 60 flame alternates between off and on.  
-Select key, copy `⌘(Ctrl)+C` where click **0:10**, paste `⌘(Ctrl)+V`. 
+Select key, copy `⌘(Ctrl)+C` and click **0:10**, paste `⌘(Ctrl)+V`.  
 
 ![](images/game/11/invincible_0_60_frame.png)  
 
