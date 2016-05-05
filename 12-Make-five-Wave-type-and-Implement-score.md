@@ -35,7 +35,7 @@ Can shot and HP 10
 
 ### Wave 4
 
-左右から登場する弾を撃つ、HP10のエネミー
+左右から登場する弾を撃つ、HP10のエネミー  
 Appearance right and left, can shot and HP 10.  
 
 ![](images/game/12/wave_4.png)  
@@ -49,7 +49,7 @@ Scale is three times, can a large quantity bullet and HP 100.
 ![](images/game/12/wave_5.png)  
 
 作成できたら**Emitter**ゲームオブジェクトをクリックし、インスペクターのWavesへドラッグ＆ドロップしてWaveを追加します。  
-When have made, click GameObject and Drag & Drop Waves of Inspector in order to add Wave.  
+When have made, click **Emitter** GameObject and Drag & Drop Waves of Inspector in order to add Wave.  
 
 ![](images/game/12/drag_emitter.png)  
 
@@ -57,7 +57,9 @@ When have made, click GameObject and Drag & Drop Waves of Inspector in order to 
 ゲームを再生してみましょう。Wave -> Wave 2 -> Wave 3 -> Wave 4 -> Wave 5 -> Wave ... と延々とループしているはずです。 
 少し難しいと感じたら自分で難易度を調整してみましょう。 
 エネミーのHPや向きや移動スピード、ShotPositionゲームオブジェクトの増減で調整可能です。  
-
+Play the game. Enemy must be looped Wave -> Wave 2 -> Wave 3 -> Wave 4 -> Wave 5 -> Wave ... 
+If you feel difficulty, adjust degree of difficulty by myself. 
+Enemy HP, direction and move speed is able to adjust by GameObject in Enemy or ShotPosition.  
 
 12.2　スコアの実装
 ------------------------------------------
