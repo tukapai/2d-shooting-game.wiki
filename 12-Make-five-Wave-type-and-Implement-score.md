@@ -1,69 +1,63 @@
-現状ではWaveが1つしかありません。これを5つまで増やし、更にスコアを実装します。
-
+現状ではWaveが1つしかありません。これを5つまで増やし、更にスコアを実装します。  
+Wave is only one at present. Wave type increase 5 and implement score.  
 
 
 ![](images/game/12/finish_1.png)
 
 
 
-12.1　Waveの作成
+12.1　Make Wave
 ----------------------------------------
 
-Waveをさらに4つ増やします。[第07回](./07.html)で作成したWaveプレハブを複製したものを改良していきます。Waveのエネミーの配置は同じにしなくても問題ありません。例として4つのWaveを紹介します。
+Waveをさらに4つ増やします。[第07回](./07.html)で作成したWaveプレハブを複製したものを改良していきます。  
+Waveのエネミーの配置は同じにしなくても問題ありません。例として4つのWaveを紹介します。  
+Wave increase 4 further. Improve copied Wave have made in [part 07](./07.html). 
+If enemy arrangement of Wave don't make it same, it's no problem. 
+Introduce 4 Wave an example.  
 
-[Wave.unitypackageをダウンロード](project/Wave.unitypackage)
+Download [Wave.unitypackage](project/Wave.unitypackage)  
 
 ### Wave 2
 
-弾を打たない、HPが4の大量のエネミー
+弾を打たない、HPが4の大量のエネミー  
+Can't shot, HP 4 and a large quantity.  
 
-
-
-![](images/game/12/wave_2.png)
-
+![](images/game/12/wave_2.png)  
 
 
 ### Wave 3
 
-弾を撃つ、HP10のエネミー
+弾を撃つ、HP10のエネミー  
+Can shot and HP 10  
 
-
-
-![](images/game/12/wave_3.png)
-
+![](images/game/12/wave_3.png)  
 
 
 ### Wave 4
 
 左右から登場する弾を撃つ、HP10のエネミー
+Appearance right and left, can shot and HP 10.  
 
-
-
-![](images/game/12/wave_4.png)
-
+![](images/game/12/wave_4.png)  
 
 
 ### Wave 5
 
-大きさが3倍で、弾を一度に大量に撃つ、HP100のエネミー
+大きさが3倍で、弾を一度に大量に撃つ、HP100のエネミー  
+Scale is three times, can a large quantity bullet and HP 100.  
+
+![](images/game/12/wave_5.png)  
+
+作成できたら**Emitter**ゲームオブジェクトをクリックし、インスペクターのWavesへドラッグ＆ドロップしてWaveを追加します。  
+When have made, click GameObject and Drag & Drop Waves of Inspector in order to add Wave.  
+
+![](images/game/12/drag_emitter.png)  
 
 
+ゲームを再生してみましょう。Wave -> Wave 2 -> Wave 3 -> Wave 4 -> Wave 5 -> Wave ... と延々とループしているはずです。 
+少し難しいと感じたら自分で難易度を調整してみましょう。 
+エネミーのHPや向きや移動スピード、ShotPositionゲームオブジェクトの増減で調整可能です。  
 
-![](images/game/12/wave_5.png)
-
-
-
-作成できたら**Emitter**ゲームオブジェクトをクリックし、インスペクターのWavesへドラッグ＆ドロップしてWaveを追加します。
-
-
-
-![](images/game/12/drag_emitter.png)
-
-
-
-ゲームを再生してみましょう。Wave → Wave 2 → Wave 3 → Wave 4 → Wave 5 →
-Wave ... と延々とループしているはずです。
-少し難しいと感じたら自分で難易度を調整してみましょう。エネミーのHPや向きや移動スピード、ShotPositionゲームオブジェクトの増減で調整可能です。
 
 12.2　スコアの実装
 ------------------------------------------
