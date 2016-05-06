@@ -61,73 +61,58 @@ Play the game. Enemy must be looped Wave -> Wave 2 -> Wave 3 -> Wave 4 -> Wave 5
 If you feel difficulty, adjust degree of difficulty by myself. 
 Enemy HP, direction and move speed is able to adjust by GameObject in Enemy or ShotPosition.  
 
-12.2　スコアの実装
+12.2　Implement score
 ------------------------------------------
 
-最後の要素として「スコア」を実装します。
-今回はゲーム中に獲得した現在のスコアと、今までのハイスコアを実装します。
+最後の要素として「スコア」を実装します。 
+今回はゲーム中に獲得した現在のスコアと、今までのハイスコアを実装します。  
+Implement score as last element. 
+Implement the present score get during a game and the best score.  
 
-### スコアの表示
+### Display score
 
-スコアを画面に表示するためにGUITextを配置します。
-**空のゲームオブジェクト**を作成し、名前を**Score
-GUI**としましょう。Transformの**Positionは X 0 Y 0 Z 0**にしてください。
+スコアを画面に表示するためにGUITextを配置します。 
+**空のゲームオブジェクト**を作成し、名前を**Score GUI**としましょう。 
+Transformの**Positionは X 0 Y 0 Z 0**にしてください。  
+Set "GUIText" in order to display score. 
+Make **empty GameObject** and named **Score GUI**. 
+Transform Position input **X 0 Y 0 Z 0**.
 
+![](images/game/12/create_score_gameobject.png)  
 
+もう一つ**空のゲームオブジェクト**を作成し、インスペクターの**Add Component**ボタンを押して**GUI Text**を追加してください。 
+"GUI..."という風に名前を入力してフィルターすることも出来ます。 
+これで、GUI Textコンポーネントが付いたゲームオブジェクトが作成されます。  
+Make one more **empty GameObject** and push **Add Component** button in Inspector, add **GUI Text**. 
+To filter by input the name like "GUI...". 
+Make GameObject with GUI Text component as a result.  
 
-![](images/game/12/create_score_gameobject.png)
-
-
-もう一つ**空のゲームオブジェクト**を作成し、インスペクターの**Add Component**ボタンを押して**GUI
-Text**を追加してください。"GUI..."という風に名前を入力してフィルターすることも出来ます。
-これで、GUI
-Textコンポーネントが付いたゲームオブジェクトが作成されます。
-
-
-
-![](images/game/12/create_guitext.png)
-
-
-
-同じものをもう１つ作成し、**Score
-GUI**の子要素とします。そして、名前を**Score**と**HighScore**にしましょう。
+![](images/game/12/create_guitext.png)  
 
 
+同じものをもう１つ作成し、**Score GUI**の子要素とします。 
+そして、名前を**Score**と**HighScore**にしましょう。  
+Make one more the same GameObject and child in **Score GUI**. 
+Named **Score** and **HighScore**.  
 
-![](images/game/12/rename.png)
+![](images/game/12/rename.png)  
 
+**Score**と**HighScore**の設定を行います。 
+**TransformのPosition**、**GUITextのText**、**Anchor**、**Font**、**Font Size**を図12.1と図12.2を見ながら設定しましょう。  
+Set **Score** and **HighScore**. 
+Input Transform **Position**, GUIText **Text**, **Anchor**, **Font**, **Font Size** with seeing figure 12.1, 12.2.  
 
+![](images/game/12/score.png)  
+fig12.1:  
 
-**Score**と**HighScore**の設定を行います。
-**TransformのPosition**、**GUITextのText**、**Anchor**、**Font**、**Font
-Size**を図12.1と図12.2を見ながら設定しましょう。
+![](images/game/12/highscore.png)  
+fig12.2:  
 
+正しく設定を行うと図12.3のようにゲームビューの右上と右下に**0**と表示が行われます。  
+When setting is right, display **0** the upper right and the lower right of a game view.   
 
-
-
-
-![](images/game/12/score.png)
-<br/>図12.1:
-
-
-
-
-
-![](images/game/12/highscore.png)
-<br/>図12.2:
-
-
-
-
-
-正しく設定を行うと図12.3のようにゲームビューの右上と右下に**0**と表示が行われます。
-
-
-
-![](images/game/12/correct_view.png)
-<br/>図12.3:
-
-
+![](images/game/12/correct_view.png)  
+fig12.3:  
 
 ### スクリプトの作成
 
