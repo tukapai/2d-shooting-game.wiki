@@ -114,29 +114,24 @@ When setting is right, display **0** the upper right and the lower right of a ga
 ![](images/game/12/correct_view.png)  
 fig12.3:  
 
-### スクリプトの作成
+### Make spript
 
-**Score.cs**を**Scripts**フォルダ配下に作成してください。
+**Score.cs**を**Scripts**フォルダ配下に作成してください。  
+Make **Score.cs** file in **Scripts** directory.  
 
-
-
-![](images/game/12/create_score_script.png)
-
-
+![](images/game/12/create_score_script.png)  
 
 今回、スコアの保存は`PlayerPrefs`クラスを使用して保存します。
-
-
+In order to preserve score, use `PlayPrefs` class.  
 
 ### PlayerPrefs
 
-このクラスはゲームで保存しておきたいデータを保存するためのクラスです。
-例えばゲームの進行度やサウンドのボリューム、ハイスコア、ランキング、などはPlayerPrefsでデータを保持することで実現できます。
-細かな制限もあるので、詳しくはドキュメントの[PlayerPrefs](http://docs.unity3d.com/ja/current/ScriptReference/PlayerPrefs.html)を御覧ください。
-
-
-
-
+このクラスはゲームで保存しておきたいデータを保存するためのクラスです。 
+例えばゲームの進行度やサウンドのボリューム、ハイスコア、ランキング、などはPlayerPrefsでデータを保持することで実現できます。 
+細かな制限もあるので、詳しくはドキュメントの[PlayerPrefs](http://docs.unity3d.com/ja/current/ScriptReference/PlayerPrefs.html)を御覧ください。 
+`PlayPrefs` class is the class to preserve the data I'd like to preserve by a game. 
+For example, game progress and volume of sound, high score, ranking, etc is able to implement by keeping data. 
+Please refer document [PlayerPrefs](http://docs.unity3d.com/ScriptReference/PlayerPrefs.html) for more information.  
 
 Score.cs
 
