@@ -140,19 +140,19 @@ using UnityEngine;
 
 public class Score : MonoBehaviour
 {
-    // スコアを表示するGUIText
+    // Display score GUIText
     public GUIText scoreGUIText;
 
-    // ハイスコアを表示するGUIText
+    // Display High score GUIText
     public GUIText highScoreGUIText;
 
-    // スコア
+    // Score
     private int score;
 
-    // ハイスコア
+    // High score
     private int highScore;
 
-    // PlayerPrefsで保存するためのキー
+    // Key in order to preserve PlayerPrefs
     private string highScoreKey = "highScore";
 
     void Start ()
@@ -162,66 +162,65 @@ public class Score : MonoBehaviour
 
     void Update ()
     {
-        // スコアがハイスコアより大きければ
+        // If Score larger than High score
         if (highScore < score) {
             highScore = score;
         }
 
-        // スコア・ハイスコアを表示する
+        // Display Score and High score
         scoreGUIText.text = score.ToString ();
         highScoreGUIText.text = "HighScore : " + highScore.ToString ();
     }
 
-    // ゲーム開始前の状態に戻す
+    // Restore Score before playing the game.
     private void Initialize ()
     {
-        // スコアを0に戻す
+        // Restore Score to 0
         score = 0;
 
-        // ハイスコアを取得する。保存されてなければ0を取得する。
+        // Acquire High Score. If don't preserve, acquire 0.
         highScore = PlayerPrefs.GetInt (highScoreKey, 0);
     }
 
-    // ポイントの追加
+    // Add point
     public void AddPoint (int point)
     {
         score = score + point;
     }
 
-    // ハイスコアの保存
+    // Preserve High score
     public void Save ()
     {
-        // ハイスコアを保存する
+        // Preserve High score
         PlayerPrefs.SetInt (highScoreKey, highScore);
         PlayerPrefs.Save ();
 
-        // ゲーム開始前の状態に戻す
+        // Restore before playing the game.
         Initialize ();
     }
 }
 ```
 
 
-
-作成した**Score.cs**を**Score
-GUI**ゲームオブジェクトにドラッグ＆ドロップしてください。
-
+作成した**Score.cs**を**Score GUI**ゲームオブジェクトにドラッグ＆ドロップしてください。  
+Make **Score.cs** and Drag & Drop **Score GUI** GameObject.  
 
 
-![](images/game/12/drag_score_script.png)
+![](images/game/12/drag_score_script.png)  
 
 
-
-インスペクターの**Score GUIText**と**High Score
-GUIText**に**Score**ゲームオブジェクトと**HighScore**ゲームオブジェクトをそれぞれドラッグ＆ドロップします。
-
-
-
-![](images/game/12/drag_score_and_highscore.png)
+インスペクターの**Score GUIText**と**High Score GUIText**に
+**Score**ゲームオブジェクトと**HighScore**ゲームオブジェクトを
+それぞれドラッグ＆ドロップします。  
+Drag & Drop **Score** GameObject and **HighScore** GameObject in **Score GUIText** and **High Score GUIText** on Inspector.
 
 
+![](images/game/12/drag_score_and_highscore.png)  
 
-これでスコアを表示する準備が出来ました。次はスコアのポイントを追加していく処理を実装していきます。
+
+これでスコアを表示する準備が出来ました。 次はスコアのポイントを追加していく処理を実装していきます。  
+This work, prepare for displaying score. 
+Processing a point of the score is being added will be implemented next.  
 
 ### エネミーにポイントを持たせる
 
