@@ -222,11 +222,12 @@ Drag & Drop **Score** GameObject and **HighScore** GameObject in **Score GUIText
 This work, prepare for displaying score. 
 Processing a point of the score is being added will be implemented next.  
 
-### エネミーにポイントを持たせる
+### When Enemy is defeated, Player gain point.  
 
-エネミーを倒したらポイントを追加していきます。そのために**Enemy.cs**にポイントを保持する変数を加えましょう。
-そして、OnTriggerEnter2Dメソッド内で爆発する時にスコアにポイントを追加する処理を追加します。
-
+エネミーを倒したらポイントを追加していきます。 そのために**Enemy.cs**にポイントを保持する変数を加えましょう。 
+そして、OnTriggerEnter2Dメソッド内で爆発する時にスコアにポイントを追加する処理を追加します。  
+When Enemy is defeated, Player gain point. The variable which hold a point is added in **Enemy.cs**. 
+And when exploding by OnTriggerEnter2D method, add the processing which adds a point to the score.  
 
 
 Enemy.cs
