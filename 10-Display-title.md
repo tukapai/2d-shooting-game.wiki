@@ -43,33 +43,31 @@ Change position **Y 0.45** and Text **Press X**.
 
 ![](images/game/10/set_press_x.png)  
 
-Is it shown to a scene this figure?  
-
 ![](images/game/10/title_2.png)  
-fig10.2:  
+fig10.2: Is it shown to a scene this figure?  
 
 
-10.2　タイトル -\> ゲームスタート ( -\> 死んだら ) -\> タイトル のマネージャークラスを作る
+10.2　Make manager class "Title -> Game Start -> Player Destroy -> Title" loop.
 ------------------------------------------------------------------------------------------------------------------
 
-タイトル表示中はプレイヤーやWaveの作成を行わないようにします。
-
-### Playerゲームオブジェクトの削除
-
-まずはPlayerの**位置を X 0 Y -2.5 Z
-0**にしてプレハブを更新して、Playerゲームオブジェクトを削除してください。
+タイトル表示中はプレイヤーやWaveの作成を行わないようにします。  
+When display title, don't make Player and Wave.  
 
 
+### Delete Player GameObject
 
-![](images/game/10/player_position.png)
+まずはPlayerの**位置を X 0 Y -2.5 Z 0**にしてプレハブを更新して、Playerゲームオブジェクトを削除してください。  
+Input player position **X 0 Y -2.5 Z 0** and update Prefabs, Delete Player GameObject.  
+
+![](images/game/10/player_position.png)  
 
 
-
-### Managerの作成
+### Make Manager
 
 空のゲームオブジェクトを作成し、名前を**Manager**とします。
 次に**Manager.cs**を`Scripts`フォルダの中に作成します。
-
+Make empty GameObject and named **Manager**. 
+Next, make **Manager.cs** in `Scripts` directory.  
 
 
 Manager.cs
@@ -79,21 +77,21 @@ using UnityEngine;
 
 public class Manager : MonoBehaviour
 {
-    // Playerプレハブ
+    // Player Prefab
     public GameObject player;
 
-    // タイトル
+    // Title
     private GameObject title;
 
     void Start ()
     {
-        // Titleゲームオブジェクトを検索し取得する
+        // Reference Title GameObject and acquire.
         title = GameObject.Find ("Title");
     }
 
     void Update ()
     {
-        // ゲーム中ではなく、Xキーが押されたらtrueを返す。
+        // When isn't during the game, if press X key, return true.
         if (IsPlaying () == false && Input.GetKeyDown (KeyCode.X)) {
             GameStart ();
         }
@@ -101,34 +99,38 @@ public class Manager : MonoBehaviour
 
     void GameStart ()
     {
-        // ゲームスタート時に、タイトルを非表示にしてプレイヤーを作成する
+        // When start the game, hidden title and appear the player.
         title.SetActive (false);
         Instantiate (player, player.transform.position, player.transform.rotation);
     }
 
     public void GameOver ()
     {
-        // ゲームオーバー時に、タイトルを表示する
+        // When the game is over, display title.
         title.SetActive (true);
     }
 
     public bool IsPlaying ()
     {
-        // ゲーム中かどうかはタイトルの表示/非表示で判断する
+        // Judge whether or not during the game, title is display or non-display.
         return title.activeSelf == false;
     }
 }
 ```
 
-### もし NullReferenceException が発生してしまったら？
+### If cause NullReferenceException ?
 
-スクリプトの実行順によっては Manager.cs で参照するはずの title を取得する前に Emitter.cs などで title にアクセスしようとしてしまいます。この時に NullReferenceException が発生してしまうかもしれません。この解決方法としてスクリプトの実行順を管理する「Script Execution Order」を利用します。
+スクリプトの実行順によっては Manager.cs で参照するはずの title を取得する前に Emitter.cs などで title にアクセスしようとしてしまいます。
+この時に NullReferenceException が発生してしまうかもしれません。
+この解決方法としてスクリプトの実行順を管理する「Script Execution Order」を利用します。  
 
-メニューの **Edit -> Project Settings -> Script Execution Order** を選択することで MonoManager がインスペクターに表示されます。元々スクリプトの実行順は保証されているわけではなく、ユーザーは実行順を把握することは出来ません。その状態が「Default Time」と表記されている部分です。
+メニューの **Edit -> Project Settings -> Script Execution Order** を選択することで MonoManager がインスペクターに表示されます。
+元々スクリプトの実行順は保証されているわけではなく、ユーザーは実行順を把握することは出来ません。
+その状態が「Default Time」と表記されている部分です。  
 
-MonoManagerでは「Default Time」から特定のスクリプトを抜き出して実行タイミングを指定することが出来ます。
+MonoManagerでは「Default Time」から特定のスクリプトを抜き出して実行タイミングを指定することが出来ます。  
 
-「＋」ボタンを押して Manager を選択してみましょう。
+「＋」ボタンを押して Manager を選択してみましょう。  
 
 ![](images/game/10/monomanager_setup1.png)
 
