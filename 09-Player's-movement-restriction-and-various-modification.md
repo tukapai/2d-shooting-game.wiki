@@ -81,7 +81,7 @@ public class Player : MonoBehaviour
 	
 	IEnumerator Start ()
 	{
-		// Get Spaceship component
+		// Acquire Spaceship component
 		spaceship = GetComponent<Spaceship> ();
 		
 		while (true) {
@@ -117,13 +117,13 @@ public class Player : MonoBehaviour
 	
 	void Clamp ()
 	{
-		// Get world coordinate in the bottom left of the screen from Viewport
+		// Acquire world coordinate in the bottom left of the screen from Viewport
 		Vector2 min = Camera.main.ViewportToWorldPoint(new Vector2(0, 0));
 		
-		// Get world coordinate in the bottom left of the screen from Viewport
+		// Acquire world coordinate in the bottom left of the screen from Viewport
 		Vector2 max = Camera.main.ViewportToWorldPoint(new Vector2(1, 1));
 		
-		// Get Player coordinate
+		// Acquire Player coordinate
 		Vector2 pos = transform.position;
 		
 		// Restrict so that the location of the player fit in the screen.
@@ -137,10 +137,10 @@ public class Player : MonoBehaviour
 	// Invoke when hit in a moment
 	void OnTriggerEnter2D (Collider2D c)
 	{
-		// Get layer name
+		// Acquire layer name
 		string layerName = LayerMask.LayerToName(c.gameObject.layer);
 		
-		// Bullet (Enemy)の時は弾を削除If layer name is "Bullet (Enemy)", delete bullet
+		// If layer name is "Bullet (Enemy)", delete bullet
 		if( layerName == "Bullet (Enemy)")
 		{
 			// Delete bullet
