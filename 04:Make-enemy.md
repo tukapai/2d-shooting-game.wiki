@@ -220,8 +220,8 @@ Drag and Drop `Bullet_1` sprite to scene view.
 
 
 
-Name **EnemyBullet**, and attach**Bullet.cs**, **Rigidbody2D**
-Bullet **Speed = 2**, Rigidbody2D **Gravity Scale = 0**
+Name **EnemyBullet**, and attach **Bullet.cs**, **Rigidbody2D**
+Bullet **Speed = 2**, **Gravity Scale = 0**
 
 
 
@@ -230,7 +230,7 @@ Bullet **Speed = 2**, Rigidbody2D **Gravity Scale = 0**
 
 
 
-Save as Prefab and change Spaceship component “Bullet = EnemyBullet”
+Save as Prefab and change Spaceship component **Bullet = Enemy Bullet**
 in Spaceship component **Bullet** change **Enemy Bullet**
 
 
@@ -374,7 +374,7 @@ public class Spaceship : MonoBehaviour
 
 #### Fix Enemy.cs
 
-When carry out Start method as coroutine as processing to shoot a bullet, but it is not necessary to shoot a bullet; `yield break; terminate coroutine using `.
+When carry out Start method as coroutine as processing to shoot a bullet, but it is not necessary to shoot a bullet; `yield break;` terminate coroutine using .
 
 
 
