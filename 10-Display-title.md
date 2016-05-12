@@ -292,7 +292,7 @@ public class Emitter : MonoBehaviour
             yield break;
         }
 
-        // Managerコンポーネントをシーン内から探して取得する
+        // Seek Manager component in the Scene and acquire.
         manager = FindObjectOfType<Manager>();
 
         while (true) {
