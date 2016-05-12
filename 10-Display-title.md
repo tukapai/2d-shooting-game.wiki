@@ -1,64 +1,52 @@
+![](images/game/10/title_1.png)  
 
 
-![](images/game/10/title_1.png)
+ゲームを開始する前にタイトル画面を表示します。  
+Before beginning the game, display a title screen.  
 
-
-
-ゲームを開始する前にタイトル画面を表示します。
-
-10.1　タイトルの表示
+10.1　Display title
 --------------------------------------------
 
-空のゲームオブジェクトを作成し、名前を**Title**とします。Titleゲームオブジェクトの**位置はX
-0 Y 0 Z 0**とします。
+空のゲームオブジェクトを作成し、名前を**Title**とします。Titleゲームオブジェクトの**位置はX 0 Y 0 Z 0**とします。  
+Make empty GameObject and named **Title**. 
+Title GameObject position input **X 0 Y 0 Z 0**.  
 
-次に、もう一つ空のゲームオブジェクトを作成し、名前を**Shooting Game**として、Titleの子要素とします。名前を変更したら、メニューの`Component -> Rendering -> GUI Text`を選択し、GUIテキストを作成します。
+次に、もう一つ空のゲームオブジェクトを作成し、名前を**Shooting Game**として、Titleの子要素とします。
+名前を変更したら、メニューの`Component -> Rendering -> GUI Text`を選択し、GUIテキストを作成します。
+Make one more empty GameObject and named **Shooting Game**, make child elements in **Title**. 
+Named changing, in menu bar select `Component -> Rendering -> GUI Text` and make GUI text.  
 
 
-
-![](images/game/10/menu_gui_text.png)
-
+![](images/game/10/menu_gui_text.png)  
 
 
 Titleの子要素とした**Shooting Game**のパラメータを設定していきます。
 **Shooting Game**の**位置はX 0.5 Y 0.65 Z 0**とします。
-**Textを「Shooting Game」**、**Anchorを「upper
-center」**、`Fonts`フォルダの**SAM\_5C\_27TRG\_**を**Font**へ格納、**Font
-Sizeを「60」**とします。
+**Textを「Shooting Game」**、**Anchorを「uppercenter」**、`Fonts`フォルダの**SAM\_5C\_27TRG\_**を**Font**へ格納、**FontSizeを「60」**とします。
+Set parameter on making child elements **Shooting Game**. 
+**Shooting Game** position input **X 0.5 Y 0.65 Z 0**. 
+Text input **"shooting Game**, Anchor input **"uppercenter"**, 
+store **SAM\_5C\_27TRG\_** in **Font**, FontSize input **60**.  
 
 
+![](images/game/10/set_shooting_game.png)  
 
-![](images/game/10/set_shooting_game.png)
-
-
-
-<br/>図10.1のように表示されているはずです。
+![](images/game/10/title_shooting_game_only.png)  
+fig10.1: Is it shown to a scene this figure?  
 
 
-
-![](images/game/10/title_shooting_game_only.png)
-<br/>図10.1:
-
-
-
-次に**Shooting Game**ゲームオブジェクトをDuplicateして、名前を**Press
-X**とします。 **Shooting
-Game**ゲームオブジェクトと変更する部分は**位置のYを0.45**、**Textを「Press
-X」**になります。
+次に**Shooting Game**ゲームオブジェクトをDuplicateして、名前を**Press X**とします。
+**Shooting Game**ゲームオブジェクトと変更する部分は**位置のYを0.45**、**Textを「Press X」**になります。  
+Duplicate **Shooting Game** GameObject and named **Press X**. 
+Change position **Y 0.45** and Text **Press X**.  
 
 
+![](images/game/10/set_press_x.png)  
 
-![](images/game/10/set_press_x.png)
+Is it shown to a scene this figure?  
 
-
-
-<br/>図10.2のように表示されれば問題ありません。
-
-
-
-![](images/game/10/title_2.png)
-<br/>図10.2:
-
+![](images/game/10/title_2.png)  
+fig10.2:  
 
 
 10.2　タイトル -\> ゲームスタート ( -\> 死んだら ) -\> タイトル のマネージャークラスを作る
