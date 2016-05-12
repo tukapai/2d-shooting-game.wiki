@@ -458,4 +458,3 @@ This part is finished. If you get stuck, Download below project file and  go nex
 
 [Download project file](project/game_04_ShootingGame.zip)
 
-https://trello.com/calendar/56330f6cf863080352c63546/5719e2a5dc43f1780927c3c2/713e86844e2c230080c282d3d91496f6.ics
