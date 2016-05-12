@@ -120,26 +120,37 @@ public class Manager : MonoBehaviour
 
 ### If cause NullReferenceException ?
 
-スクリプトの実行順によっては Manager.cs で参照するはずの title を取得する前に Emitter.cs などで title にアクセスしようとしてしまいます。
+スクリプトの実行順によっては、 
+Manager.cs で参照するはずの title を取得する前に 
+Emitter.cs などで title にアクセスしようとしてしまいます。
 この時に NullReferenceException が発生してしまうかもしれません。
 この解決方法としてスクリプトの実行順を管理する「Script Execution Order」を利用します。  
+Depending on the order of the script, before acquire title which should refer in Manager.cs, Emitter.cs try to access title.
+This time, NullReferenceException is executed. 
+This problem is solved to use "Script Execution Order" in order to manager order of the script.
 
 メニューの **Edit -> Project Settings -> Script Execution Order** を選択することで MonoManager がインスペクターに表示されます。
 元々スクリプトの実行順は保証されているわけではなく、ユーザーは実行順を把握することは出来ません。
 その状態が「Default Time」と表記されている部分です。  
+When select **Edit -> Project Settings -> Script Execution Order** in menu bar, display MonoManager in Inspector. 
+The user can't grasp the execution order of the script. 
+It states is "Default Time".  
 
 MonoManagerでは「Default Time」から特定のスクリプトを抜き出して実行タイミングを指定することが出来ます。  
+Enable to pick a specific script from "Default Time" and designate at the timing of execution in MonoManager.  
 
 「＋」ボタンを押して Manager を選択してみましょう。  
+Press "+" button and select "Manager".  
 
 ![](images/game/10/monomanager_setup1.png)  
 
 すると、Managerの実行タイミングを表すフィールドが追加されるので、そのフィールドを摘んで「Default Time」の上に移動させます。  
+Add field that the field which shows at the timing of execution of Manager, so drag&drop this field and move "Default Time".  
 
 ![](images/game/10/monomanager_setup2.png)  
 
-これで全スクリプトで一番最初に実行されるのは Manager.cs となりました。  
-
+これで全スクリプトで一番最初に実行されるのは Manager.cs となりました。  　　
+It was Manager.cs to be execute first most by all scripts.  
 
 ### Set Player Prefab in Manager
 
