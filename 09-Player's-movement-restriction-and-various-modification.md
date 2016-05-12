@@ -191,7 +191,7 @@ public class Player : MonoBehaviour
 	
 	IEnumerator Start ()
 	{
-		// Get Spaceship component
+		// Acquire Spaceship component
 		spaceship = GetComponent<Spaceship> ();
 		
 		while (true) {
@@ -226,13 +226,13 @@ public class Player : MonoBehaviour
 	// Move Spaceship
 	void Move (Vector2 direction)
 	{
-		// Get world coordinate in the bottom left of the screen from Viewport
+		// Acquire world coordinate in the bottom left of the screen from Viewport
 		Vector2 min = Camera.main.ViewportToWorldPoint(new Vector2(0, 0));
 		
-		// Get world coordinate in the bottom left of the screen from Viewport
+		// Acquire world coordinate in the bottom left of the screen from Viewport
 		Vector2 max = Camera.main.ViewportToWorldPoint(new Vector2(1, 1));
 		
-		// Get Player coordinate
+		// Acquire Player coordinate
 		Vector2 pos = transform.position;
 		
 		// Add moving quantity
@@ -249,7 +249,7 @@ public class Player : MonoBehaviour
 	// Invoke when hit in a moment
 	void OnTriggerEnter2D (Collider2D c)
 	{
-		// Get layer name
+		// Acquire layer name
 		string layerName = LayerMask.LayerToName(c.gameObject.layer);
 		
 		// If layer name is "Bullet (Enemy)", delete bullet
@@ -353,7 +353,7 @@ public class Enemy : MonoBehaviour
 	IEnumerator Start ()
 	{
 		
-		// Get spaceshipcomponent
+		// Acquire spaceship component
 		spaceship = GetComponent<Spaceship> ();
 		
 		// Enemy move to the minus direction of a Y axis of a local coordinate.
@@ -366,7 +366,7 @@ public class Enemy : MonoBehaviour
 		
 		while (true) {
 			
-			// Get all child elements
+			// Acquire all child elements
 			for (int i = 0; i < transform.childCount; i++) {
 				
 				Transform shotPosition = transform.GetChild (i);
@@ -388,7 +388,7 @@ public class Enemy : MonoBehaviour
 	
 	void OnTriggerEnter2D (Collider2D c)
 	{
-		// Get layer name
+		// Acquire layer name
 		string layerName = LayerMask.LayerToName (c.gameObject.layer);
 		
 		// When layer name isn't Bullet (Player), do nothing.
