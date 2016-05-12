@@ -1,16 +1,25 @@
-プレイヤーの作成から移動、弾を撃つまで出来たら次は敵を作成しましょう。
-基本的には、プレイヤーの作成手順とほぼ変わりません。
 
-4.1　スクリプトの使い回し
+Next lesson is create enemy character!
+
+Create enemy is a similar model “Player”.
+
+
+
+4.1　Reused script
 ------------------------------------------------
 
-前章までに実装したスクリプトには敵でも使用できる部分がいくつかあります。
+??//The script which I implemented by a foregoing chapter has some usable parts in the enemies.
+Therefore I take out a common part, and let's look as component ** according to **.
+
+
+
+// 1.前章までに実装したスクリプトには敵でも使用できる部分がいくつかあります。
 そこで共通部分を取り出し、**別のコンポーネント**としてみましょう。
 
-### Spaceship.csの作成
+### Create Spaceship.cs
 
-新たに**Spaceship.cs**をScriptsフォルダの中に作成します。プレイヤーと敵で共通するであろう部分を**Spaceship.cs**に実装していきます。
-
+Create **Spaceship.cs** in Scripts directory 
+**Spaceship.cs** is written common part Player and Enemy.
 
 
 Spaceship.cs
@@ -18,27 +27,27 @@ Spaceship.cs
 ```cs
 using UnityEngine;
 
-// Rigidbody2Dコンポーネントを必須にする
+// must have Rigidbody2D component 
 [RequireComponent(typeof(Rigidbody2D))]
 public class Spaceship : MonoBehaviour
 {
-	// 移動スピード
+	// move speed
 	public float speed;
 	
-	// 弾を撃つ間隔
+	// shot delay
 	public float shotDelay;
 	
-	// 弾のPrefab
+	// bullet Prefab
 	public GameObject bullet;
 	
 	
-	// 弾の作成
+	// create bullet
 	public void Shot (Transform origin)
 	{
 		Instantiate (bullet, origin.position, origin.rotation);
 	}
 	
-	// 機体の移動
+	// move player
 	public void Move (Vector2 direction)
 	{
 		GetComponent<Rigidbody2D>().velocity = direction * speed;
@@ -52,13 +61,17 @@ public class Spaceship : MonoBehaviour
 
 ### RequireComponent
 
-「必ず必須なコンポーネント」を指定することが出来ます。必須と指定されたコンポーネントはRequireComponent属性の付いているコンポーネントが削除されない限り、決して削除することが出来ません。詳しくは[RequireComponent](http://docs.unity3d.com/ja/current/ScriptReference/RequireComponent.html)を御覧ください。
+
+??You can appoint "a component required by all means". I can never delete the component which was appointed if essential unless a component gaining the RequireComponent attribute is deleted.??
+
+
+2. 「必ず必須なコンポーネント」を指定することが出来ます。必須と指定されたコンポーネントはRequireComponent属性の付いているコンポーネントが削除されない限り、決して削除することが出来ません。
+earn more[RequireComponent](http://docs.unity3d.com/ja/current/ScriptReference/RequireComponent.html)
 
 
 
-次は**Player.cs**の共通化された部分を修正していきます。
-Startメソッドの中で`GetComponent`を使いSpaceshipコンポーネントを取得しています。
-
+Next fix **Player.cs** about common section.
+In Start Method, get Spaceship component use `GetComponent`.
 
 
 Player.cs
@@ -70,83 +83,77 @@ using System.Collections;
 public class Player : MonoBehaviour
 {
 
-    // Spaceshipコンポーネント
+    // Spaceship component
     Spaceship spaceship;
 
     IEnumerator Start ()
     {
-        // Spaceshipコンポーネントを取得
+        // Get Spaceship component
         spaceship = GetComponent<Spaceship> ();
 
         while (true) {
 
-            // 弾をプレイヤーと同じ位置/角度で作成
+            // Create bullet same player’s position and direction
             spaceship.Shot (transform);
 
-            // shotDelay秒待つ
+            // Wait shot delay/sec
             yield return new WaitForSeconds (spaceship.shotDelay);
         }
     }
 
     void Update ()
     {
-        // 右・左
+        // Right, left
         float x = Input.GetAxisRaw ("Horizontal");
 
-        // 上・下
+        // Up, down
         float y = Input.GetAxisRaw ("Vertical");
 
-        // 移動する向きを求める
+        // Request move direction 
         Vector2 direction = new Vector2 (x, y).normalized;
 
-        // 移動
+        //  Move
         spaceship.Move (direction);
     }
 }
 ```
 
-
-
-Spaceship.csをPlayerゲームオブジェクトにアタッチしたら、インスペクター側で**Speedを5**、**Shot
-Delayを0.05**、**BulletをPlayerBulletのPrefab**に再設定しましょう。
+Attach Spaceship.cs to GameObject Player, set up inspector **Speed 5**、**Shot
+Delay 0.05**、**Bullet = PlayerBullet**
 
 
 
 ![](images/game/04/player_inspector.png)
-<br/>図4.1:
+<br/>fig 4.1:
 
 
+Click play button and check same moving or not.
 
-ゲームを再生してみて前章と同じ動きをするか確かめてみてください。
-
-4.2　敵を表示する
+4.2　 Show enemy
 ----------------------------------------
 
-第1章で作成した「Enemy」のPrefabをドラッグ＆ドロップしてシーンビューに表示します。
-
+Drag and Drop “Enemy” Prefab to scene view 
 
 
 ![](images/game/04/drag_enemy_prefab.png)
-<br/>図4.2:
+<br/>fig 4.2:
 
 
 
-4.3　敵専用のスクリプトを書く
+4.3　Write Enemy’s script
 ----------------------------------------------------
 
-まずは、EnemyゲームオブジェクトにSpaceship.csをアタッチしましょう。
-
+First, attach “Spaceship.cs” to GameObject”Enemy”
 
 
 ![](images/game/04/attach_spaceship_script.png)
-<br/>図4.3:
+<br/>fig 4.3:
 
 
 
-### 敵の移動
+### Enemy move
 
-新たに**Enemy.cs**をScriptsフォルダの中に作成します。
-まずは、敵が下に移動するように実装をします。
+Create **Enemy.cs** in Script directory and write Enemy move screen down
 
 
 
@@ -158,16 +165,16 @@ using System.Collections;
 
 public class Enemy : MonoBehaviour
 {
-    // Spaceshipコンポーネント
+    // Spaceship component
     Spaceship spaceship;
 
     void Start ()
     {
 
-        // Spaceshipコンポーネントを取得
+        // Get Spaceship component
         spaceship = GetComponent<Spaceship> ();
 
-        // ローカル座標のY軸のマイナス方向に移動する
+        // Moving in the negative direction of Y -axis of the local coordinates
         spaceship.Move (transform.up * -1);
     }
 }
@@ -179,8 +186,8 @@ public class Enemy : MonoBehaviour
 
 ### transform.up
 
-今回、Enemyの移動する向きはローカル座標を使って決定します。
-本来であればワールド座標から計算を行いローカル座標を求めますが、私達は**transform.up**というような簡単なアクセスでローカル座標を使用することが可能です。
+This lesson Enemy move direction use local position.
+Usually, local position calculate world position, but we can use **transform.up** that access local position easier than one.
 
 
 
@@ -197,94 +204,92 @@ public class Enemy : MonoBehaviour
 
 
 
-詳しくは[Transform](http://docs.unity3d.com/ja/current/ScriptReference/Transform.html)を御覧ください。
+learn more[Transform](http://docs.unity3d.com/ja/current/ScriptReference/Transform.html)
 
 
+Click add Componet and add Enemy script.
 
-EnemyゲームオブジェクトにEnemyコンポーネントをアタッチし、Spaceshipの**speed**を**0.5**にしましょう。
+Script Spaceship change **speed 0.5**  
 
 
 
 ![](images/game/04/enemy_spacehip_spped.png)
-<br/>図4.4:
+<br/>fig 4.4:
+
+Play game scene, Enemy move down?
+
+### Create bullet
 
 
-
-ゲームを再生してみましょう。下に移動しましたか？
-
-### 弾の作成
-
-敵の弾となる`Bullet_1`スプライトをシーンビューへドラッグ＆ドロップします。
-
+Drag and Drop `Bullet_1` sprite to scene view.
 
 
 ![](images/game/04/drag_enemy_bullet.png)
-<br/>図4.5:
+<br/>fig 4.5:
 
 
 
-名前を**EnemyBullet**とします。
-そして、**Bullet.cs**と**Rigidbody2D**をアタッチしましょう。
-Bulletの**Speed**を**2**に、Rigidbody2Dの**Gravity
-Scale**を**0**にしてください。
+Name **EnemyBullet**, and attach**Bullet.cs**, **Rigidbody2D**
+Bullet **Speed = 2**, Rigidbody2D **Gravity Scale = 0**
 
 
 
 ![](images/game/04/enemy_bulet_param.png)
-<br/>図4.6:
+<br/>fig 4.6:
 
 
 
-最後にPrefabとして保存を行い、EnemyにアタッチされているSpaceshipコンポーネントのBulletに**EnemyBullet**プレハブを格納してください。
-
+Save as Prefab and change Spaceship component “Bullet = EnemyBullet”
+in Spaceship component **Bullet** change **Enemy Bullet**
 
 
 ![](images/game/04/enemy_bullet_prefab.png)
-<br/>図4.7:
+<br/>fig 4.7:
 
 
 
-### 弾の発射
+### bullet fire
+
+The discharge of the bullet performs the implementation that is slightly different from Player.
+
 
 弾の発射はプレイヤーとは少し異なる実装を行います。
 敵は**「複数の異なる位置や角度で弾を撃つことが出来る」**ようにします。
 
-#### ShotPositionの作成
+#### Create ShotPosition
 
-敵の子要素として新たに**空のGameObject**を作成し、名前を**ShotPosition**とします。これを合計3つ作成しましょう。
+As enemy children, create three empty GameObject and name **ShotPosition**
 
 
 
 ![3つのShotPositionゲームオブジェクトは同じ位置](images/game/04/shotpositions.png)
-<br/>図4.8: 3つのShotPositionゲームオブジェクトは同じ位置
+<br/>fig 4.8: Three GameObject **ShotPosition** is same position.
 
 
-
-それぞれの角度を20度ずつ傾けますが、**ここで進行方向を考慮しましょう。何もしなければ今回の進行方向は上側になります。**
+3.それぞれの角度を20度ずつ傾けますが、**ここで進行方向を考慮しましょう。何もしなければ今回の進行方向は上側になります。**
 敵の弾は下方向に進まなければいけないので**Z軸を180度**にして進行方向を下側にした上で20度ずつ傾けるようにします。
 
 
 
-表4.1: TransformのRotationを変更します
+表4.1: Change Transform Rotation
 
-ゲームオブジェクト名|X|Y|Z
+GameObject name |X|Y|Z
 :---|:---|:---|:---
-ShotPosition（その１）|0|0|160
-ShotPosition（その２）|0|0|180
-ShotPosition（その３）|0|0|200
+ShotPosition（vol1）|0|0|160
+ShotPosition（vol2）|0|0|180
+ShotPosition（vol3）|0|0|200
 
 
 
 ![各ShotPositionを傾けた場合に弾が進む方向](images/game/04/shot_positions.png)
-<br/>図4.9: 各ShotPositionを傾けた場合に弾が進む方向
+<br/>fig 4.9: Direction in which the bullet goes in the case of tilting each ShotPosition.
 
 
 
-これで撃つ時の弾の数と撃つ位置と角度が決まりました。
+#### Shot bullet from ShotPosition
 
-#### ShotPositionから弾を撃つ
+Try to get the ShotPosition that you just created in the script side . Change the Start method to coroutines , shoot a bullet in the while statement, as a player .
 
-先ほど作成したShotPositionをスクリプト側で取得してみます。Startメソッドをコルーチンに変更して、プレイヤーのようにwhile文の中で弾を撃ちます。
 
 
 
@@ -296,29 +301,29 @@ using System.Collections;
 
 public class Enemy : MonoBehaviour
 {
-    // Spaceshipコンポーネント
+    // Spaceship component
     Spaceship spaceship;
 
     IEnumerator Start ()
     {
-        // Spaceshipコンポーネントを取得
+        // Get Spaceship component
         spaceship = GetComponent<Spaceship> ();
 
-        // ローカル座標のY軸のマイナス方向に移動する
+        // Moving in the negative direction of the Y -axis of the local coordinates
         spaceship.Move (transform.up * -1);
 
         while (true) {
 
-            // 子要素を全て取得する
+            // Get all children
             for (int i = 0; i < transform.childCount; i++) {
 
                 Transform shotPosition = transform.GetChild(i);
 
-                // ShotPositionの位置/角度で弾を撃つ
+                // Shot bullet same position and direction ShotPosition
                 spaceship.Shot (shotPosition);
             }
 
-            // shotDelay秒待つ
+            //  Wait shotDelay/sec
             yield return new WaitForSeconds (spaceship.shotDelay);
         }
     }
@@ -327,21 +332,21 @@ public class Enemy : MonoBehaviour
 
 
 
-Enemyゲームオブジェクトの**Shot Delay**を**0.3**にします。
+Change GameObject Enemy to **Shot Delay = 0.3**
 さてここでゲームを再生してみましょう。
 
 
 
 ![](images/game/04/shoot_enemy.png)
-<br/>図4.10:
+<br/>fig 4.10:
 
 
 
-### 弾を撃たない敵を作る
+###  Create Enemy(can’t shot)
 
 すべての敵が弾を撃っても良いのですが、今回は弾を撃たない敵も作成します。
 
-#### Spaceship.csに変数の追加
+#### add var Spaceship.csに変数
 
 弾を撃つか撃たないかの状態を`canShot`というbool型の変数で保持するようにします。
 
@@ -353,25 +358,25 @@ using UnityEngine;
 [RequireComponent(typeof(Rigidbody2D))]
 public class Spaceship : MonoBehaviour
 {
-	// 移動スピード
+	// Move speed
 	public float speed;
 	
-	// 弾を撃つ間隔
+	// Shot interval
 	public float shotDelay;
 	
-	// 弾のPrefab
+	// Bullet Prefab
 	public GameObject bullet;
 	
-	// 弾を撃つかどうか
+	// Can shot or not
 	public bool canShot;
 	
-	// 弾の作成
+	// Create bullet
 	public void Shot (Transform origin)
 	{
 		Instantiate (bullet, origin.position, origin.rotation);
 	}
 	
-	// 機体の移動
+	// Move player
 	public void Move (Vector2 direction)
 	{
 		GetComponent<Rigidbody2D>().velocity = direction * speed;
@@ -381,7 +386,7 @@ public class Spaceship : MonoBehaviour
 
 
 
-#### Enemy.csの修正
+#### Fix Enemy.cs
 
 弾を撃つ処理としてStartメソッドをコルーチンとして実行していますが弾を撃つ必要がない時は`yield break;`を使用してコルーチンを終了させます。
 
@@ -395,34 +400,34 @@ using System.Collections;
 
 public class Enemy : MonoBehaviour
 {
-    // Spaceshipコンポーネント
+    // Spaceship component
     Spaceship spaceship;
 
     IEnumerator Start ()
     {
-        // Spaceshipコンポーネントを取得
+        // Get Spaceship component
         spaceship = GetComponent<Spaceship> ();
 
-        // ローカル座標のY軸のマイナス方向に移動する
+        // Moving in the negative direction of Y -axis of the local coordinates
         spaceship.Move (transform.up * -1);
 
-        // canShotがfalseの場合、ここでコルーチンを終了させる
+        // If canShot false, end co-routine
         if (spaceship.canShot == false) {
             yield break;
         }
 
         while (true) {
 
-            // 子要素を全て取得する
+            // Get all children
             for (int i = 0; i < transform.childCount; i++) {
 
                 Transform shotPosition = transform.GetChild(i);
 
-                // ShotPositionの位置/角度で弾を撃つ
+                // Shot bullet same position and direction ShotPosition
                 spaceship.Shot (shotPosition);
             }
 
-            // shotDelay秒待つ
+            // Wait shotDelay/sec
             yield return new WaitForSeconds (spaceship.shotDelay);
         }
     }
@@ -430,29 +435,27 @@ public class Enemy : MonoBehaviour
 ```
 
 
-
-スクリプトでtrue、インスペクターでチェックを付けると弾を撃てるようになります。
+When true in script or check in inspector Enemy can shot bullet.
 
 
 
 ![](images/game/04/can_shot_inspector.png)
-<br/>図4.11:
+<br/>fig 4.11:
 
-
-
-これで弾を撃たない敵が出来上がりました
+If you done it, you can create Enemy can’t shot!
 
 
 
 ![](images/game/04/cant_shot.png)
-<br/>図4.12:
+<br/>fig 4.12:
 
 
+finally, save scene and prefab!
 
-最後に、シーンとプレハブをきちんと更新しましょう！
+### Finish part 4 
 
-### 第04回終わり
+This part is finished. If you get stuck, Download below project file and  go next part.
 
-今回はここで終了です。つまずいてしまった方はプロジェクトファイルをダウンロードして新たな気持ちで次の回へ進みましょう。
+[Download project file](project/game_04_ShootingGame.zip)
 
-[今回のプロジェクトファイルをダウンロード](project/game_04_ShootingGame.zip)
+https://trello.com/calendar/56330f6cf863080352c63546/5719e2a5dc43f1780927c3c2/713e86844e2c230080c282d3d91496f6.ics
