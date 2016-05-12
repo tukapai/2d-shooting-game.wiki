@@ -132,27 +132,25 @@ MonoManagerでは「Default Time」から特定のスクリプトを抜き出し
 
 「＋」ボタンを押して Manager を選択してみましょう。  
 
-![](images/game/10/monomanager_setup1.png)
+![](images/game/10/monomanager_setup1.png)  
 
-すると、Managerの実行タイミングを表すフィールドが追加されるので、そのフィールドを摘んで「Default Time」の上に移動させます。
+すると、Managerの実行タイミングを表すフィールドが追加されるので、そのフィールドを摘んで「Default Time」の上に移動させます。  
 
-![](images/game/10/monomanager_setup2.png)
+![](images/game/10/monomanager_setup2.png)  
 
-これで全スクリプトで一番最初に実行されるのは Manager.cs となりました。
-
-### マネージャーにPlayerプレハブの設定
+これで全スクリプトで一番最初に実行されるのは Manager.cs となりました。  
 
 
-
-![](images/game/10/set_player_prefab.png)
-
+### Set Player Prefab in Manager
 
 
-10.3　他のスクリプトからマネージャーを呼び出す
+![](images/game/10/set_player_prefab.png)  
+
+
+10.3　Invoke Manager in other script.
 ----------------------------------------------------------------------
 
-Player.csを修正します。
-
+Fix Player.cs  
 
 
 Player.cs
@@ -163,89 +161,89 @@ using System.Collections;
 
 public class Player : MonoBehaviour
 {
-	// Spaceshipコンポーネント
+	// Spaceship component
 	Spaceship spaceship;
 	
 	IEnumerator Start ()
 	{
-		// Spaceshipコンポーネントを取得
+		// Acquire Spaceship component
 		spaceship = GetComponent<Spaceship> ();
 		
 		while (true) {
 			
-			// 弾をプレイヤーと同じ位置/角度で作成
+			// Make bullet at the same Player as a location and angle.
 			spaceship.Shot (transform);
 			
-			// ショット音を鳴らす
+			// Sound shot SE
 			GetComponent<AudioSource>().Play();
 			
-			// shotDelay秒待つ
+			// Wait for input shotDelay second
 			yield return new WaitForSeconds (spaceship.shotDelay);
 		}
 	}
 	
 	void Update ()
 	{
-		// 右・左
+		// Move right and left
 		float x = Input.GetAxisRaw ("Horizontal");
 		
-		// 上・下
+		// Move right and left
 		float y = Input.GetAxisRaw ("Vertical");
 		
-		// 移動する向きを求める
+		// Seek moving angle
 		Vector2 direction = new Vector2 (x, y).normalized;
 		
-		// 移動の制限
+		// Restrict moving
 		Move (direction);
 		
 	}
 	
-	// 機体の移動
+	// Move Player
 	void Move (Vector2 direction)
 	{
-		// 画面左下のワールド座標をビューポートから取得
+		// Acquire world coordinate in the bottom left of the screen from Viewport
 		Vector2 min = Camera.main.ViewportToWorldPoint(new Vector2(0, 0));
 		
-		// 画面右上のワールド座標をビューポートから取得
+		// Acquire world coordinate in the bottom left of the screen from Viewport
 		Vector2 max = Camera.main.ViewportToWorldPoint(new Vector2(1, 1));
 		
-		// プレイヤーの座標を取得
+		// Acquire Player coordinate
 		Vector2 pos = transform.position;
 		
-		// 移動量を加える
+		// Add amount of movement
 		pos += direction  * spaceship.speed * Time.deltaTime;
 		
-		// プレイヤーの位置が画面内に収まるように制限をかける
+		// Restrict so that the location of the player fit in the screen.
 		pos.x = Mathf.Clamp (pos.x, min.x, max.x);
 		pos.y = Mathf.Clamp (pos.y, min.y, max.y);
 		
-		// 制限をかけた値をプレイヤーの位置とする
+		// The numerical value with the restriction make the location of the player.
 		transform.position = pos;
 	}
 	
-	// ぶつかった瞬間に呼び出される
+	// Invoke when hit in a moment
 	void OnTriggerEnter2D (Collider2D c)
 	{
-		// レイヤー名を取得
+		// Acquire layer name
 		string layerName = LayerMask.LayerToName(c.gameObject.layer);
 		
-		// レイヤー名がBullet (Enemy)の時は弾を削除
+		// If layer name is "Bullet (Enemy)", delete bullet.
 		if( layerName == "Bullet (Enemy)")
 		{
-			// 弾の削除
+			// Delete bullet
 			Destroy(c.gameObject);
 		}
 		
-		// レイヤー名がBullet (Enemy)またはEnemyの場合は爆発
+		// If layer name is "Bullet (Enemy)" or "Enemy", explode Player.
 		if( layerName == "Bullet (Enemy)" || layerName == "Enemy")
 		{
-			// Managerコンポーネントをシーン内から探して取得し、GameOverメソッドを呼び出す
+			// Reference Manager component in Scene and acquire, invoke GameOver method.
 			FindObjectOfType<Manager>().GameOver();
 			
-			// 爆発する
+			// Explode
 			spaceship.Explosion();
 			
-			// プレイヤーを削除
+			// Delete Player
 			Destroy (gameObject);
 		}
 	}
@@ -254,7 +252,7 @@ public class Player : MonoBehaviour
 
 
 
-Emitter.csを修正します。
+Fix Emitter.cs.
 
 
 
