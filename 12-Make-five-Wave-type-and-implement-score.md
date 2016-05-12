@@ -238,25 +238,25 @@ using System.Collections;
 
 public class Enemy : MonoBehaviour
 {
-	// ヒットポイント
+	// Hit Point
 	public int hp = 1;
 	
-	// スコアのポイント
+	// Score Point
 	public int point = 100;
 	
-	// Spaceshipコンポーネント
+	// Spaceship Component
 	Spaceship spaceship;
 	
 	IEnumerator Start ()
 	{
 		
-		// Spaceshipコンポーネントを取得
+		// Acquire Spaceship Component
 		spaceship = GetComponent<Spaceship> ();
 		
-		// ローカル座標のY軸のマイナス方向に移動する
+		// Enemy move to the minus direction of a Y axis of a local coordinate.
 		Move (transform.up * -1);
 		
-		// canShotがfalseの場合、ここでコルーチンを終了させる
+		// If canShot is false, coroutine finish.
 		if (spaceship.canShot == false) {
 			yield break;
 		}
