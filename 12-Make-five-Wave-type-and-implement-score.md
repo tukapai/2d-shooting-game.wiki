@@ -303,10 +303,10 @@ public class Enemy : MonoBehaviour
 		// Delete Bullet
 		Destroy(c.gameObject);
 		
-		// ヒットポイントが0以下であればIf HP is not more than 0, 
+		// If HP is not more than 0, 
 		if(hp <= 0 )
 		{
-			// Acquire score component and add point
+			// Acquire score component and add point.
 			FindObjectOfType<Score>().AddPoint(point);
 			
 			// Explosion
@@ -325,44 +325,33 @@ public class Enemy : MonoBehaviour
 ```
 
 
-
-それぞれのWaveプレハブ内にあるEnemyでポイントを調整します。HPが高いほど高得点にしたり、難易度によって得点を変化させてみましょう。
-
-
-
+それぞれのWaveプレハブ内にあるEnemyでポイントを調整します。HPが高いほど高得点にしたり、難易度によって得点を変化させてみましょう。  
+Adjust a point of Enemy in the each Wave Prefabs. 
+Changes the score by degree of difficulty. For example, when HP is high, gain expensive point.  
 
 
-![](images/game/12/point_100.png)
+![](images/game/12/point_100.png)  
 
 
+![](images/game/12/point_200.png)  
 
 
-
-![](images/game/12/point_200.png)
-
+![](images/game/12/point_2000.png)  
 
 
+ゲームを再生してみましょう。敵を倒すとスコアにポイントが加算され、ハイスコアを更新すれば右下のハイスコアがリアルタイムで更新されていきます。  
+Play the game. When destroy Enemy, add a point and if break the high score, update high score in the lower right on real time.  
 
 
-![](images/game/12/point_2000.png)
+![](images/game/12/finish_2.png)  
 
 
+### Preserve the high score.
 
-
-
-ゲームを再生してみましょう。敵を倒すとスコアにポイントが加算され、ハイスコアを更新すれば右下のハイスコアがリアルタイムで更新されていきます。
-
-
-
-![](images/game/12/finish_2.png)
-
-
-
-### ハイスコアの保存
-
-最後にゲームオーバーの時にハイスコアを保存するようにします。
+最後にゲームオーバーの時にハイスコアを保存するようにします。 
 Manager.csのGameOverメソッドに追記します。
-
+In the last, preserve the high score in game over. 
+Add a postscript GameOver method ind Manager.cs.  
 
 
 Manager.cs
@@ -372,21 +361,21 @@ using UnityEngine;
 
 public class Manager : MonoBehaviour
 {
-    // Playerプレハブ
+    // Player Prefabs
     public GameObject player;
 
-    // タイトル
+    // Title
     private GameObject title;
 
     void Start ()
     {
-        // Titleゲームオブジェクトを検索し取得する
+        // Reference Title GameObject and acquire.
         title = GameObject.Find ("Title");
     }
 
     void Update ()
     {
-        // ゲーム中ではなく、Xキーが押されたらtrueを返す。
+        // When isn't during the game, if press X key, return true.
         if (IsPlaying () == false && Input.GetKeyDown (KeyCode.X)) {
             GameStart ();
         }
@@ -394,23 +383,23 @@ public class Manager : MonoBehaviour
 
     void GameStart ()
     {
-        // ゲームスタート時に、タイトルを非表示にしてプレイヤーを作成する
+        // When start the game, hidden title and appear the player.
         title.SetActive (false);
         Instantiate (player, player.transform.position, player.transform.rotation);
     }
 
     public void GameOver ()
     {
-        // ハイスコアの保存
+        // Preserve high score.
         FindObjectOfType<Score>().Save();
 
-        // ゲームオーバー時に、タイトルを表示する
+        // When the game is over, display title.
         title.SetActive (true);
     }
 
     public bool IsPlaying ()
     {
-        // ゲーム中かどうかはタイトルの表示/非表示で判断する
+        // Judge whether or not during the game, title is display or non-display.
         return title.activeSelf == false;
     }
 }
@@ -418,10 +407,10 @@ public class Manager : MonoBehaviour
 
 
 
-お疲れ様でした。ゲーム制作編は以上で終了となります。
+Making the 2d-shooting-game is finished.
 
-### 第12回終わり
+### Finish part 12 
 
-今回はここで終了です。つまずいてしまった方はプロジェクトファイルをダウンロードして新たな気持ちで次の回へ進みましょう。
+This part is finished. If you get stuck, Download below project file.
 
-[今回のプロジェクトファイルをダウンロード](project/game_12_ShootingGame.zip)
+[Download file that project file in this part](project/game_12_ShootingGame.zip)
