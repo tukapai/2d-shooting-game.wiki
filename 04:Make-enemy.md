@@ -22,7 +22,7 @@ Spaceship.cs
 ```cs
 using UnityEngine;
 
-// must have Rigidbody2D component 
+// required Rigidbody2D component 
 [RequireComponent(typeof(Rigidbody2D))]
 public class Spaceship : MonoBehaviour
 {
@@ -56,12 +56,8 @@ public class Spaceship : MonoBehaviour
 
 ### RequireComponent
 
-
-??You can appoint "a component required by all means". I can never delete the component which was appointed if essential unless a component gaining the RequireComponent attribute is deleted.??
-
-
-2. 「必ず必須なコンポーネント」を指定することが出来ます。必須と指定されたコンポーネントはRequireComponent属性の付いているコンポーネントが削除されない限り、決して削除することが出来ません。
-earn more[RequireComponent](http://docs.unity3d.com/ja/current/ScriptReference/RequireComponent.html)
+The RequireComponent attribute automatically adds required components as dependencies.
+When you add a script which uses RequireComponent to a GameObject, the required component will automatically be added to the GameObject. learn more[RequireComponent](http://docs.unity3d.com/ja/current/ScriptReference/RequireComponent.html)
 
 
 
@@ -243,12 +239,11 @@ in Spaceship component **Bullet** change **Enemy Bullet**
 
 
 
-### bullet fire
+### Shot bullet 
 
 The discharge of the bullet performs the implementation that is slightly different from Player.
 
-
-敵は**「複数の異なる位置や角度で弾を撃つことが出来る」**ようにします。
+ and do Enemy can shot plural different positions and angles
 
 #### Create ShotPosition
 
@@ -379,7 +374,7 @@ public class Spaceship : MonoBehaviour
 
 #### Fix Enemy.cs
 
-弾を撃つ処理としてStartメソッドをコルーチンとして実行していますが弾を撃つ必要がない時は`yield break;`を使用してコルーチンを終了させます。
+When carry out Start method as coroutine as processing to shoot a bullet, but it is not necessary to shoot a bullet; `yield break; terminate coroutine using `.
 
 
 
