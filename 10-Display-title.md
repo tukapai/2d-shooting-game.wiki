@@ -264,19 +264,19 @@ using System.Collections;
 
 public class Emitter : MonoBehaviour
 {
-    // Waveプレハブを格納する
+    // Store Wave Prefab
     public GameObject[] waves;
 
-    // 現在のWave
+    // Current Wave
     private int currentWave;
 
-    // Managerコンポーネント
+    // Manager component
     private Manager manager;
 
     IEnumerator Start ()
     {
 
-        // Waveが存在しなければコルーチンを終了する
+        // If Wave don't exist, coroutine finish.
         if (waves.Length == 0) {
             yield break;
         }
@@ -286,26 +286,26 @@ public class Emitter : MonoBehaviour
 
         while (true) {
 
-            // タイトル表示中は待機
+            // During title displaying stands by.
             while(manager.IsPlaying() == false) {
                 yield return new WaitForEndOfFrame ();
             }
 
-            // Waveを作成する
+            // Make Wave
             GameObject g = (GameObject)Instantiate (waves [currentWave], transform.position, Quaternion.identity);
 
-            // WaveをEmitterの子要素にする
+            // Wait for all Enemy child elements is deleted.
             g.transform.parent = transform;
 
-            // Waveの子要素のEnemyが全て削除されるまで待機する
+            // Wait until all Enemy in child elements is deleted.
             while (g.transform.childCount != 0) {
                 yield return new WaitForEndOfFrame ();
             }
 
-            // Waveの削除
+            // Delete Wave
             Destroy (g);
 
-            // 格納されているWaveを全て実行したらcurrentWaveを0にする（最初から -> ループ）
+            // When Wave stored have executed all, currentWave makes 0.（Initialize -> loop）
             if (waves.Length <= ++currentWave) {
                 currentWave = 0;
             }
@@ -316,11 +316,12 @@ public class Emitter : MonoBehaviour
 ```
 
 
+さて、ゲームを再生してみてください。タイトル表示中はプレイヤーも敵も出てませんか？Xキーを押すとゲームが開始されますか？  
+Play the game. When during display title, appear Player or Enemy. 
+If press X key, game could start.  
 
-さて、ゲームを再生してみてください。タイトル表示中はプレイヤーも敵も出てませんか？Xキーを押すとゲームが開始されますか？
+### Finish part 10
 
-### 第10回終わり
+This part is finished. If you get stuck, Download below project file and next part.  
 
-今回はここで終了です。つまずいてしまった方はプロジェクトファイルをダウンロードして新たな気持ちで次の回へ進みましょう。
-
-[今回のプロジェクトファイルをダウンロード](project/game_10_ShootingGame.zip)
+[Download file that project file in this part](project/game_10_ShootingGame.zip)  
