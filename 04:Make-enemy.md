@@ -8,13 +8,8 @@ Create enemy is a similar model “Player”.
 4.1　Reused script
 ------------------------------------------------
 
-??//The script which I implemented by a foregoing chapter has some usable parts in the enemies.
-Therefore I take out a common part, and let's look as component ** according to **.
-
-
-
-// 1.前章までに実装したスクリプトには敵でも使用できる部分がいくつかあります。
-そこで共通部分を取り出し、**別のコンポーネント**としてみましょう。
+Player was made at the previous chapter, but there is a part which can be diverted into enemy's script. 
+So I'll take a common script out by Player and Enemy and integrate in a different component.
 
 ### Create Spaceship.cs
 
