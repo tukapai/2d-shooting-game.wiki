@@ -328,7 +328,8 @@ public class Enemy : MonoBehaviour
 
 
 Change GameObject Enemy to **Shot Delay = 0.3**
-さてここでゲームを再生してみましょう。
+
+and play game scene.
 
 
 
@@ -339,9 +340,7 @@ Change GameObject Enemy to **Shot Delay = 0.3**
 
 ###  Create Enemy(can’t shot)
 
-すべての敵が弾を撃っても良いのですが、今回は弾を撃たない敵も作成します。
-
-#### add var Spaceship.csに変数
+#### Add variable in Spaceship.cs
 
 弾を撃つか撃たないかの状態を`canShot`というbool型の変数で保持するようにします。
 
