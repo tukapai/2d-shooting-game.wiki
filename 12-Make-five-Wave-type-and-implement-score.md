@@ -263,21 +263,21 @@ public class Enemy : MonoBehaviour
 		
 		while (true) {
 			
-			// 子要素を全て取得する
+			// Get all child elements
 			for (int i = 0; i < transform.childCount; i++) {
 				
 				Transform shotPosition = transform.GetChild (i);
 				
-				// ShotPositionの位置/角度で弾を撃つ
+				// Bullet shoot ShotPosition as a location and angle.
 				spaceship.Shot (shotPosition);
 			}
 			
-			// shotDelay秒待つ
+			// Wait for input shotDelay
 			yield return new WaitForSeconds (spaceship.shotDelay);
 		}
 	}
 	
-	// 機体の移動
+	// Move Enemy
 	public void Move (Vector2 direction)
 	{
 		GetComponent<Rigidbody2D>().velocity = direction * spaceship.speed;
@@ -285,34 +285,34 @@ public class Enemy : MonoBehaviour
 	
 	void OnTriggerEnter2D (Collider2D c)
 	{
-		// レイヤー名を取得
+		// Get layer name
 		string layerName = LayerMask.LayerToName (c.gameObject.layer);
 		
-		// レイヤー名がBullet (Player)以外の時は何も行わない
+		// When layer name isn't Bullet (Player), do nothing.
 		if (layerName != "Bullet (Player)") return;
 		
-		// PlayerBulletのTransformを取得
+		// Acquire PlayerBullet Transform
 		Transform playerBulletTransform = c.transform.parent;
 		
-		// Bulletコンポーネントを取得
+		// Acquire Bullet Component
 		Bullet bullet =  playerBulletTransform.GetComponent<Bullet>();
 		
-		// ヒットポイントを減らす
+		// Reduce Hit Point
 		hp = hp - bullet.power;
 		
-		// 弾の削除
+		// Delete Bullet
 		Destroy(c.gameObject);
 		
-		// ヒットポイントが0以下であれば
+		// ヒットポイントが0以下であればIf HP is not more than 0, 
 		if(hp <= 0 )
 		{
-			// スコアコンポーネントを取得してポイントを追加
+			// Acquire score component and add point
 			FindObjectOfType<Score>().AddPoint(point);
 			
-			// 爆発
+			// Explosion
 			spaceship.Explosion ();
 			
-			// エネミーの削除
+			// Delete Enemy
 			Destroy (gameObject);
 			
 		}else{
