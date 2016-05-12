@@ -248,7 +248,6 @@ in Spaceship component **Bullet** change **Enemy Bullet**
 The discharge of the bullet performs the implementation that is slightly different from Player.
 
 
-弾の発射はプレイヤーとは少し異なる実装を行います。
 敵は**「複数の異なる位置や角度で弾を撃つことが出来る」**ようにします。
 
 #### Create ShotPosition
@@ -260,13 +259,12 @@ As enemy children, create three empty GameObject and name **ShotPosition**
 ![3つのShotPositionゲームオブジェクトは同じ位置](images/game/04/shotpositions.png)
 <br/>fig 4.8: Three GameObject **ShotPosition** is same position.
 
-
-3.それぞれの角度を20度ずつ傾けますが、**ここで進行方向を考慮しましょう。何もしなければ今回の進行方向は上側になります。**
-敵の弾は下方向に進まなければいけないので**Z軸を180度**にして進行方向を下側にした上で20度ずつ傾けるようにします。
-
+An enemy moves forward in the minus direction, so the angle where an enemy can shoot a straight bullet will be 180 degree.
+Set the angle of the bullet shot in 3 way to 160 degree, 180 degree and 200 degree respectively.
 
 
-表4.1: Change Transform Rotation
+
+fig 4.1: Change Transform Rotation
 
 GameObject name |X|Y|Z
 :---|:---|:---|:---
@@ -342,8 +340,7 @@ and play game scene.
 
 #### Add variable in Spaceship.cs
 
-弾を撃つか撃たないかの状態を`canShot`というbool型の変数で保持するようにします。
-
+If Object [Player or Enemy]  select use shot or not, You can use Bool type variable `canShot`. 
 
 
 ```cs
