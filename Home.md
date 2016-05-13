@@ -14,11 +14,11 @@ This tutorials is Using Unity5.2.
 :---|:---
 [[[images/Home/top_thumb_game_01.png]]]()|[[01:Make sprite and sprite-animation]]
 [[[images/Home/top_thumb_game_02.png]]]()|[[02:Move player]]
-[[[images/Home/top_thumb_game_03.png]]]()|[[03:Use player's bullet]]
+[[[images/Home/top_thumb_game_03.png]]]()|[[03:Shooting bullet from player]]
 [[[images/Home/top_thumb_game_04.png]]]()|[[04:Make enemy]]
-[[[images/Home/top_thumb_game_05.png]]]()|[[05:Hit judging, animation event and layer]]
+[[[images/Home/top_thumb_game_05.png]]]()|[[05:Collision Detection, Animation Event, Layer]]
 [[[images/Home/top_thumb_game_06.png]]]()|[[06:Make background]]
-[[[images/Home/top_thumb_game_07.png]]]()|[[07:Make Wave type]]
+[[[images/Home/top_thumb_game_07.png]]]()|[[07:Mechanism making of Wave type]]
 [[[images/Home/top_thumb_game_08.png]]]()|[[08:Put on sounds]]
 [[[images/Home/top_thumb_game_09.png]]]()|[[09:Limit player's move and some adjustment]]
 [[[images/Home/top_thumb_game_10.png]]]()|[[10:Title]]
@@ -27,6 +27,8 @@ This tutorials is Using Unity5.2.
 
 
 ## Mobilie (common)
+
+Sorry this section couldn't translate.
 
 thumbnail|title
 :---|:---
@@ -37,6 +39,8 @@ thumbnail|title
 
 ## iOS
 
+Sorry this section couldn't translate.
+
 thumbnail|title
 :---|:---
 [[[images/Home/top_thumb_ios_01.png]]]()|[[01:Add plugins (share)]]
@@ -44,6 +48,8 @@ thumbnail|title
 
 
 ## Optimization
+
+Sorry this section couldn't translate.
 
 thumbnail|title
 :---|:---
