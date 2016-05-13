@@ -6,28 +6,28 @@
 
 [[01:Make sprite and sprite-animation]]<br/>
 [[02:Move player]]<br/>
-[[第03回 プレイヤーから弾を撃つ]]<br/>
-[[第04回 敵を作成しよう]]<br/>
-[[第05回 当たり判定とアニメーションイベントとレイヤー]]<br/>
-[[第06回 背景を作る]]<br/>
-[[第07回 Wave型の仕組み作り]]<br/>
-[[第08回 音をつける]]<br/>
-[[第09回 プレイヤーの移動制限と様々な修正]]<br/>
-[[第10回 タイトルを付ける]]<br/>
-[[第11回 エネミーのHP、弾の攻撃力、アニメーションの追加]]<br/>
-[[第12回 Waveを5個にする、スコアの実装]]<br/>
+[[03:Shooting bullet from player]]<br/>
+[[04:Make enemy]]<br/>
+[[05:Collision Detection, Animation Event, Layer]]<br/>
+[[06:Make background]]<br/>
+[[07:Mechanism making of Wave type]]<br/>
+[[08:Put on sounds]]<br/>
+[[09:Limit player's move and some adjustment]]<br/>
+[[10:Title]]<br/>
+[[11:Enemy HP, bullet power, animation]]<br/>
+[[12:More Waves and add Score]]<br/>
 
-## モバイル編 (共通)
+## Mobile (common)
 
 [[第01回 複数の解像度に対応する（黒帯を追加する）]]<br/>
 [[第02回 複数の解像度に対応する（引き伸ばす）]]<br/>
 [[第03回 タッチパネル対応]]<br/>
 [[第04回 バーチャルジョイスティック対応]]<br/>
 
-## iOS編
+## iOS
 
 [[第01回 プラグインを作成する（シェア機能）]]<br/>
 
-## 最適化編
+## Optimization
 
 [[第01回 オブジェクトプーリング]]<br/>
