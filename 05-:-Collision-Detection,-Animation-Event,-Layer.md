@@ -143,10 +143,10 @@ When setting is done, **Apply** prefab and delete bullet on Scene each other.
 For acquire Collision Detection trigger in script, need to use **"OnTriggerEnter2D" "OnTriggerStay2D" "OnTriggerExit2D"**.  
 
 
-### "OnTriggerEnter2D""OnTriggerStay2D""OnTriggerExit2D」"
+### "OnTriggerEnter2D""OnTriggerStay2D""OnTriggerExit2D"
 
 Method of acquire Collision Detection trigger is 3 kinds. 
-Use these appropriately according to the condition. 
+Use these appropriately according to the state. 
 Please refer document [MonoBehaviour](http://docs.unity3d.com/ScriptReference/MonoBehaviour.html) for more information.  
 
 This time, Player is implemented by the specification as "hit something and explode".  
@@ -262,7 +262,7 @@ public class Player : MonoBehaviour
 }
 ```
 
-Play the game in this condition.  
+Play the game in this state.  
 
 
 ![](images/game/05/explode_forever.png)  
@@ -346,7 +346,7 @@ Play the game and confirm **Explosion GameObject** delete after explosion.
 5.7　The area where a bullet and an enemy are deleted is made.
 ----------------------------------------------------------------
 
-If it's the condition now, launched bullet and enemy move to outside of a screen endlessly. 
+If it's the state now, launched bullet and enemy move to outside of a screen endlessly. 
 So make the area where a bullet and an enemy are deleted. 
 Make **Empty GameObject** and named **DestroyArea**.  
 Attach **Box Collider 2D** and Check **Is Trigger**. 
@@ -657,11 +657,11 @@ Play the game. Is it go well?
 
 
 ![プレイヤーがエネミーの弾に当たった状態](images/game/05/end_1.png)    
-fig5.25: It's condition that EnemyBullet hit Player.  
+fig5.25: It's state that EnemyBullet hit Player.  
 
 
 ![エネミーがプレイヤーの弾に当たった状態](images/game/05/end_2.png)  
-fig5.26: It's condition that Player hit EnemyBullet.  
+fig5.26: It's state that Player hit EnemyBullet.  
 
 
 5.8　Eliminate PlayerBullet GameObject
