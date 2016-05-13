@@ -8,7 +8,7 @@ Rigidbody move **Collision Detection**, Collider is enable to judge hitting.
 Please refer document [Physics Components](http://docs.unity3d.com/Manual/UsingComponents.html) for more information.  
 
 
-5.1　Give Collision Detection in Player
+5.1　Attach Collision Detection in Player
 ----------------------------------------------------------
 Attach Player to **Box Collider 2D**. 
 **Size** input **X 0.06 Y0.06**, it's correspond with 4 Dots.  
@@ -35,7 +35,7 @@ If so Collider is to slip through each other.
 Trigger is caused some kind of event.
 
 
-5.2　Give Collision Detection on Enemy
+5.2　Attach Collision Detection on Enemy
 --------------------------------------------------------
 
 Attach **Polygon Collider 2D** on Enemy. But Collider size is mismatch.   
@@ -89,7 +89,7 @@ Make Enemy to Trigger. Check **Is Trigger** in **Polygon Collider 2D**.
 fig5.8:  
 
 
-5.3　Give Collider Detection the Bullet
+5.3　Attach Collider Detection the Bullet
 --------------------------------------------------
 
 ### Attach Collider
